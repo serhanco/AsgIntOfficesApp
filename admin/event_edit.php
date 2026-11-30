@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/upload.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/countries-tr.php';
 require_admin_login();
 
 if (!eventsReady()) {
@@ -79,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pickedType = array_key_exists($_POST['tag_key'] ?? '', $typeLabels);
     $pickedAudience = in_array($_POST['audience'] ?? '', EVENT_AUDIENCES, true);
     $event['title'] = trim($_POST['title'] ?? '');
-    $event['slug'] = trim($_POST['slug'] ?? '');
+    $event['slug'] = $isContrib ? (string)$event['slug'] : trim($_POST['slug'] ?? ''); // contributors: address is made automatically
     $event['tag_key'] = array_key_exists($_POST['tag_key'] ?? '', $typeLabels) ? $_POST['tag_key'] : 'act_tag_doctor';
     $event['description'] = trim($_POST['description'] ?? '');
     $event['image_url'] = trim($_POST['image_url'] ?? '');
@@ -137,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $n = $i + 1;
         if ($s['kind'] === 'office' && $s['office_id'] === '') $error = "$n. lokasyon: ofis seçin.";
         elseif ($s['kind'] === 'venue' && $s['venue_name'] === '' && $s['city'] === '') $error = "$n. lokasyon: mekân adı ya da şehir girin.";
-        elseif ($s['kind'] === 'venue' && $s['office_id'] === '' && !preg_match('/^[a-z]{2}$/i', $s['country_code'])) $error = "$n. lokasyon: ofis seçmediyseniz ülke kodunu girin (ör. US).";
+        elseif ($s['kind'] === 'venue' && $s['office_id'] === '' && !preg_match('/^[a-z]{2}$/i', $s['country_code'])) $error = "$n. lokasyon: ofis seçmediyseniz ülkeyi seçin.";
         elseif ($s['coords'] !== '' && !preg_match('/^\s*-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$/', $s['coords'])) $error = "$n. lokasyon: koordinat \"40.4093, 49.8671\" biçiminde olmalı.";
         elseif ($s['ends_on'] !== '' && $s['starts_on'] !== '' && $s['ends_on'] < $s['starts_on']) $error = "$n. lokasyon: bitiş tarihi başlangıçtan önce olamaz.";
     }
@@ -220,6 +221,25 @@ if (isset($_GET['saved'])) $success = $isContrib ? 'Taslak kaydedildi. Bir yöne
 $h = fn($v) => htmlspecialchars((string)$v);
 $input = 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border';
 
+/** Country select: countries with an office first, then every country. A saved code that is not in the list stays selectable. */
+function countrySelect(string $name, string $value, array $offices, callable $h, string $input): string {
+    $value = strtoupper(trim($value));
+    $withOffice = [];
+    foreach ($offices as $o) {
+        $cc = strtoupper((string)$o['country_code']);
+        if ($cc !== '') $withOffice[$cc] = COUNTRY_NAMES_TR[$cc] ?? $o['country'];
+    }
+    asort($withOffice);
+    $opt = fn($cc, $label) => '<option value="' . $h($cc) . '"' . ($cc === $value ? ' selected' : '') . '>' . $h($label) . ' (' . $h($cc) . ')</option>';
+    $out = '<select name="' . $h($name) . '" class="' . $input . '"><option value="">Seçin…</option>';
+    if ($value !== '' && !isset(COUNTRY_NAMES_TR[$value]) && !isset($withOffice[$value])) $out .= $opt($value, 'Kayıtlı kod');
+    $out .= '<optgroup label="Ofisimiz olan ülkeler">';
+    foreach ($withOffice as $cc => $label) $out .= $opt($cc, $label);
+    $out .= '</optgroup><optgroup label="Tüm ülkeler">';
+    foreach (COUNTRY_NAMES_TR as $cc => $label) if (!isset($withOffice[$cc])) $out .= $opt($cc, $label);
+    return $out . '</optgroup></select>';
+}
+
 function stopRow(int $i, array $s, array $offices, callable $h, string $input): string {
     ob_start(); ?>
     <div class="stop rounded-lg border border-gray-200 bg-gray-50 p-4" data-stop>
@@ -245,7 +265,7 @@ function stopRow(int $i, array $s, array $offices, callable $h, string $input): 
             </div>
             <div data-show="venue"><label class="block text-sm font-medium text-gray-700">Mekân adı</label><input type="text" dir="auto" name="stops[<?= $i ?>][venue_name]" value="<?= $h($s['venue_name']) ?>" placeholder="Hilton Baku, Expo Center …" class="<?= $input ?>"></div>
             <div data-show="venue"><label class="block text-sm font-medium text-gray-700">Şehir</label><input type="text" dir="auto" name="stops[<?= $i ?>][city]" value="<?= $h($s['city']) ?>" class="<?= $input ?>"></div>
-            <div data-show="venue"><label class="block text-sm font-medium text-gray-700">Ülke kodu (ofis seçilmediyse zorunlu)</label><input type="text" name="stops[<?= $i ?>][country_code]" value="<?= $h(strtoupper((string)$s['country_code'])) ?>" maxlength="2" placeholder="AZ, US, DE …" class="<?= $input ?> uppercase"></div>
+            <div data-show="venue"><label class="block text-sm font-medium text-gray-700">Ülke (ofis seçilmediyse zorunlu)</label><?= countrySelect("stops[$i][country_code]", (string)$s['country_code'], $offices, $h, $input) ?></div>
             <div data-show="venue" class="md:col-span-2"><label class="block text-sm font-medium text-gray-700">Adres</label><input type="text" dir="auto" name="stops[<?= $i ?>][address]" value="<?= $h($s['address']) ?>" class="<?= $input ?>"></div>
             <div data-show="venue" class="md:col-span-2"><label class="block text-sm font-medium text-gray-700">Koordinat (isteğe bağlı, haritada göstermek için)</label><input type="text" name="stops[<?= $i ?>][coords]" value="<?= $h($s['coords']) ?>" placeholder="40.4093, 49.8671" class="<?= $input ?>"><p class="mt-1 text-xs text-gray-500">Google Maps'te yere sağ tıklayıp ilk satırdaki sayıları kopyalayın.</p></div>
             <div><label class="block text-sm font-medium text-gray-700">Başlangıç tarihi</label><input type="date" name="stops[<?= $i ?>][starts_on]" value="<?= $h($s['starts_on']) ?>" class="<?= $input ?>"></div>
@@ -310,10 +330,12 @@ function stopRow(int $i, array $s, array $offices, callable $h, string $input): 
                             <?php foreach ($typeLabels as $k => $label): ?><option value="<?= $k ?>" <?= $event['tag_key'] === $k ? 'selected' : '' ?>><?= $label ?></option><?php endforeach; ?>
                         </select>
                     </div>
+                    <?php if (!$isContrib): ?>
                     <div data-detail>
                         <label class="block text-sm font-medium text-gray-700">Adres (slug) <span class="font-normal text-gray-500">boş bırakılırsa otomatik</span></label>
                         <input type="text" name="slug" value="<?= $h($event['slug']) ?>" placeholder="dr-yasar-colak-baku-2026" class="<?= $input ?>">
                     </div>
+                    <?php endif; ?>
                     <?php if ($v2): ?>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Kitle *</label>
