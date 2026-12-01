@@ -34,6 +34,8 @@ $choice = consentChoice();
         try {
             document.cookie = 'asg_consent=' + v + '; Max-Age=15552000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
         } catch (e) {}
+        // Count the choice (a daily total per country, nothing about the visitor): those who decline are invisible to Google Analytics
+        if (v !== was) { try { var fd = new FormData(); fd.append('c', v); navigator.sendBeacon('/consent-stat.php', fd); } catch (e) {} }
         // Basic mode: nothing is loaded before consent, so the page reloads to add (or drop) the tags
         if (!advanced && (v === 'yes' || was === 'yes')) { location.reload(); return; }
         // Advanced mode: tell Google (Consent Mode v2) without reloading

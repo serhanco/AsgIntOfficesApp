@@ -32,7 +32,7 @@ $jsEvents = array_map(function ($ev) {
         return ['s' => $l['starts_on'], 'e' => $l['ends_on'], 'city' => $l['is_online'] ? '' : ($l['city'] ?: $l['name']), 'cc' => $l['country_code'],
                 'online' => $l['is_online']];
     }, $ev['locations']);
-    return ['url' => $ev['href'], 'ext' => $ev['href_ext'], 'title' => $ev['title'], 'tag' => $ev['tag_key'], 'tagLabel' => __($ev['tag_key']), 'icon' => $ev['icon'],
+    return ['url' => $ev['href'], 'ext' => $ev['href_ext'], 'track' => array_filter(measureEventFields($ev)), 'title' => $ev['title'], 'tag' => $ev['tag_key'], 'tagLabel' => __($ev['tag_key']), 'icon' => $ev['icon'],
             'past' => $ev['status'] === 'past', 'cc' => $ev['countries'], 'g' => $ev['is_global'], 'stops' => $stops,
             'q' => mb_strtolower($ev['title'] . ' ' . implode(' ', array_column($stops, 'city')), 'UTF-8')];
 }, $events);
@@ -327,6 +327,8 @@ $hqMail = 'international@acibadem.com';
             var a = el('a', 'card card--hover flex gap-3 p-4 items-start');
             a.href = ev.url;
             if (ev.ext) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-ev-external', ''); }
+            // Event fields for click measurement (assets/js/track.js reads data-event-*)
+            Object.keys(ev.track || {}).forEach(function (k) { a.setAttribute('data-' + k.replace(/_/g, '-'), ev.track[k]); });
             var ico = el('span', 'icon-chip'); var i = document.createElement('i'); i.className = 'ph-fill ' + ev.icon; ico.appendChild(i);
             var body = el('div', 'min-w-0');
             body.appendChild(el('p', 'text-[0.7rem] font-bold uppercase tracking-wider text-azure', ev.tagLabel));
