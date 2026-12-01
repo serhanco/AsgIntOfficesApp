@@ -42,7 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $office['display_name'] = trim($_POST['display_name'] ?? '');
     $oldSlug = $is_edit ? (string)$office['slug'] : '';
     // Only lower case Latin letters, digits and hyphens work in the address (/office/{slug})
-    $office['slug'] = seoSlug(trim($_POST['slug'] ?? ''));
+    $rawSlug = trim($_POST['slug'] ?? '');
+    $office['slug'] = seoSlug($rawSlug);
     $office['country'] = trim($_POST['country'] ?? '');
     $office['country_code'] = trim($_POST['country_code'] ?? '');
     $office['address'] = trim($_POST['address'] ?? '');
@@ -70,6 +71,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error) {
         // Upload error: keep the form as is
+    } elseif (seoSlugHasNonLatin($rawSlug)) {
+        $office['slug'] = $rawSlug; // keep what was typed so it can be corrected
+        $error = SEO_SLUG_NON_LATIN_ERROR;
     } elseif (empty($office['name']) || empty($office['display_name']) || empty($office['slug']) || empty($office['country'])) {
         $error = "Lütfen zorunlu alanları doldurun (İsim, Görünen İsim, Slug, Ülke).";
     } else {
