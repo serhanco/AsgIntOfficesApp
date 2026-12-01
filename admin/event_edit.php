@@ -128,6 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$error && $event['title'] === '') $error = 'Başlık zorunludur.';
+    if (!$error && !$isContrib && seoSlugHasNonLatin($event['slug'])) $error = SEO_SLUG_NON_LATIN_ERROR;
     if (!$error && !$stops) $error = 'En az bir lokasyon ekleyin (ofis, ofis dışı mekân, online ya da konumdan bağımsız tarih).';
     if ($isContrib && !$error && !$pickedType) { $event['tag_key'] = ''; $error = 'Etkinlik tipini seçin.'; }
     if ($isContrib && $v2 && !$error && !$pickedAudience) $error = 'Kitleyi seçin (hastalar ya da kurumlar).';

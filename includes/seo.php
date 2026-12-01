@@ -122,3 +122,11 @@ function seoSlug(string $text): string {
     if (function_exists('iconv')) $text = (string)@iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $text);
     return generateSlug($text);
 }
+
+/** Does a typed address contain letters of a non-Latin alphabet (Georgian, Cyrillic, Arabic …)? Those letters are dropped from the address, so the admin is asked to write it in Latin letters. */
+function seoSlugHasNonLatin(string $text): bool {
+    return (bool)preg_match('/(?=\p{L})\P{Latin}/u', $text);
+}
+
+/** Error text shown when a typed address uses a non-Latin alphabet. */
+const SEO_SLUG_NON_LATIN_ERROR = 'Adres (slug) yalnızca Latin harfleri, rakam ve tire içerebilir. Gürcüce, Kiril, Arapça gibi harfler adresten silinir ve anlamsız bir adres çıkar. Lütfen adresi Latin harfleriyle yazın (örnek: neurorehabilitation-tbilisi-2026).';
