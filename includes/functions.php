@@ -133,6 +133,41 @@ function consentDefaultScript(): string {
         . "gtag('consent','default',{ad_storage:'$v',ad_user_data:'$v',ad_personalization:'$v',analytics_storage:'$v',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>\n";
 }
 
+/** Count one cookie bar choice for today and the visitor's country (no visitor data is kept). Needs the consent_stats patch. */
+function consentStatRecord(string $choice): void {
+    if ($choice !== 'yes' && $choice !== 'no') return;
+    $cc = cfCountry();
+    if (!preg_match('/^[A-Z]{2}$/', $cc) || $cc === 'XX' || $cc === 'T1') $cc = '--';
+    try {
+        getDb()->prepare("INSERT INTO consent_stats (day, country, choice, n) VALUES (CURDATE(), ?, ?, 1) ON DUPLICATE KEY UPDATE n = n + 1")
+            ->execute([$cc, $choice]);
+    } catch (\Throwable $e) {
+        // Table not there yet (patch not applied): nothing to count into
+    }
+}
+
+/**
+ * Cookie bar choices of the last $days days: ['ready' => bool, 'yes' => int, 'no' => int, 'countries' => [cc => ['yes' => n, 'no' => n]]].
+ * 'ready' is false until the consent_stats patch is applied.
+ */
+function consentStats(int $days = 30): array {
+    $out = ['ready' => false, 'yes' => 0, 'no' => 0, 'countries' => []];
+    try {
+        $st = getDb()->prepare("SELECT country, choice, SUM(n) AS n FROM consent_stats WHERE day >= CURDATE() - INTERVAL ? DAY GROUP BY country, choice");
+        $st->execute([max(1, $days) - 1]);
+        $out['ready'] = true;
+        foreach ($st as $r) {
+            $n = (int)$r['n'];
+            $out[$r['choice']] += $n;
+            $out['countries'][$r['country']][$r['choice']] = $n;
+        }
+    } catch (\Throwable $e) {
+        // Table not there yet
+    }
+    uasort($out['countries'], fn($a, $b) => (($b['yes'] ?? 0) + ($b['no'] ?? 0)) <=> (($a['yes'] ?? 0) + ($a['no'] ?? 0)));
+    return $out;
+}
+
 /** Number for the "countries served" tile: [number, suffix]. Admin setting, default 90+. */
 function statServed(): array {
     $v = trim(siteSetting('stat_served'));

@@ -74,6 +74,7 @@ $tagStyle = [
                 $shownActs = array_values(array_filter(array_map(fn($ev) => [
                     'tag_key' => $ev['tag_key'], 'title' => $ev['title'], 'description' => $ev['description'],
                     'url' => $ev['href'], 'ext' => $ev['href_ext'], 'start' => $ev['start'], 'end' => $ev['end'], 'status' => $ev['status'],
+                    'track' => measureEventFields($ev), // event fields for clicks, also on links to outside registration pages
                 ], getEventsForOffice((int)$office['id']))));
                 $upcomingActs = array_values(array_filter($shownActs, fn($a) => $a['status'] === 'upcoming'));
                 $shownActs = $upcomingActs ?: array_slice($shownActs, 0, 3);
@@ -93,7 +94,7 @@ $tagStyle = [
                     $actUrl = $act['url'] ?? '';
                     $tagName = $actUrl ? 'a' : 'div';
                 ?>
-                <<?= $tagName ?><?= $actUrl ? ' href="' . e($actUrl) . '"' . (!empty($act['ext']) ? ' target="_blank" rel="noopener" data-ev-external' : '') : '' ?> dir="<?= $actDir ?>" class="group flex gap-4 p-4 rounded-2xl border border-line bg-white hover:border-transparent hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300<?= ($act['status'] ?? '') === 'past' ? ' opacity-70' : '' ?>">
+                <<?= $tagName ?><?= $actUrl ? ' href="' . e($actUrl) . '"' . (!empty($act['ext']) ? ' target="_blank" rel="noopener" data-ev-external' : '') . trackAttrs($act['track'] ?? []) : '' ?> dir="<?= $actDir ?>" class="group flex gap-4 p-4 rounded-2xl border border-line bg-white hover:border-transparent hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300<?= ($act['status'] ?? '') === 'past' ? ' opacity-70' : '' ?>">
                     <?php if (!empty($act['start'])): ?>
                     <?= v2DateBadge($act['start'], $act['end'], $act['status'] === 'past') ?>
                     <?php else: ?>

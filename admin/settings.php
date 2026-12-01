@@ -180,6 +180,18 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
                             <p>Meta Pixel: <?= metaPixelId() !== '' ? '<code class="font-mono">' . $h(metaPixelId()) . '</code>' . ($mode === 'gtm' ? ' (GTM içindeki Meta etiketi kullanır)' : ($mode === 'ga4' ? ' (site yükler)' : ' (ölçüm kapalı olduğu için yüklenmez)')) : 'yok' ?></p>
                             <p>Cloudflare ülke bilgisi (sizin bu isteğiniz): <?php if ($cc !== ''): ?><code><?= $h($cc) ?></code><?php else: ?><strong class="text-red-700">gelmiyor</strong>. Bu durumda tüm ziyaretçiler "ülkesi bilinmeyen" sayılır, çerez şeridi herkese çıkar ve Temel modda onay vermeyen hiçbir ziyaretçi ölçülmez. Cloudflare'de "IP Geolocation" ayarını açın.<?php endif; ?></p>
                             <p>Çerez onayı modu: <?= ($cur['consent_mode'] ?? '') === 'advanced' ? 'Gelişmiş' : 'Temel' ?></p>
+                            <?php $cs = consentStats(30); $csAll = $cs['yes'] + $cs['no']; ?>
+                            <p>Çerez şeridi tercihleri (son 30 gün):
+                                <?php if (!$cs['ready']): ?>
+                                    <span class="text-gray-600">sayım için <em>Güncellemeler</em> menüsünden <code>patch_20261201_consent_stats.sql</code> güncellemesini uygulayın.</span>
+                                <?php elseif ($csAll === 0): ?>
+                                    <span class="text-gray-600">henüz tercih yok.</span>
+                                <?php else: ?>
+                                    <strong>Kabul <?= $cs['yes'] ?></strong> · <strong>Ret <?= $cs['no'] ?></strong> (ret oranı %<?= round($cs['no'] * 100 / $csAll) ?>)
+                                    <span class="text-gray-600">· <?= $h(implode(', ', array_map(fn($k, $v) => ($k === '--' ? 'ülkesi bilinmeyen' : $k) . ' ' . ($v['yes'] ?? 0) . '/' . ($v['no'] ?? 0), array_keys(array_slice($cs['countries'], 0, 6, true)), array_slice($cs['countries'], 0, 6, true)))) ?> (kabul/ret)</span>
+                                <?php endif; ?>
+                            </p>
+                            <p class="text-gray-600">Şeritte "Reddet" diyen ziyaretçiler Google Analytics'te hiç görünmez (yasal zorunluluk); yukarıdaki sayı bu görünmeyen kısmın büyüklüğünü gösterir. Şeridi hiç yanıtlamayanlar da GA4'te görünmez ve burada sayılmaz. Yalnızca günlük, ülke bazında toplam tutulur; ziyaretçiye ait bilgi saklanmaz.</p>
                             <p class="text-gray-600">Yönetici olarak giriş yapmış tarayıcıda ölçüm kodu yüklenmez, kendi ziyaretleriniz ölçülmez (GTM önizlemesi hariç). Ölçümü denemek için siteyi gizli pencerede açın ve GA4'te <em>Raporlar &gt; Gerçek zamanlı</em> ekranına bakın. Sayfa kaynağında <code>olcum:</code> ile başlayan not, o sayfada neyin yüklendiğini ya da neden yüklenmediğini söyler.</p>
                         </div>
                         <?php if ($warnings): ?>
