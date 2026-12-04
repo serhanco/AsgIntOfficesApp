@@ -28,7 +28,13 @@ $x = fn(string $s) => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
 foreach ($entries as $entry) {
-    $alternates = seoAlternates($entry['path']);
+    if (!empty($entry['single'])) { // written in one language only (events): one address, no alternates
+        echo "  <url>\n    <loc>" . $x(seoUrl($entry['path'], $entry['langs'][0])) . "</loc>\n";
+        if ($entry['lastmod']) echo '    <lastmod>' . $entry['lastmod'] . "</lastmod>\n";
+        echo "  </url>\n";
+        continue;
+    }
+    $alternates = seoAlternates($entry['path'], $entry['langs'] ?? null);
     $links = '';
     foreach ($alternates as $hreflang => $url) {
         $links .= '    <xhtml:link rel="alternate" hreflang="' . $x($hreflang) . '" href="' . $x($url) . '"/>' . "\n";

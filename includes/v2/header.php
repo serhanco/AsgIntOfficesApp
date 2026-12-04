@@ -67,9 +67,11 @@ $navItems = [
     <meta name="description" content="<?= e($metaDescription) ?>">
 <?php if ($noIndex): ?>
     <meta name="robots" content="noindex, nofollow">
+<?php elseif (isset($seoPath) && seoLangExcluded($seoLangs ?? null, $seoSingleLang ?? false)): ?>
+    <meta name="robots" content="noindex, follow">
 <?php elseif (isset($seoPath)): ?>
     <meta name="robots" content="max-image-preview:large">
-    <?= seoHeadLinks($seoCanonicalPath ?? $seoPath) ?>
+    <?= seoHeadLinks($seoCanonicalPath ?? $seoPath, $seoLangs ?? null, $seoSingleLang ?? false) ?>
 <?php endif; ?>
     <meta name="theme-color" content="#092c74">
     <meta property="og:title" content="<?= e($pageTitle) ?> | <?= __('site_name') ?>">
@@ -79,7 +81,7 @@ $navItems = [
     <meta property="og:site_name" content="<?= e(__('site_name')) ?>">
     <meta property="og:locale" content="<?= e(seoOgLocale()) ?>">
 <?php if (!$noIndex && isset($seoPath)): ?>
-    <meta property="og:url" content="<?= e(seoCanonical($seoCanonicalPath ?? $seoPath)) ?>">
+    <meta property="og:url" content="<?= e(seoPageCanonical($seoCanonicalPath ?? $seoPath, $seoLangs ?? null, $seoSingleLang ?? false)) ?>">
 <?php endif; ?>
     <meta name="twitter:card" content="summary_large_image">
 <?php if (!$noIndex): ?>

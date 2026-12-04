@@ -25,6 +25,7 @@ $seoPath = '/office/' . $office['slug'];
 seoRedirectToClean($seoPath);
 
 $relatedOffices = getOfficesByCountry($office['country'], $office['id']);
+$seoLangs = seoOfficeLangs($office['country_code']); // language versions offered to search engines
 $countryName = seoCountryName($office['country_code'], $office['country']); // in the visitor's language
 $pageTitle = __('seo_office_title', $office['display_name'], $countryName);
 $currentPage = 'office';

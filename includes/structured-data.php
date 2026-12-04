@@ -133,6 +133,7 @@ function sdEvent(array $event, string $url, string $description, string $image):
         'eventAttendanceMode' => 'https://schema.org/' . ($online && $offline ? 'MixedEventAttendanceMode' : ($online ? 'OnlineEventAttendanceMode' : 'OfflineEventAttendanceMode')),
         'location' => count($places) === 1 ? $places[0] : $places,
         'organizer' => ['@id' => sdOrgId()],
+        'inLanguage' => LANGUAGES[$event['content_lang'] ?? 'en']['html'] ?? 'en',
     ];
     if ($image !== '') $node['image'] = [$image];
     return $node;

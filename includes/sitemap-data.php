@@ -61,10 +61,12 @@ function sitemapEntries(): array {
     ];
     // /nearest is the same finder as the home page and points search engines there, so it is not listed
     foreach ($offices as $o) {
-        $entries[] = ['path' => '/office/' . $o['slug'], 'lastmod' => $officeDate($o), 'group' => 'offices', 'label' => $o['display_name'], 'country' => $o['country']];
+        $entries[] = ['path' => '/office/' . $o['slug'], 'lastmod' => $officeDate($o), 'group' => 'offices', 'label' => $o['display_name'], 'country' => $o['country'],
+                      'langs' => seoOfficeLangs($o['country_code'])];
     }
     foreach ($events as $ev) {
-        $entries[] = ['path' => '/event/' . $ev['slug'], 'lastmod' => $eventDates[$ev['id']] ?? null, 'group' => 'events', 'label' => $ev['title']];
+        $entries[] = ['path' => '/event/' . $ev['slug'], 'lastmod' => $eventDates[$ev['id']] ?? null, 'group' => 'events', 'label' => $ev['title'],
+                      'langs' => [$ev['content_lang']], 'single' => true];
     }
     return $entries;
 }
