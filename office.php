@@ -25,11 +25,18 @@ $seoPath = '/office/' . $office['slug'];
 seoRedirectToClean($seoPath);
 
 $relatedOffices = getOfficesByCountry($office['country'], $office['id']);
-$pageTitle = $office['display_name'] . ' — ' . $office['country'];
+$seoLangs = seoOfficeLangs($office['country_code']); // language versions offered to search engines
+$countryName = seoCountryName($office['country_code'], $office['country']); // in the visitor's language
+$pageTitle = __('seo_office_title', $office['display_name'], $countryName);
 $currentPage = 'office';
 $trackContext = measureOfficeFields($office); // measurement: which office this page is about
 $needsMap = true;
-$metaDescription = 'Acıbadem Information Office in ' . $office['display_name'] . ', ' . $office['country'] . '. Contact: ' . $office['phone'] . ' | ' . $office['email'];
+$metaDescription = __('seo_office_desc', $office['display_name'], $countryName);
+$officeUrl = seoUrl($seoPath);
+$jsonLd = [
+    sdOffice($office, $officeUrl, __('seo_office_name', $office['display_name']), $countryName),
+    sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('offices_title'), seoUrl('/offices')], [$office['display_name'], $officeUrl]]),
+];
 
 $team = getOfficeTeam($office['id']);
 $activities = getOfficeActivities($office['id']);

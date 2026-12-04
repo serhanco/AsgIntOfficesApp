@@ -11,7 +11,7 @@ $offices = getAllOffices();
 $pageTitle = __('home_title');
 $currentPage = 'home';
 $needsMap = false;
-$metaDescription = __('site_name') . ' - ' . __('meta_default');
+$metaDescription = __('seo_home_desc');
 
 $finderConfig = finderConfig($offices);
 $serverCountry = $finderConfig['serverCountry'];

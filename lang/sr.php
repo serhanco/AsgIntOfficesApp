@@ -253,4 +253,9 @@ return [
     'acb_b_countries' => 'zemalja sa kancelarijama',
     'acb_seal' => 'JCI akreditacija',
     'acb_map_btn' => 'Pogledaj na mapi sveta',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Acıbadem kancelarija %1$s – %2$s',
+    'seo_office_name' => 'Acıbadem kancelarija %s',
+    'seo_office_desc' => 'Informativna kancelarija Acıbadem: %1$s, %2$s. Besplatna preliminarna konsultacija za lečenje u Turskoj, adresa, telefon i putanja.',
+    'seo_home_desc' => 'Pronađite najbližu međunarodnu kancelariju Acıbadem i predstojeće susrete sa lekarima u vašem gradu. Besplatna podrška i preliminarna konsultacija za lečenje u Turskoj.',
 ];

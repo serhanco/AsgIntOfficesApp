@@ -253,4 +253,9 @@ return [
     'acb_b_countries' => 'țări cu birouri',
     'acb_seal' => 'Acreditat JCI',
     'acb_map_btn' => 'Vezi pe harta lumii',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Biroul Acıbadem %1$s – %2$s',
+    'seo_office_name' => 'Biroul Acıbadem %s',
+    'seo_office_desc' => 'Biroul de informare Acıbadem din %1$s, %2$s: pre-consultație gratuită pentru tratament în Turcia, adresă, telefon și traseu.',
+    'seo_home_desc' => 'Găsiți cel mai apropiat birou internațional Acıbadem și evenimentele medicale viitoare din orașul dvs. Sprijin și pre-consultație gratuite pentru tratament în Turcia.',
 ];

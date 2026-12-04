@@ -251,4 +251,9 @@ return [
     'acb_b_countries' => 'pays avec un bureau',
     'acb_seal' => 'Accrédité JCI',
     'acb_map_btn' => 'Voir sur la carte du monde',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Bureau Acıbadem %1$s – %2$s',
+    'seo_office_name' => 'Bureau Acıbadem %s',
+    'seo_office_desc' => 'Bureau d\'information Acıbadem à %1$s, %2$s : pré-consultation gratuite pour un traitement en Turquie, adresse, téléphone et itinéraire.',
+    'seo_home_desc' => 'Trouvez le bureau international Acıbadem le plus proche et les prochains événements médicaux dans votre ville. Soutien et pré-consultation gratuits pour un traitement en Turquie.',
 ];
