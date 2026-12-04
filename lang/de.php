@@ -251,4 +251,9 @@ return [
     'acb_b_countries' => 'Länder mit Büros',
     'acb_seal' => 'JCI-akkreditiert',
     'acb_map_btn' => 'Auf der Weltkarte ansehen',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Acıbadem Büro %1$s – %2$s',
+    'seo_office_name' => 'Acıbadem Büro %s',
+    'seo_office_desc' => 'Acıbadem Informationsbüro in %1$s, %2$s: kostenloses Vorgespräch zur Behandlung in der Türkei, Adresse, Telefon und Anfahrt.',
+    'seo_home_desc' => 'Finden Sie das nächste internationale Acıbadem-Büro und kommende Arzttermine in Ihrer Stadt. Kostenlose Beratung und Vorgespräch zur Behandlung in der Türkei.',
 ];

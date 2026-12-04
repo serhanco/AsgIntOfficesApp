@@ -253,4 +253,9 @@ return [
     'acb_b_countries' => 'vende me zyra',
     'acb_seal' => 'I akredituar nga JCI',
     'acb_map_btn' => 'Shiko në hartën e botës',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Zyra Acıbadem %1$s – %2$s',
+    'seo_office_name' => 'Zyra Acıbadem %s',
+    'seo_office_desc' => 'Zyra informative e Acıbadem në %1$s, %2$s: konsultë paraprake falas për trajtim në Turqi, adresa, telefoni dhe udhëzimet.',
+    'seo_home_desc' => 'Gjeni zyrën ndërkombëtare më të afërt të Acıbadem dhe aktivitetet e ardhshme të mjekëve në qytetin tuaj. Mbështetje dhe konsultë paraprake falas për trajtim në Turqi.',
 ];

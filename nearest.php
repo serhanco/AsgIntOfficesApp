@@ -9,6 +9,8 @@ require_once __DIR__ . '/includes/functions.php';
 
 $seoPath = '/nearest';
 seoRedirectToClean($seoPath);
+// Same finder as the home page: search engines are pointed to the home page (this address keeps working)
+$seoCanonicalPath = '/';
 require_once __DIR__ . '/includes/finder-config.php';
 
 $offices = getAllOffices();

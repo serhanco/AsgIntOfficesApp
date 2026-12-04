@@ -69,13 +69,22 @@ $navItems = [
     <meta name="robots" content="noindex, nofollow">
 <?php elseif (isset($seoPath)): ?>
     <meta name="robots" content="max-image-preview:large">
-    <?= seoHeadLinks($seoPath) ?>
+    <?= seoHeadLinks($seoCanonicalPath ?? $seoPath) ?>
 <?php endif; ?>
     <meta name="theme-color" content="#092c74">
     <meta property="og:title" content="<?= e($pageTitle) ?> | <?= __('site_name') ?>">
     <meta property="og:description" content="<?= e($metaDescription) ?>">
     <meta property="og:image" content="<?= e($ogImage) ?>">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e(__('site_name')) ?>">
+    <meta property="og:locale" content="<?= e(seoOgLocale()) ?>">
+<?php if (!$noIndex && isset($seoPath)): ?>
+    <meta property="og:url" content="<?= e(seoCanonical($seoCanonicalPath ?? $seoPath)) ?>">
+<?php endif; ?>
+    <meta name="twitter:card" content="summary_large_image">
+<?php if (!$noIndex): ?>
+    <?= sdScript($jsonLd ?? []) ?>
+<?php endif; ?>
     <link rel="icon" type="image/svg+xml" href="<?= getBaseUrl() ?>/assets/images/favicon.svg?v=2">
     <link rel="icon" type="image/png" href="<?= getBaseUrl() ?>/assets/images/favicon.png?v=2">
     <link rel="icon" type="image/x-icon" href="<?= getBaseUrl() ?>/assets/images/favicon.ico?v=2">

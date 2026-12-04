@@ -2,8 +2,8 @@
 /**
  * Sitemap for search engines (/sitemap.xml), built from the database on every request, so it is always current:
  * a new office or event appears as soon as it is saved, a closed office or unpublished event disappears.
- * What is listed is decided in includes/sitemap-data.php; every page is given in all site languages (?lang=xx)
- * plus the bare address (x-default, language from the browser), with hreflang links between the versions.
+ * What is listed is decided in includes/sitemap-data.php; every page is given in all site languages (?lang=xx),
+ * with hreflang links between the versions; the bare address (language from the browser) is the x-default link.
  * People get the same list as a page at /sitemap.
  */
 require_once __DIR__ . '/config.php';
@@ -33,7 +33,9 @@ foreach ($entries as $entry) {
     foreach ($alternates as $hreflang => $url) {
         $links .= '    <xhtml:link rel="alternate" hreflang="' . $x($hreflang) . '" href="' . $x($url) . '"/>' . "\n";
     }
-    foreach ($alternates as $url) {
+    // Each language version is listed once; the bare address (language picked from the browser) is only named
+    // as the x-default alternate, since search engines see it the same as the English version
+    foreach (array_diff_key($alternates, ['x-default' => true]) as $url) {
         echo "  <url>\n    <loc>" . $x($url) . "</loc>\n";
         if ($entry['lastmod']) echo '    <lastmod>' . $entry['lastmod'] . "</lastmod>\n";
         echo $links . "  </url>\n";

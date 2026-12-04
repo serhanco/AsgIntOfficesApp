@@ -82,6 +82,11 @@ if ($metaDescription === '') {
 }
 $metaDescription = $metaDescription ?: __('events_subtitle');
 if ($event['image_url']) $ogImage = imageUrl($event['image_url']);
+$eventUrl = seoUrl($seoPath);
+$jsonLd = [
+    sdEvent($event, $eventUrl, $metaDescription, $event['image_url'] ? imageUrl($event['image_url']) : ''),
+    sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('events_title'), seoUrl('/events')], [$event['title'], $eventUrl]]),
+];
 // The cover image is always shown whole above the description (posters often carry text).
 // Only when the admin ticks "also as background" does it go behind the title too, dimmed.
 $coverImg = $event['image_url'] ? imageUrl($event['image_url']) : '';

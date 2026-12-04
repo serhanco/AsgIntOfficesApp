@@ -303,4 +303,9 @@ return [
     'acb_b_countries' => 'countries with offices',
     'acb_seal' => 'JCI accredited',
     'acb_map_btn' => 'See on the world map',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Acıbadem %1$s Office – %2$s',
+    'seo_office_name' => 'Acıbadem %s Office',
+    'seo_office_desc' => 'Acıbadem information office in %1$s, %2$s: free pre-consultation for treatment in Türkiye, address, phone and directions.',
+    'seo_home_desc' => 'Find the nearest Acıbadem international office and upcoming doctor events in your city. Free support and pre-consultation for treatment in Türkiye.',
 ];

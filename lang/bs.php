@@ -253,4 +253,9 @@ return [
     'acb_b_countries' => 'zemalja s uredima',
     'acb_seal' => 'JCI akreditacija',
     'acb_map_btn' => 'Pogledaj na mapi svijeta',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Acıbadem ured %1$s – %2$s',
+    'seo_office_name' => 'Acıbadem ured %s',
+    'seo_office_desc' => 'Informativni ured Acıbadem: %1$s, %2$s. Besplatna preliminarna konsultacija za liječenje u Turskoj, adresa, telefon i upute za dolazak.',
+    'seo_home_desc' => 'Pronađite najbliži međunarodni ured Acıbadem i predstojeće susrete s ljekarima u vašem gradu. Besplatna podrška i preliminarna konsultacija za liječenje u Turskoj.',
 ];

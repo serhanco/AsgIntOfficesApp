@@ -59,8 +59,7 @@ function sitemapEntries(): array {
         ['path' => '/events',                  'lastmod' => $latestEvent,  'group' => 'pages', 'label' => __('nav_events')],
         ['path' => '/contracted-institutions', 'lastmod' => null,          'group' => 'pages', 'label' => __('inst_title')],
     ];
-    // The nearest-office finder has its own address; it is listed for search engines, not repeated for people
-    array_splice($entries, 1, 0, [['path' => '/nearest', 'lastmod' => $latestOffice, 'group' => 'finder', 'label' => __('nav_nearest')]]);
+    // /nearest is the same finder as the home page and points search engines there, so it is not listed
     foreach ($offices as $o) {
         $entries[] = ['path' => '/office/' . $o['slug'], 'lastmod' => $officeDate($o), 'group' => 'offices', 'label' => $o['display_name'], 'country' => $o['country']];
     }
