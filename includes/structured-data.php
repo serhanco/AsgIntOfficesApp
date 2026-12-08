@@ -142,7 +142,8 @@ function sdEvent(array $event, string $url, string $description, string $image):
 /** The <script type="application/ld+json"> block for the head. */
 function sdScript(array $pageNodes): string {
     $graph = array_merge(sdSiteNodes(), array_values(array_filter($pageNodes)));
-    $json = json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    $json = json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) return '';
     return '<script type="application/ld+json">' . $json . '</script>' . "\n";
 }
 

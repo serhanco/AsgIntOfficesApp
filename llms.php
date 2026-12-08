@@ -23,7 +23,7 @@ $out[] = '';
 $out[] = '> Directory of the local information and contact offices of Acıbadem Healthcare Group (Türkiye) for international patients, and of the doctor visits, talks and fairs they organise. '
        . count($offices) . ' offices in ' . count($countries) . ' countries.';
 $out[] = '';
-$out[] = 'What the offices do: they inform people abroad about treatment at Acıbadem hospitals in Türkiye, arrange free preliminary consultations with doctors, help with medical records, travel and appointments, and host local events. They are not clinics: no treatment is given at an office. Treatment takes place at Acıbadem hospitals in Türkiye.';
+$out[] = 'What the offices do: they are patient-support and information offices, not clinics. No treatment is given at an office: treatment takes place at Acıbadem hospitals in Türkiye. The office team guides patients from the first enquiry to follow-up care, forwards medical reports to the relevant Acıbadem specialist for a free online consultation or written second opinion, can provide an invitation letter for visa formalities, and hosts local doctor visits and talks.';
 $out[] = '';
 $out[] = 'Head office (international patients): phone ' . SEO_HQ_PHONE . ', email ' . SEO_HQ_EMAIL . ', address ' . implode(', ', array_slice(SEO_HQ_ADDRESS, 0, 3)) . ', Türkiye. Countries without an office are served by the head office.';
 $out[] = '';
