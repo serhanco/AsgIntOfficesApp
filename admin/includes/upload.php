@@ -189,7 +189,8 @@ function handle_image_upload(string $field, string $subdir, int $maxWidth, int $
 /**
  * A smaller copy of an uploaded image next to it, at most $maxWidth px wide, e.g. for
  * "assets/images/uploads/offices/offices_20261127_3fa9c01b22aa.webp" and tag "md":
- * "assets/images/uploads/offices/offices-md_20261127_3fa9c01b22aa.webp". The copy keeps the unique key of the
+ * "assets/images/uploads/offices/offices-md_20261127_3fa9c01b22aa.webp" (a readable name such as
+ * "acibadem-baku-azerbaijan-office-3fa9c01b-3.webp" gets "…-office-md-3fa9c01b-3.webp"). The copy keeps the unique key of the
  * name, so the unused-upload cleanup treats both files alike. Returns the copy's relative path, or null when the
  * server cannot process images or the source is not an upload with such a name.
  */
@@ -197,8 +198,15 @@ function upload_make_variant(string $relPath, string $tag, int $maxWidth): ?stri
     if (!upload_can_process()) return null;
     $abs = upload_file_path($relPath);
     $base = basename($relPath);
-    if ($abs === null || !preg_match('/^([a-z0-9-]+)_(\d{8}_[0-9a-f]{12})\.(webp|jpe?g|png)$/i', $base, $m)) return null;
-    $name = $m[1] . '-' . preg_replace('/[^a-z0-9]/', '', strtolower($tag)) . '_' . $m[2] . '.' . $m[3];
+    $tag = preg_replace('/[^a-z0-9]/', '', strtolower($tag));
+    if ($abs === null) return null;
+    if (preg_match('/^([a-z0-9-]+)_(\d{8}_[0-9a-f]{12})\.(webp|jpe?g|png)$/i', $base, $m)) {
+        $name = $m[1] . '-' . $tag . '_' . $m[2] . '.' . $m[3];      // offices_… → offices-md_…
+    } elseif (preg_match('/^([a-z0-9-]+)-([0-9a-f]{8}-\d+)\.(webp|jpe?g|png)$/i', $base, $m)) {
+        $name = $m[1] . '-' . $tag . '-' . $m[2] . '.' . $m[3];      // readable name: …-office-3fa9c01b-12 → …-office-md-3fa9c01b-12
+    } else {
+        return null;
+    }
     $ext = strtolower($m[3]);
     $loaders = ['webp' => 'imagecreatefromwebp', 'jpg' => 'imagecreatefromjpeg', 'jpeg' => 'imagecreatefromjpeg', 'png' => 'imagecreatefrompng'];
     $src = function_exists($loaders[$ext]) ? @$loaders[$ext]($abs) : false;

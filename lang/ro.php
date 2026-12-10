@@ -258,4 +258,8 @@ return [
     'seo_office_name' => 'Biroul Acıbadem %s',
     'seo_office_desc' => 'Biroul de informare Acıbadem din %1$s, %2$s: pre-consultație gratuită pentru tratament în Turcia, adresă, telefon și traseu.',
     'seo_home_desc' => 'Găsiți cel mai apropiat birou internațional Acıbadem și evenimentele medicale viitoare din orașul dvs. Sprijin și pre-consultație gratuite pentru tratament în Turcia.',
+    'office_gallery_h' => 'Fotografii din birou',
+    'gallery_close' => 'Închide',
+    'gallery_prev' => 'Fotografia anterioară',
+    'gallery_next' => 'Fotografia următoare',
 ];

@@ -16,7 +16,8 @@ function sitemapDate($ts): ?string {
 
 /**
  * Entries of the sitemap. Each: path ('/office/baku'), lastmod (Y-m-d or null), group ('pages' | 'offices' | 'events'),
- * label (page name, office name or event title), country (offices only).
+ * label (page name, office name or event title), country (offices only), images (offices only: full-size URLs of
+ * the photos shown on the page, for the image part of sitemap.xml).
  */
 function sitemapEntries(): array {
     $offices = getAllOffices();
@@ -45,7 +46,14 @@ function sitemapEntries(): array {
         }
     } catch (\Throwable $e) {
     }
-    $officeDate = fn(array $o) => max(sitemapDate($o['updated_at'] ?? null), $teamDates[(int)$o['id']] ?? null);
+    // Its photos too (a new photo, order or description); they are also listed as the page's images
+    require_once __DIR__ . '/office_photos.php';
+    $photosByOffice = office_photos_for(array_column($offices, 'id'));
+    $photoDates = [];
+    foreach ($photosByOffice as $oid => $rows) {
+        $photoDates[$oid] = max(array_map(fn($p) => sitemapDate($p['updated_at'] ?? $p['created_at'] ?? null), $rows));
+    }
+    $officeDate = fn(array $o) => max(sitemapDate($o['updated_at'] ?? null), $teamDates[(int)$o['id']] ?? null, $photoDates[(int)$o['id']] ?? null);
 
     $latest = fn(array $dates) => ($dates = array_filter($dates)) ? max($dates) : null;
     $latestOffice = $latest(array_map($officeDate, $offices));
@@ -62,7 +70,7 @@ function sitemapEntries(): array {
     // /nearest is the same finder as the home page and points search engines there, so it is not listed
     foreach ($offices as $o) {
         $entries[] = ['path' => '/office/' . $o['slug'], 'lastmod' => $officeDate($o), 'group' => 'offices', 'label' => $o['display_name'], 'country' => $o['country'],
-                      'langs' => seoOfficeLangs($o['country_code'])];
+                      'langs' => seoOfficeLangs($o['country_code']), 'images' => office_sitemap_images($o, $photosByOffice[(int)$o['id']] ?? [])];
     }
     foreach ($events as $ev) {
         $entries[] = ['path' => '/event/' . $ev['slug'], 'lastmod' => $eventDates[$ev['id']] ?? null, 'group' => 'events', 'label' => $ev['title'],

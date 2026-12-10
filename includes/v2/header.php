@@ -1,7 +1,7 @@
 <?php
 /**
  * Page head + site header. Pages set $pageTitle, $currentPage,
- * $needsMap, $metaDescription (and optionally $ogImage, $extraHead) first.
+ * $needsMap, $metaDescription (and optionally $ogImage with $ogImageWidth/$ogImageHeight/$ogImageAlt, $extraHead) first.
  * Measurement: optionally $pageTemplate (else taken from $currentPage) and $trackContext (office/event fields,
  * see includes/measurement.php).
  */
@@ -77,6 +77,13 @@ $navItems = [
     <meta property="og:title" content="<?= e($pageTitle) ?> | <?= __('site_name') ?>">
     <meta property="og:description" content="<?= e($metaDescription) ?>">
     <meta property="og:image" content="<?= e($ogImage) ?>">
+<?php if (!empty($ogImageWidth) && !empty($ogImageHeight)): ?>
+    <meta property="og:image:width" content="<?= (int)$ogImageWidth ?>">
+    <meta property="og:image:height" content="<?= (int)$ogImageHeight ?>">
+<?php endif; ?>
+<?php if (!empty($ogImageAlt)): ?>
+    <meta property="og:image:alt" content="<?= e($ogImageAlt) ?>">
+<?php endif; ?>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= e(__('site_name')) ?>">
     <meta property="og:locale" content="<?= e(seoOgLocale()) ?>">
