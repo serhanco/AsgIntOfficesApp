@@ -60,14 +60,14 @@ function sdBreadcrumb(array $items): array {
     return ['@type' => 'BreadcrumbList', 'itemListElement' => $list];
 }
 
-/** One office as a LocalBusiness. */
-function sdOffice(array $office, string $url, string $name, string $country): array {
+/** One office as a LocalBusiness. $images: its photos as ImageObjects (office_photos_schema()), cover first. */
+function sdOffice(array $office, string $url, string $name, string $country, array $images = []): array {
     $node = [
         '@type' => 'LocalBusiness',
         '@id' => $url . '#office',
         'name' => $name,
         'url' => $url,
-        'image' => $office['image_url'] ? imageUrl($office['image_url']) : getBaseUrl() . '/assets/images/og-logo.png',
+        'image' => $images ?: ($office['image_url'] ? imageUrl($office['image_url']) : getBaseUrl() . '/assets/images/og-logo.png'),
         'description' => __('seo_office_desc', $office['display_name'], $country),
         'address' => array_filter([
             '@type' => 'PostalAddress',

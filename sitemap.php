@@ -26,7 +26,7 @@ if (extension_loaded('zlib') && !ini_get('zlib.output_compression')) {
 $x = fn(string $s) => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
 foreach ($entries as $entry) {
     if (!empty($entry['single'])) { // written in one language only (events): one address, no alternates
         echo "  <url>\n    <loc>" . $x(seoUrl($entry['path'], $entry['langs'][0])) . "</loc>\n";
@@ -36,6 +36,10 @@ foreach ($entries as $entry) {
     }
     $alternates = seoAlternates($entry['path'], $entry['langs'] ?? null);
     $links = '';
+    // Office photos shown on the page (Google Images finds them faster this way)
+    foreach ($entry['images'] ?? [] as $img) {
+        $links .= '    <image:image><image:loc>' . $x($img) . "</image:loc></image:image>\n";
+    }
     foreach ($alternates as $hreflang => $url) {
         $links .= '    <xhtml:link rel="alternate" hreflang="' . $x($hreflang) . '" href="' . $x($url) . '"/>' . "\n";
     }

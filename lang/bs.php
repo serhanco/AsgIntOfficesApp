@@ -258,4 +258,8 @@ return [
     'seo_office_name' => 'Acıbadem ured %s',
     'seo_office_desc' => 'Informativni ured Acıbadem: %1$s, %2$s. Besplatna preliminarna konsultacija za liječenje u Turskoj, adresa, telefon i upute za dolazak.',
     'seo_home_desc' => 'Pronađite najbliži međunarodni ured Acıbadem i predstojeće susrete s ljekarima u vašem gradu. Besplatna podrška i preliminarna konsultacija za liječenje u Turskoj.',
+    'office_gallery_h' => 'Fotografije iz ureda',
+    'gallery_close' => 'Zatvori',
+    'gallery_prev' => 'Prethodna fotografija',
+    'gallery_next' => 'Sljedeća fotografija',
 ];

@@ -64,10 +64,34 @@ function office_photos_for(array $officeIds): array {
     return $out;
 }
 
-/** Alt text of a photo; when left empty: "<office display name> office". */
+/** English alt text of a photo (API, structured data); when left empty: "Acıbadem <city> office, <country>". */
 function office_photo_alt(array $photo, array $office): string {
     $alt = trim((string)($photo['alt_text'] ?? ''));
-    return $alt !== '' ? $alt : trim(($office['display_name'] ?? $office['name'] ?? '') . ' office');
+    if ($alt !== '') return $alt;
+    $country = trim((string)($office['country'] ?? ''));
+    return 'Acıbadem ' . trim((string)($office['display_name'] ?? $office['name'] ?? '')) . ' office' . ($country !== '' ? ', ' . $country : '');
+}
+
+/**
+ * Alt text on the site: the English text typed in the admin, else "Acıbadem <city> Office" in the visitor's
+ * language. Returns [alt, lang]: lang is "en" when the typed English text is shown on a page in another language
+ * (screen readers then pronounce it correctly), else ''.
+ */
+function office_photo_page_alt(array $photo, array $office): array {
+    $alt = trim((string)($photo['alt_text'] ?? ''));
+    if ($alt === '') return [__('seo_office_name', $office['display_name']), ''];
+    return [$alt, ($GLOBALS['current_lang'] ?? 'en') === 'en' ? '' : 'en'];
+}
+
+/** First part of a new photo's file name: acibadem-<office slug>-<country>-office (Google Images reads file names). */
+function office_photo_file_slug(array $office): string {
+    $slugify = function_exists('seoSlug') ? 'seoSlug' : fn($t) => trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($t)), '-');
+    $slug = $slugify((string)($office['slug'] ?? ''));
+    $country = $slugify((string)($office['country'] ?? ''));
+    $parts = ['acibadem', $slug];
+    if ($country !== '' && strpos($slug, $country) === false) $parts[] = $country;
+    $parts[] = 'office';
+    return implode('-', array_filter($parts, 'strlen'));
 }
 
 /** Absolute URL of a stored path (the API is read by other sites). */
@@ -123,3 +147,51 @@ function office_photos_api_fields(array $office, array $photos, bool $withList =
     if ($withList) $fields['photos'] = $list;
     return $fields;
 }
+
+/** srcset for an <img> ("url 400w, url 800w, url 1600w"); '' when the photo has no smaller copies or no known width. */
+function office_photo_srcset(array $p, array $office): string {
+    $sizes = office_photo_payload($p, $office, 1)['sizes'];
+    $seen = [];
+    foreach (array_reverse($sizes) as $s) { // small → large
+        if ($s['width'] && !isset($seen[$s['url']])) $seen[$s['url']] = $s['url'] . ' ' . $s['width'] . 'w';
+    }
+    return count($seen) > 1 ? implode(', ', $seen) : '';
+}
+
+/**
+ * Photos as schema.org ImageObjects for the office's structured data (LocalBusiness.image): full-size URL,
+ * size, English caption and credit. Google uses them for the business in Search, Maps and Images.
+ */
+function office_photos_schema(array $photos, array $office): array {
+    $out = [];
+    foreach (array_values($photos) as $i => $p) {
+        $item = office_photo_payload($p, $office, $i + 1);
+        $large = $item['sizes']['large'];
+        $out[] = array_filter([
+            '@type' => 'ImageObject',
+            'contentUrl' => $large['url'],
+            'url' => $large['url'],
+            'width' => $large['width'],
+            'height' => $large['height'],
+            'thumbnailUrl' => $item['sizes']['small']['url'] !== $large['url'] ? $item['sizes']['small']['url'] : null,
+            'caption' => $item['alt'],
+            'representativeOfPage' => $item['is_cover'] ?: null,
+            'creditText' => 'Acıbadem',
+        ], fn($v) => $v !== null);
+    }
+    return $out;
+}
+
+/**
+ * Full-size URLs of the office's images that are shown on its page (cover in the top image, all photos in the
+ * gallery), for the image part of sitemap.xml. Falls back to the single image_url when there are no photo rows;
+ * the site's default image is never listed.
+ */
+function office_sitemap_images(array $office, array $photos): array {
+    if ($photos) {
+        return array_values(array_unique(array_map(fn($p) => office_photo_abs_url($p['path']), $photos)));
+    }
+    $img = trim((string)($office['image_url'] ?? ''));
+    return $img !== '' ? [office_photo_abs_url($img)] : [];
+}
+

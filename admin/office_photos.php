@@ -52,9 +52,10 @@ if (!office_photos_ready()) photos_reply(['ok' => false, 'error' => 'Önce Günc
 
 $db = getDb();
 $officeId = (int)($_POST['office_id'] ?? 0);
-$stmt = $db->prepare('SELECT id FROM offices WHERE id = ?');
+$stmt = $db->prepare('SELECT id, slug, country FROM offices WHERE id = ?');
 $stmt->execute([$officeId]);
-if (!$stmt->fetchColumn()) photos_reply(['ok' => false, 'error' => 'Ofis bulunamadı.'], 404);
+$officeRow = $stmt->fetch();
+if (!$officeRow) photos_reply(['ok' => false, 'error' => 'Ofis bulunamadı.'], 404);
 
 /** The photo with this id, only if it belongs to this office. */
 $photoId = (int)($_POST['photo_id'] ?? 0);
@@ -76,6 +77,8 @@ try {
             }
             $path = handle_image_upload('photo', 'offices', OFFICE_PHOTO_SIZES['large']);
             if ($path === null) photos_reply(['ok' => false, 'error' => 'Dosya gelmedi.'], 422);
+            // Search-friendly file name, e.g. acibadem-baku-azerbaijan-office-3fa9c01b-3.webp (Google Images reads it)
+            $path = upload_rename_readable($path, office_photo_file_slug($officeRow), (string)$officeId);
             $md = upload_make_variant($path, 'md', OFFICE_PHOTO_SIZES['medium']);
             $sm = upload_make_variant($path, 'sm', OFFICE_PHOTO_SIZES['small']);
             $abs = upload_file_path($path);
