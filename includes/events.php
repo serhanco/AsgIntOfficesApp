@@ -108,6 +108,9 @@ function eventsLangReady(): bool {
  */
 function eventGuessLang(string $text): string {
     $t = mb_strtolower($text, 'UTF-8');
+    // Brand and Turkish doctor names (Acıbadem, Tıraş, Özer…) appear in almost every event,
+    // so Turkish letters alone say little: drop the brand, then score common words first.
+    $t = preg_replace('/ac[ıi]badem/u', ' ', $t);
     $n = fn(string $re) => preg_match_all($re . 'u', $t);
     if ($n('/\p{Arabic}/')) return $n('/[پچژگکی]/') ? 'fa' : 'ar';
     if ($n('/\p{Georgian}/')) return 'ka';
@@ -118,14 +121,34 @@ function eventGuessLang(string $text): string {
         if (!$n('/[ыэё]/') && $n('/ъ/')) return 'bg';
         return 'ru';
     }
-    if ($n('/ə/')) return 'az';
-    if ($n('/[ğış]/')) return 'tr';
-    if ($n('/[ățș]/')) return 'ro';
-    if ($n('/ë/') && !$n('/[äöü]/')) return 'sq';
-    if ($n('/[čćđšž]/')) return 'hr';
-    if ($n('/[äß]/') || ($n('/[öü]/') && !$n('/[çğış]/'))) return 'de';
-    if ($n('/[éèêàçùœ]/')) return 'fr';
-    return 'en';
+    // Small words that are frequent in one language and rare in the others.
+    static $words = [
+        'en' => ['the', 'and', 'of', 'for', 'with', 'to', 'in', 'on', 'at', 'our', 'your', 'you', 'join', 'free', 'from', 'by', 'is', 'are', 'will'],
+        'tr' => ['ve', 'ile', 'için', 'bir', 'bu', 'ücretsiz', 'olarak', 'olan', 'sizi', 'günü', 'randevu', 'hastanesi'],
+        'de' => ['und', 'der', 'die', 'das', 'mit', 'für', 'von', 'zu', 'im', 'ist', 'sie', 'ihr', 'ihre', 'ein', 'eine', 'kostenlos', 'kostenlose', 'kostenloses'],
+        'fr' => ['le', 'la', 'les', 'et', 'des', 'pour', 'avec', 'du', 'au', 'aux', 'une', 'sur', 'vous', 'votre', 'gratuit', 'gratuite'],
+        'ro' => ['și', 'cu', 'pentru', 'din', 'în', 'vă', 'este', 'sau', 'ale', 'gratuite', 'gratuit', 'gratuită'],
+        'sq' => ['dhe', 'për', 'të', 'në', 'me', 'nga', 'një', 'falas', 'juaj', 'është', 'më'],
+        'az' => ['və', 'üçün', 'ilə', 'pulsuz', 'həkim'],
+        'hr' => ['i', 'za', 'sa', 'u', 'je', 'na', 'od', 'ili', 'vaš', 'besplatne', 'besplatna', 'besplatno', 'besplatan'],
+        // Uzbek is not a site language: its events get the Uzbekistan market language (ru).
+        'uz' => ['va', 'uchun', 'bilan', 'bepul', 'kelayotgan', 'shifokor'],
+    ];
+    preg_match_all('/\p{L}+/u', $t, $m);
+    $count = array_count_values($m[0]);
+    $score = [];
+    foreach ($words as $lang => $list) {
+        $score[$lang] = 0;
+        foreach ($list as $w) $score[$lang] += $count[$w] ?? 0;
+    }
+    // Letters only one of these languages uses add weight; Turkish letters the least (names).
+    foreach (['az' => '/ə/', 'ro' => '/[ăîâțș]/', 'sq' => '/ë/', 'hr' => '/[čćđ]/', 'de' => '/[äß]/', 'fr' => '/[éèêàùœ]/', 'tr' => '/ğ/', 'uz' => "/[og]['ʻ‘’]/"] as $lang => $re) {
+        if ($n($re)) $score[$lang] += 2;
+    }
+    arsort($score);
+    $best = array_key_first($score);
+    if ($score[$best] === 0) return 'en';
+    return $best === 'uz' ? 'ru' : $best;
 }
 
 /** Has patch_20261127_contributor_role.sql been applied (events.created_by)? */
