@@ -22,6 +22,7 @@ $v2 = eventsV2Ready(); // stage 1 columns and tables (patch_20261011_events_rela
 $extReady = eventsExternalReady(); // events.external_only (patch_20261015_events_external.sql)
 $metaReady = eventsMetaReady(); // events.meta_description (patch_20261109_event_meta_description.sql)
 $heroReady = eventsImageHeroReady(); // events.image_hero (patch_20261109_event_image_hero.sql)
+$langReady = eventsLangReady(); // events.content_lang (patch_20261204_event_content_lang.sql)
 $ownerReady = eventsCreatedByReady(); // events.created_by (patch_20261127_contributor_role.sql)
 $isContrib = is_contributor();
 $meId = (int)$_SESSION['admin_user_id'];
@@ -33,7 +34,7 @@ foreach ($offices as $o) if ($o['country_code'] !== '') $countries[strtolower($o
 asort($countries);
 
 $event = ['title' => '', 'slug' => '', 'tag_key' => 'act_tag_doctor', 'audience' => 'b2c', 'visibility' => 'listed', 'featured_rank' => 0, 'relates_hq' => 0,
-          'description' => '', 'meta_description' => '', 'image_url' => '', 'image_hero' => 0, 'link_url' => '', 'external_only' => 0, 'file_url' => '', 'is_published' => 1, 'sort_order' => 0];
+          'description' => '', 'meta_description' => '', 'content_lang' => '', 'image_url' => '', 'image_hero' => 0, 'link_url' => '', 'external_only' => 0, 'file_url' => '', 'is_published' => 1, 'sort_order' => 0];
 $blankStop = ['kind' => 'office', 'office_id' => '', 'venue_name' => '', 'city' => '', 'country_code' => '', 'address' => '', 'coords' => '',
               'starts_on' => '', 'ends_on' => '', 'start_time' => '', 'end_time' => ''];
 $stops = [$blankStop];
@@ -85,6 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event['description'] = trim($_POST['description'] ?? '');
     $event['image_url'] = trim($_POST['image_url'] ?? '');
     if ($heroReady) $event['image_hero'] = isset($_POST['image_hero']) ? 1 : 0;
+    if ($langReady) $event['content_lang'] = in_array($_POST['content_lang'] ?? '', SUPPORTED_LANGS, true) ? $_POST['content_lang'] : '';
     if ($metaReady) $event['meta_description'] = mb_substr(trim(preg_replace('/\s+/u', ' ', (string)($_POST['meta_description'] ?? ''))), 0, 255);
     $event['link_url'] = trim($_POST['link_url'] ?? '');
     if ($extReady) $event['external_only'] = ($_POST['where'] ?? '') === 'external' ? 1 : 0;
@@ -162,6 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      'image_url' => $event['image_url'] ?: null, 'link_url' => $event['link_url'] ?: null, 'is_published' => $event['is_published'], 'sort_order' => $event['sort_order']];
             if ($extReady) $cols['external_only'] = (int)$event['external_only'];
             if ($heroReady) $cols['image_hero'] = (int)$event['image_hero'];
+            if ($langReady) $cols['content_lang'] = $event['content_lang'] !== '' ? $event['content_lang'] : null;
             if ($metaReady) $cols['meta_description'] = $event['meta_description'] !== '' ? $event['meta_description'] : null;
             if ($v2) {
                 $cols += ['audience' => $event['audience'], 'visibility' => $event['visibility'], 'featured_rank' => $event['featured_rank'],
@@ -359,6 +362,16 @@ function stopRow(int $i, array $s, array $offices, callable $h, string $input): 
                         <label class="block text-sm font-medium text-gray-700">Açıklama</label>
                         <textarea name="description" dir="auto" rows="4" class="<?= $input ?>"><?= $h($event['description']) ?></textarea>
                     </div>
+                    <?php if ($langReady): $guessLang = eventGuessLang($event['title'] . ' ' . $event['description']); ?>
+                    <div data-detail>
+                        <label class="block text-sm font-medium text-gray-700">İçerik dili <span class="font-normal text-gray-500">— başlık ve açıklama hangi dilde yazıldı?</span></label>
+                        <select name="content_lang" class="<?= $input ?>">
+                            <option value="">Otomatik (tahmin: <?= $h(LANGUAGES[$guessLang]['name']) ?>)</option>
+                            <?php foreach (LANGUAGES as $code => $l): ?><option value="<?= $code ?>" <?= ($event['content_lang'] ?? '') === $code ? 'selected' : '' ?>><?= $h($l['name']) ?></option><?php endforeach; ?>
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">Google bu etkinliği yalnızca bu dilde gösterir. Ziyaretçiler sayfayı yine kendi dillerinde açabilir.</p>
+                    </div>
+                    <?php endif; ?>
                     <?php if ($metaReady): ?>
                     <div class="md:col-span-2" data-detail>
                         <label class="block text-sm font-medium text-gray-700">Kısa açıklama (isteğe bağlı) <span class="font-normal text-gray-500">— Google'da ve WhatsApp/Facebook paylaşımlarında görünür</span></label>

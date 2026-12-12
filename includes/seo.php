@@ -14,10 +14,14 @@ function seoUrl(string $path, ?string $lang = null): string {
     return $lang !== null ? $url . '?lang=' . $lang : $url;
 }
 
-/** hreflang => address for every language version of a page, plus x-default (the bare address). */
-function seoAlternates(string $path): array {
+/**
+ * hreflang => address for every language version of a page, plus x-default (the bare address).
+ * $langs limits the list to the versions search engines should know about (an office's market languages).
+ */
+function seoAlternates(string $path, ?array $langs = null): array {
     $out = [];
     foreach (LANGUAGES as $code => $l) {
+        if ($langs !== null && !in_array($code, $langs, true)) continue;
         $out[$l['html']] = seoUrl($path, $code);
     }
     $out['x-default'] = seoUrl($path);
@@ -33,10 +37,55 @@ function seoCanonical(string $path): string {
     return seoUrl($path, is_string($lang) && in_array($lang, SUPPORTED_LANGS, true) ? $lang : null);
 }
 
-/** <link rel="canonical"> and <link rel="alternate" hreflang> tags for the <head>. */
-function seoHeadLinks(string $path): string {
-    $html = '<link rel="canonical" href="' . e(seoCanonical($path)) . '">' . "\n";
-    foreach (seoAlternates($path) as $hreflang => $url) {
+/** Canonical address of the page being shown, taking a one-language page into account (see seoHeadLinks). */
+function seoPageCanonical(string $path, ?array $langs = null, bool $single = false): string {
+    return ($single && $langs) ? seoUrl($path, $langs[0]) : seoCanonical($path);
+}
+
+/**
+ * Is this a language version that search engines should leave out of their index? True when ?lang= asks for a
+ * language outside $langs (an office page in a language not spoken in its country). The page works the same for
+ * visitors; it only carries "noindex, follow".
+ */
+function seoLangExcluded(?array $langs, bool $single = false): bool {
+    if ($langs === null || $single) return false;
+    $lang = $_GET['lang'] ?? null;
+    return is_string($lang) && in_array($lang, SUPPORTED_LANGS, true) && !in_array($lang, $langs, true);
+}
+
+/**
+ * Site languages in which an office page is offered to search engines: English, Turkish and the languages
+ * spoken in the office's country (decided by Serhan on 2026-12-04, to stop 17 near-identical copies per office).
+ * Countries not in the list get all 17. Other language versions keep working for visitors.
+ */
+function seoOfficeLangs(?string $countryCode): ?array {
+    static $market = [
+        'al' => ['sq'], 'xk' => ['sq', 'sr'], 'mk' => ['mk', 'sq'],
+        'at' => ['de'], 'de' => ['de'], 'ch' => ['de', 'fr'], 'lu' => ['fr', 'de'], 'li' => ['de'],
+        'be' => ['fr', 'de'], 'fr' => ['fr'], 'ci' => ['fr'], 'sn' => ['fr'], 'cm' => ['fr'], 'ca' => ['fr'], 'ma' => ['ar', 'fr'], 'dz' => ['ar', 'fr'], 'tn' => ['ar', 'fr'],
+        'az' => ['az', 'ru'], 'ge' => ['ka', 'ru'], 'ru' => ['ru'], 'by' => ['ru'], 'kz' => ['ru'], 'kg' => ['ru'], 'uz' => ['ru'], 'tm' => ['ru'], 'tj' => ['ru', 'fa'],
+        'am' => ['ru'], 'ee' => ['ru'], 'lv' => ['ru'], 'lt' => ['ru'], 'ua' => ['uk', 'ru'], 'md' => ['ro', 'ru'], 'ro' => ['ro'],
+        'bg' => ['bg'], 'rs' => ['sr'], 'me' => ['sr', 'bs'], 'ba' => ['bs', 'hr', 'sr'], 'hr' => ['hr'], 'si' => ['hr'],
+        'ir' => ['fa'], 'af' => ['fa'], 'iq' => ['ar'], 'kw' => ['ar'], 'sa' => ['ar'], 'ae' => ['ar'], 'qa' => ['ar'], 'bh' => ['ar'], 'om' => ['ar'],
+        'jo' => ['ar'], 'lb' => ['ar', 'fr'], 'sy' => ['ar'], 'ye' => ['ar'], 'eg' => ['ar'], 'ly' => ['ar'], 'sd' => ['ar'],
+        'gb' => [], 'us' => [], 'ie' => [], 'au' => [], 'ug' => [], 'ke' => [], 'ng' => [], 'gh' => [], 'tz' => [], 'et' => [], 'nl' => [], 'es' => [],
+        'it' => [], 'gr' => [], 'cy' => [], 'pl' => [], 'cz' => [], 'hu' => [], 'se' => [], 'no' => [], 'dk' => [], 'fi' => [], 'in' => [], 'pk' => [],
+    ];
+    $cc = strtolower(trim((string)$countryCode));
+    if (!isset($market[$cc])) return null;
+    return array_values(array_unique(array_merge(['en', 'tr'], $market[$cc])));
+}
+
+/**
+ * <link rel="canonical"> and <link rel="alternate" hreflang> tags for the <head>.
+ * $langs: the language versions search engines should know (null = all 17).
+ * $single: the page's own content exists in one language only (an event written in Azerbaijani): every language
+ * version then points to that one as canonical and no hreflang alternates are given.
+ */
+function seoHeadLinks(string $path, ?array $langs = null, bool $single = false): string {
+    $html = '<link rel="canonical" href="' . e(seoPageCanonical($path, $langs, $single)) . '">' . "\n";
+    if ($single) return $html;
+    foreach (seoAlternates($path, $langs) as $hreflang => $url) {
         $html .= '    <link rel="alternate" hreflang="' . e($hreflang) . '" href="' . e($url) . '">' . "\n";
     }
     return $html;

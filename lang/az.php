@@ -253,4 +253,9 @@ return [
     'acb_b_countries' => 'ölkədə ofis',
     'acb_seal' => 'JCI akkreditasiyalı',
     'acb_map_btn' => 'Dünya xəritəsində bax',
+    // Search engines: page titles and descriptions
+    'seo_office_title' => 'Acıbadem %1$s Ofisi – %2$s',
+    'seo_office_name' => 'Acıbadem %s Ofisi',
+    'seo_office_desc' => 'Acıbadem %1$s məlumat ofisi (%2$s): Türkiyədə müalicə üçün pulsuz ilkin konsultasiya, ünvan, telefon və marşrut.',
+    'seo_home_desc' => 'Sizə ən yaxın Acıbadem beynəlxalq ofisini və şəhərinizdəki həkim tədbirlərini tapın. Türkiyədə müalicə üçün pulsuz dəstək və ilkin konsultasiya.',
 ];

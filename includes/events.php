@@ -88,6 +88,46 @@ function eventsMetaReady(): bool {
     return $ready;
 }
 
+/** Has patch_20261204_event_content_lang.sql been applied (events.content_lang)? */
+function eventsLangReady(): bool {
+    static $ready = null;
+    if ($ready === null) {
+        try {
+            $ready = eventsReady() && (bool)getDb()->query("SHOW COLUMNS FROM events LIKE 'content_lang'")->fetchColumn();
+        } catch (\Throwable $e) {
+            $ready = false;
+        }
+    }
+    return $ready;
+}
+
+/**
+ * Best guess of the site language a text is written in, from its alphabet and special letters
+ * (Arabic/Persian, Georgian, Cyrillic, then Latin letters such as ə, ğ, ț, ë, č, ß, é). Plain Latin text counts as English.
+ * Used as the default of the admin's "content language" field and while that field is empty.
+ */
+function eventGuessLang(string $text): string {
+    $t = mb_strtolower($text, 'UTF-8');
+    $n = fn(string $re) => preg_match_all($re . 'u', $t);
+    if ($n('/\p{Arabic}/')) return $n('/[پچژگکی]/') ? 'fa' : 'ar';
+    if ($n('/\p{Georgian}/')) return 'ka';
+    if ($n('/\p{Cyrillic}/')) {
+        if ($n('/[іїєґ]/')) return 'uk';
+        if ($n('/[ѓќѕљњџ]/')) return 'mk';
+        if ($n('/[ђћ]/')) return 'sr';
+        if (!$n('/[ыэё]/') && $n('/ъ/')) return 'bg';
+        return 'ru';
+    }
+    if ($n('/ə/')) return 'az';
+    if ($n('/[ğış]/')) return 'tr';
+    if ($n('/[ățș]/')) return 'ro';
+    if ($n('/ë/') && !$n('/[äöü]/')) return 'sq';
+    if ($n('/[čćđšž]/')) return 'hr';
+    if ($n('/[äß]/') || ($n('/[öü]/') && !$n('/[çğış]/'))) return 'de';
+    if ($n('/[éèêàçùœ]/')) return 'fr';
+    return 'en';
+}
+
 /** Has patch_20261127_contributor_role.sql been applied (events.created_by)? */
 function eventsCreatedByReady(): bool {
     static $ready = null;
@@ -279,6 +319,8 @@ function getEvents(bool $publishedOnly = true, string $scope = 'listed'): array 
             'title'        => $ev['title'],
             'description'  => (string)$ev['description'],
             'meta_description' => trim((string)($ev['meta_description'] ?? '')), // optional text for Google and link previews
+            // Language of the event's own texts (admin field, else guessed): the only language search engines are shown
+            'content_lang' => in_array($ev['content_lang'] ?? '', SUPPORTED_LANGS, true) ? $ev['content_lang'] : eventGuessLang($ev['title'] . ' ' . $ev['description']),
             'image_url'    => $ev['image_url'],
             'image_hero'   => !empty($ev['image_hero']), // also show the image behind the title (admin checkbox)
             'link_url'     => $ev['link_url'],

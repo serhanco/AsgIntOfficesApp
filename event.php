@@ -82,6 +82,14 @@ if ($metaDescription === '') {
 }
 $metaDescription = $metaDescription ?: __('events_subtitle');
 if ($event['image_url']) $ogImage = imageUrl($event['image_url']);
+// The event's own texts exist in one language: search engines get only that version (other UI languages still work)
+$seoLangs = [$event['content_lang']];
+$seoSingleLang = true;
+$eventUrl = seoUrl($seoPath);
+$jsonLd = [
+    sdEvent($event, $eventUrl, $metaDescription, $event['image_url'] ? imageUrl($event['image_url']) : ''),
+    sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('events_title'), seoUrl('/events')], [$event['title'], $eventUrl]]),
+];
 // The cover image is always shown whole above the description (posters often carry text).
 // Only when the admin ticks "also as background" does it go behind the title too, dimmed.
 $coverImg = $event['image_url'] ? imageUrl($event['image_url']) : '';
@@ -116,7 +124,7 @@ require __DIR__ . '/includes/v2/header.php';
                     <?php if ($past): ?><span class="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider"><?= __('event_past_badge') ?></span><?php endif; ?>
                     <?= v2EventBadges($event) ?>
                 </div>
-                <h1 class="rise event-text mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight" style="--d:.1s" dir="<?= $dir ?>"><?= e($event['title']) ?></h1>
+                <h1 class="rise event-text mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight" style="--d:.1s" dir="<?= $dir ?>" lang="<?= e(LANGUAGES[$event['content_lang']]['html']) ?>"><?= e($event['title']) ?></h1>
                 <p class="rise mt-3 text-[#cfdcef] text-base sm:text-lg flex items-center gap-2 flex-wrap" style="--d:.14s">
                     <i class="ph-fill ph-calendar-blank text-aqua" aria-hidden="true"></i><?= v2DateText($event['start'], $event['end']) ?>
                 </p>
@@ -220,7 +228,7 @@ require __DIR__ . '/includes/v2/header.php';
                 <?php endif; ?>
                 <?php if (trim($event['description']) !== ''): ?>
                 <div class="p-6 sm:p-8<?= $coverImg !== '' ? ' border-t border-line' . ($coverRight ? ' lg:border-t-0' : '') : '' ?>">
-                    <div class="event-text text-[1.02rem] text-ink leading-relaxed whitespace-pre-line" dir="<?= $dir ?>"><?= e(trim($event['description'])) ?></div>
+                    <div class="event-text text-[1.02rem] text-ink leading-relaxed whitespace-pre-line" dir="<?= $dir ?>" lang="<?= e(LANGUAGES[$event['content_lang']]['html']) ?>"><?= e(trim($event['description'])) ?></div>
                 </div>
                 <?php endif; ?>
             </section>
