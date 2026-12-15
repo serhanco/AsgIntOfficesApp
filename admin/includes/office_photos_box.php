@@ -14,7 +14,7 @@ $photoData = array_map(fn($p) => [
     'alt' => (string)($p['alt_text'] ?? ''),
     'is_cover' => (bool)$p['is_cover'],
 ], $photoRows);
-$altFallback = trim(($office['display_name'] ?? '') . ' office');
+$altFallback = office_photo_alt([], $office); // e.g. "Acıbadem Baku office, Azerbaijan" (same as the API)
 ?>
 <section id="fotograflar" class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
     <div class="flex flex-wrap items-baseline justify-between gap-2 border-b pb-2 mb-4">
@@ -28,7 +28,12 @@ $altFallback = trim(($office['display_name'] ?? '') . ' office');
     <p class="text-sm text-gray-600">
         En fazla <?= OFFICE_PHOTOS_MAX ?> fotoğraf. <strong>Kapak</strong> fotoğrafı ofis sayfasının üst görseli olur ve her zaman ilk sırada durur.
         Fotoğraflar ve İngilizce açıklamaları (alt metin) ofisler API'sinde de paylaşılır.
-        Önerilen: yatay, 1600 px genişlik ya da daha büyük. Hasta içeren fotoğraf yüklemeyin; konum gibi gizli bilgiler otomatik silinir.
+        Önerilen: yatay, 1600 px genişlik ya da daha büyük (Google ve paylaşım önizlemeleri için en az 1200 px). Hasta içeren fotoğraf yüklemeyin; konum gibi gizli bilgiler otomatik silinir.
+        2 ya da daha fazla fotoğraf olunca ofis sayfasında galeri olarak da görünür.
+    </p>
+    <p class="mt-2 text-sm text-gray-600">
+        <strong>Açıklama nasıl yazılır:</strong> fotoğrafta ne göründüğünü şehir adıyla bir cümlede yazın, ör. <em>“Reception desk of the Acıbadem office in Baku”</em>.
+        Anahtar kelime sıralamayın. Boş bırakılırsa “<?= htmlspecialchars($altFallback, ENT_QUOTES, 'UTF-8') ?>” kullanılır.
     </p>
 
     <div class="mt-4 flex flex-wrap items-center gap-3">
@@ -38,6 +43,11 @@ $altFallback = trim(($office['display_name'] ?? '') . ' office');
         </label>
         <span class="text-sm text-gray-600" data-ph-status aria-live="polite"></span>
     </div>
+    <p class="mt-2 text-xs text-gray-500">
+        <strong>Dosya kuralları:</strong> JPG, PNG veya WEBP; bir seferde birden fazla seçebilirsiniz. Sunucu sınırı <?= htmlspecialchars(upload_limit_label(), ENT_QUOTES, 'UTF-8') ?>,
+        daha büyük telefon fotoğrafları yüklenmeden önce tarayıcıda otomatik küçültülür. Fotoğraf WebP'ye çevrilip 1600 / 800 / 400 px boyutlarında saklanır, telefon yönü düzeltilir.
+        Dikey (portre) fotoğraflar ofis sayfasının yatay alanında kırpılarak görünür, bu yüzden yatay çekim tercih edin. Silinen fotoğrafın dosyası yaklaşık 30 gün sonra sunucudan temizlenir.
+    </p>
     <p class="mt-2 text-sm text-red-600" data-ph-error aria-live="assertive"></p>
 
     <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-ph-list></ul>
@@ -165,7 +175,9 @@ $altFallback = trim(($office['display_name'] ?? '') . ' office');
                     if (idx < photos.length - 1) row.appendChild(btn('↓', 'Geriye al', function () { move(idx, 1); }));
                 }
                 if (p.width) {
-                    var dim = document.createElement('span'); dim.className = 'text-xs text-gray-500'; dim.textContent = p.width + '×' + p.height;
+                    var small = p.width < 1200;
+                    var dim = document.createElement('span'); dim.className = 'text-xs ' + (small ? 'font-medium text-amber-700' : 'text-gray-500');
+                    dim.textContent = p.width + '×' + p.height + (small ? ' · küçük, paylaşımda bulanık görünebilir' : '');
                     row.appendChild(dim);
                 }
                 var del = btn('Sil', 'Fotoğrafı sil', function () {

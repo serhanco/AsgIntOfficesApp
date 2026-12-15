@@ -33,8 +33,24 @@ $trackContext = measureOfficeFields($office); // measurement: which office this 
 $needsMap = true;
 $metaDescription = __('seo_office_desc', $office['display_name'], $countryName);
 $officeUrl = seoUrl($seoPath);
+
+// Photos (admin › Ofisler › Fotoğraflar): cover = top image, 2+ photos = gallery; also used for sharing previews,
+// structured data and the image sitemap. Empty before database/patch_20261127_office_photos.sql is applied.
+require_once __DIR__ . '/includes/office_photos.php';
+$officePhotos = office_photos_for([$office['id']])[(int)$office['id']] ?? [];
+$coverPhoto = null;
+foreach ($officePhotos as $ph) { if ($ph['is_cover']) { $coverPhoto = $ph; break; } }
+if ($coverPhoto) {
+    $ogImage = office_photo_abs_url($coverPhoto['path']);
+    $ogImageWidth = (int)$coverPhoto['width'];
+    $ogImageHeight = (int)$coverPhoto['height'];
+    $ogImageAlt = office_photo_page_alt($coverPhoto, $office)[0];
+} elseif (!empty($office['image_url'])) {
+    $ogImage = office_photo_abs_url($office['image_url']);
+}
+
 $jsonLd = [
-    sdOffice($office, $officeUrl, __('seo_office_name', $office['display_name']), $countryName),
+    sdOffice($office, $officeUrl, __('seo_office_name', $office['display_name']), $countryName, office_photos_schema($officePhotos, $office)),
     sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('offices_title'), seoUrl('/offices')], [$office['display_name'], $officeUrl]]),
 ];
 

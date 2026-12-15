@@ -258,4 +258,8 @@ return [
     'seo_office_name' => 'Zyra Acıbadem %s',
     'seo_office_desc' => 'Zyra informative e Acıbadem në %1$s, %2$s: konsultë paraprake falas për trajtim në Turqi, adresa, telefoni dhe udhëzimet.',
     'seo_home_desc' => 'Gjeni zyrën ndërkombëtare më të afërt të Acıbadem dhe aktivitetet e ardhshme të mjekëve në qytetin tuaj. Mbështetje dhe konsultë paraprake falas për trajtim në Turqi.',
+    'office_gallery_h' => 'Foto nga zyra',
+    'gallery_close' => 'Mbyll',
+    'gallery_prev' => 'Fotoja e mëparshme',
+    'gallery_next' => 'Fotoja tjetër',
 ];

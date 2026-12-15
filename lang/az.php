@@ -258,4 +258,8 @@ return [
     'seo_office_name' => 'Acıbadem %s Ofisi',
     'seo_office_desc' => 'Acıbadem %1$s məlumat ofisi (%2$s): Türkiyədə müalicə üçün pulsuz ilkin konsultasiya, ünvan, telefon və marşrut.',
     'seo_home_desc' => 'Sizə ən yaxın Acıbadem beynəlxalq ofisini və şəhərinizdəki həkim tədbirlərini tapın. Türkiyədə müalicə üçün pulsuz dəstək və ilkin konsultasiya.',
+    'office_gallery_h' => 'Ofisdən fotolar',
+    'gallery_close' => 'Bağla',
+    'gallery_prev' => 'Əvvəlki foto',
+    'gallery_next' => 'Növbəti foto',
 ];
