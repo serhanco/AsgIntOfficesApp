@@ -43,6 +43,11 @@ $altFallback = office_photo_alt([], $office); // e.g. "Acıbadem Baku office, Az
         </label>
         <span class="text-sm text-gray-600" data-ph-status aria-live="polite"></span>
     </div>
+    <p class="mt-2 text-xs text-gray-500">
+        <strong>Dosya kuralları:</strong> JPG, PNG veya WEBP; bir seferde birden fazla seçebilirsiniz. Sunucu sınırı <?= htmlspecialchars(upload_limit_label(), ENT_QUOTES, 'UTF-8') ?>,
+        daha büyük telefon fotoğrafları yüklenmeden önce tarayıcıda otomatik küçültülür. Fotoğraf WebP'ye çevrilip 1600 / 800 / 400 px boyutlarında saklanır, telefon yönü düzeltilir.
+        Dikey (portre) fotoğraflar ofis sayfasının yatay alanında kırpılarak görünür, bu yüzden yatay çekim tercih edin. Silinen fotoğrafın dosyası yaklaşık 30 gün sonra sunucudan temizlenir.
+    </p>
     <p class="mt-2 text-sm text-red-600" data-ph-error aria-live="assertive"></p>
 
     <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-ph-list></ul>
