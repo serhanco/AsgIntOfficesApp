@@ -256,4 +256,8 @@ return [
     'seo_office_name' => 'Acıbadem %s Ofisi',
     'seo_office_desc' => 'Acıbadem %1$s bilgi ofisi (%2$s): Türkiye\'de tedavi için ücretsiz ön görüşme, adres, telefon ve yol tarifi.',
     'seo_home_desc' => 'Size en yakın Acıbadem uluslararası ofisini ve şehrinizdeki doktor etkinliklerini bulun. Türkiye\'de tedavi için ücretsiz destek ve ön görüşme.',
+    'office_gallery_h' => 'Ofisten kareler',
+    'gallery_close' => 'Kapat',
+    'gallery_prev' => 'Önceki fotoğraf',
+    'gallery_next' => 'Sonraki fotoğraf',
 ];

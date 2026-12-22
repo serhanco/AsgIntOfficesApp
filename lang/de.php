@@ -256,4 +256,8 @@ return [
     'seo_office_name' => 'Acıbadem Büro %s',
     'seo_office_desc' => 'Acıbadem Informationsbüro in %1$s, %2$s: kostenloses Vorgespräch zur Behandlung in der Türkei, Adresse, Telefon und Anfahrt.',
     'seo_home_desc' => 'Finden Sie das nächste internationale Acıbadem-Büro und kommende Arzttermine in Ihrer Stadt. Kostenlose Beratung und Vorgespräch zur Behandlung in der Türkei.',
+    'office_gallery_h' => 'Fotos aus dem Büro',
+    'gallery_close' => 'Schließen',
+    'gallery_prev' => 'Vorheriges Foto',
+    'gallery_next' => 'Nächstes Foto',
 ];

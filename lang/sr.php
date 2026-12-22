@@ -258,4 +258,8 @@ return [
     'seo_office_name' => 'Acıbadem kancelarija %s',
     'seo_office_desc' => 'Informativna kancelarija Acıbadem: %1$s, %2$s. Besplatna preliminarna konsultacija za lečenje u Turskoj, adresa, telefon i putanja.',
     'seo_home_desc' => 'Pronađite najbližu međunarodnu kancelariju Acıbadem i predstojeće susrete sa lekarima u vašem gradu. Besplatna podrška i preliminarna konsultacija za lečenje u Turskoj.',
+    'office_gallery_h' => 'Fotografije iz kancelarije',
+    'gallery_close' => 'Zatvori',
+    'gallery_prev' => 'Prethodna fotografija',
+    'gallery_next' => 'Sledeća fotografija',
 ];

@@ -308,4 +308,8 @@ return [
     'seo_office_name' => 'Acıbadem %s Office',
     'seo_office_desc' => 'Acıbadem information office in %1$s, %2$s: free pre-consultation for treatment in Türkiye, address, phone and directions.',
     'seo_home_desc' => 'Find the nearest Acıbadem international office and upcoming doctor events in your city. Free support and pre-consultation for treatment in Türkiye.',
+    'office_gallery_h' => 'Photos from the office',
+    'gallery_close' => 'Close',
+    'gallery_prev' => 'Previous photo',
+    'gallery_next' => 'Next photo',
 ];

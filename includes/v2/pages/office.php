@@ -1,7 +1,19 @@
 <?php
 /** One office. Data ($office, $team, $activities, $relatedOffices …) comes from office.php. */
 $heroImg = imageUrl($office['image_url'] ?? '', getBaseUrl() . '/assets/images/office-hero.webp');
-$extraHead = '<link rel="preload" as="image" href="' . e($heroImg) . '" fetchpriority="high">';
+// The office's own top image gets a description and, for a cover photo, smaller copies for phones (faster first
+// paint); the site's default image stays decorative (alt="")
+$heroSrcset = '';
+$heroAlt = !empty($office['image_url']) ? __('seo_office_name', $office['display_name']) : '';
+$heroAltLang = '';
+if (!empty($coverPhoto)) {
+    $heroImg = imageUrl($coverPhoto['path']);
+    $heroSrcset = office_photo_srcset($coverPhoto, $office);
+    [$heroAlt, $heroAltLang] = office_photo_page_alt($coverPhoto, $office);
+}
+$extraHead = '<link rel="preload" as="image" href="' . e($heroImg) . '"'
+    . ($heroSrcset ? ' imagesrcset="' . e($heroSrcset) . '" imagesizes="100vw"' : '') . ' fetchpriority="high">';
+$galleryPhotos = count($officePhotos ?? []) >= 2 ? $officePhotos : []; // a gallery needs at least two photos
 require __DIR__ . '/../header.php';
 require_once __DIR__ . '/../events-ui.php';
 
@@ -29,7 +41,7 @@ $tagStyle = [
 
 <!-- Hero -->
 <section class="hero" data-track-area="office_hero">
-    <img src="<?= e($heroImg) ?>" alt="" class="hero__img" fetchpriority="high" decoding="async">
+    <img src="<?= e($heroImg) ?>"<?= $heroSrcset ? ' srcset="' . e($heroSrcset) . '" sizes="100vw"' : '' ?> alt="<?= e($heroAlt) ?>"<?= $heroAltLang ? ' lang="' . $heroAltLang . '"' : '' ?> class="hero__img" fetchpriority="high" decoding="async">
     <div class="hero__shade"></div>
     <div class="wrap wrap--narrow relative pt-24 pb-10 sm:pt-32 md:pt-40 md:pb-14">
         <a href="<?= getBaseUrl() ?>/offices" class="rise inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-sm font-semibold backdrop-blur-md hover:bg-white/20 transition-colors" style="-webkit-backdrop-filter: blur(12px)">
@@ -204,6 +216,71 @@ $tagStyle = [
             </a>
         </section>
     </div>
+
+    <?php if ($galleryPhotos): ?>
+    <!-- Photos (2 or more): a swipeable strip on phones, a grid on larger screens; each opens full size -->
+    <section data-track-area="office_gallery" class="card p-6 sm:p-8 reveal" aria-labelledby="office-gallery-h">
+        <div class="flex items-center gap-3 mb-5">
+            <span class="icon-chip w-10 h-10 text-xl rounded-xl"><i class="ph-fill ph-images" aria-hidden="true"></i></span>
+            <h2 id="office-gallery-h" class="text-xl sm:text-2xl font-extrabold text-navy"><?= __('office_gallery_h') ?></h2>
+            <span class="count-pill"><?= count($galleryPhotos) ?></span>
+        </div>
+        <ul class="og-grid og-grid--n<?= count($galleryPhotos) ?>" data-gallery>
+            <?php foreach (array_values($galleryPhotos) as $gi => $gp):
+                [$gAlt, $gLang] = office_photo_page_alt($gp, $office);
+                $gSet = office_photo_srcset($gp, $office);
+                $gSrc = imageUrl($gp['path_md'] ?: $gp['path']); ?>
+            <li>
+                <a href="<?= e(imageUrl($gp['path'])) ?>" class="og-item" data-gallery-item>
+                    <img src="<?= e($gSrc) ?>"<?= $gSet ? ' srcset="' . e($gSet) . '" sizes="(min-width: 640px) ' . ($gi === 0 && count($galleryPhotos) === 5 ? '66vw' : '33vw') . ', 80vw"' : '' ?>
+                         alt="<?= e($gAlt) ?>"<?= $gLang ? ' lang="' . $gLang . '"' : '' ?><?= $gp['width'] ? ' width="' . (int)$gp['width'] . '" height="' . (int)$gp['height'] . '"' : '' ?> loading="lazy" decoding="async">
+                </a>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+    <dialog class="og-box" data-gallery-box aria-labelledby="office-gallery-h">
+        <img src="" alt="" data-gallery-img>
+        <button type="button" class="og-box__btn og-box__close" data-gallery-close aria-label="<?= e(__('gallery_close')) ?>"><i class="ph ph-x" aria-hidden="true"></i></button>
+        <button type="button" class="og-box__btn og-box__prev" data-gallery-step="-1" aria-label="<?= e(__('gallery_prev')) ?>"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+        <button type="button" class="og-box__btn og-box__next" data-gallery-step="1" aria-label="<?= e(__('gallery_next')) ?>"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+        <p class="og-box__count" data-gallery-count aria-live="polite"></p>
+    </dialog>
+    <script>
+    (function () {
+        var box = document.querySelector('[data-gallery-box]');
+        if (!box || typeof box.showModal !== 'function') return; // old browsers just open the image link
+        var items = [].slice.call(document.querySelectorAll('[data-gallery-item]'));
+        var img = box.querySelector('[data-gallery-img]'), count = box.querySelector('[data-gallery-count]');
+        var rtl = document.documentElement.dir === 'rtl', at = 0, x0 = null;
+        function show(i) {
+            at = (i + items.length) % items.length;
+            var thumb = items[at].querySelector('img');
+            img.src = items[at].href; img.alt = thumb.alt;
+            if (thumb.lang) img.lang = thumb.lang; else img.removeAttribute('lang');
+            count.textContent = (at + 1) + ' / ' + items.length;
+        }
+        items.forEach(function (a, i) {
+            a.addEventListener('click', function (e) { e.preventDefault(); show(i); box.showModal(); });
+        });
+        box.querySelector('[data-gallery-close]').addEventListener('click', function () { box.close(); });
+        [].forEach.call(box.querySelectorAll('[data-gallery-step]'), function (b) {
+            b.addEventListener('click', function () { show(at + Number(b.getAttribute('data-gallery-step'))); });
+        });
+        box.addEventListener('click', function (e) { if (e.target === box) box.close(); }); // click outside the photo
+        box.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') show(at + ((e.key === 'ArrowRight') !== rtl ? 1 : -1));
+        });
+        box.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+        box.addEventListener('pointerup', function (e) {
+            if (x0 === null) return;
+            var dx = e.clientX - x0; x0 = null;
+            if (Math.abs(dx) > 50) show(at + ((dx < 0) !== rtl ? 1 : -1));
+        });
+        box.addEventListener('close', function () { img.removeAttribute('src'); });
+    })();
+    </script>
+    <?php endif; ?>
 
     <!-- FAQ + quick access -->
     <div class="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

@@ -26,8 +26,9 @@ $ext = strtolower($m[3]);
 
 header('Content-Type: ' . $types[$ext]);
 header('X-Content-Type-Options: nosniff');
-// File names are unique (a replaced image gets a new name), so they can be cached for long
-header('Cache-Control: public, max-age=2592000');
+// File names are unique (a replaced image gets a new name), so images never change at their address: cached for a
+// year (browsers and Cloudflare). PDFs keep 30 days.
+header('Cache-Control: ' . ($ext === 'pdf' ? 'public, max-age=2592000' : 'public, max-age=31536000, immutable'));
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
 header('ETag: ' . $etag);
 if ($ext === 'pdf') header('Content-Disposition: inline; filename="' . basename($path) . '"');
