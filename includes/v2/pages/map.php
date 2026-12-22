@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'lat' => (float)$o['latitude'],
         'lon' => (float)$o['longitude'],
         'display_name' => e($o['display_name']),
-        'country' => e($o['country']),
+        'country' => e(countryLabel($o)),
         'url' => officeUrl($o['slug']),
         'country_code' => strtoupper((string)$o['country_code']),
     ], $offices), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;

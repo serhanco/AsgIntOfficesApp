@@ -157,6 +157,20 @@ function seoCountryName(?string $code, string $fallback): string {
     return $fallback;
 }
 
+/** ItemList of pages (name, url): the offices list, the upcoming events list. */
+function sdItemList(string $name, array $items): array {
+    $list = [];
+    foreach (array_values($items) as $i => [$itemName, $url]) {
+        $list[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $itemName, 'url' => $url];
+    }
+    return ['@type' => 'ItemList', 'name' => $name, 'numberOfItems' => count($list), 'itemListElement' => $list];
+}
+
+/** Country name to show visitors, in their language; the stored (English) name when intl has none. */
+function countryLabel(array $row): string {
+    return seoCountryName($row['country_code'] ?? '', (string)($row['country'] ?? ''));
+}
+
 /** og:locale value (ll_CC) for the current language. */
 function seoOgLocale(): string {
     $map = ['en' => 'en_US', 'tr' => 'tr_TR', 'de' => 'de_DE', 'fr' => 'fr_FR', 'ru' => 'ru_RU', 'uk' => 'uk_UA', 'ar' => 'ar_AR',

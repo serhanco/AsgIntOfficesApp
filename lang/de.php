@@ -260,4 +260,12 @@ return [
     'gallery_close' => 'Schließen',
     'gallery_prev' => 'Vorheriges Foto',
     'gallery_next' => 'Nächstes Foto',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'In welchen Ländern ist Acıbadem vertreten?',
+    'offices_answer' => 'Acıbadem hat %2$d internationale Büros in %1$d Ländern: %3$s.',
+    'offices_answer_note' => 'Es sind Patientenservice- und Informationsbüros, keine Kliniken; die Behandlung erfolgt in Acıbadem-Krankenhäusern in der Türkei.',
+    'seo_offices_desc' => 'Adressen, Telefonnummern und E-Mails der %1$d internationalen Acıbadem-Büros in %2$d Ländern. Finden Sie das Büro in Ihrer Nähe.',
+    'seo_events_desc' => 'Arztbesuche von Acıbadem, kostenlose Beratungstage, Vorträge und Messen: %d kommende Veranstaltungen. Finden Sie eine in Ihrer Stadt.',
+    // World map description for search engines
+    'seo_map_desc' => 'Alle %1$d internationalen Acıbadem-Büros in %2$d Ländern auf einer interaktiven Weltkarte. Tippen Sie auf eine Markierung für Adresse, Telefon und Route.',
 ];

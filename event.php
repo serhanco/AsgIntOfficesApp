@@ -190,7 +190,7 @@ require __DIR__ . '/includes/v2/header.php';
                                 <?php elseif ($l['floating']): ?>
                                 <?php else: ?>
                                 <h3 class="mt-1 text-lg font-extrabold text-ink flex items-center gap-2 min-w-0">
-                                    <?php if ($l['country_code']): ?><img src="<?= e(getFlagUrl($l['country_code'])) ?>" alt="<?= e($l['country']) ?>" width="22" height="16" class="w-[22px] h-4 object-cover rounded-[3px] flex-shrink-0"><?php endif; ?>
+                                    <?php if ($l['country_code']): ?><img src="<?= e(getFlagUrl($l['country_code'])) ?>" alt="<?= e(countryLabel($l)) ?>" width="22" height="16" class="w-[22px] h-4 object-cover rounded-[3px] flex-shrink-0"><?php endif; ?>
                                     <bdi class="truncate"><?= e($l['name']) ?></bdi>
                                 </h3>
                                 <?php if ($l['address'] !== '' || ($l['at_venue'] && $l['city'] !== '')): ?>
@@ -245,7 +245,7 @@ require __DIR__ . '/includes/v2/header.php';
                     <?php if ($r['kind'] === 'office'): ?>
                     <a href="<?= e(officeUrl($r['office']['slug'])) ?>" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:border-aqua"><i class="ph-fill ph-buildings text-azure" aria-hidden="true"></i><bdi><?= e($r['office']['display_name']) ?></bdi></a>
                     <?php else: ?>
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink"><img src="<?= e(getFlagUrl($r['country_code'])) ?>" alt="" width="18" height="13" loading="lazy" class="w-[18px] h-[13px] object-cover rounded-[3px]"><bdi><?= e($r['country']) ?></bdi></span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink"><img src="<?= e(getFlagUrl($r['country_code'])) ?>" alt="" width="18" height="13" loading="lazy" class="w-[18px] h-[13px] object-cover rounded-[3px]"><bdi><?= e(countryLabel($r)) ?></bdi></span>
                     <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'lat' => $l['lat'],
         'lon' => $l['lon'],
         'display_name' => e($l['name']),
-        'country' => e($l['country']),
+        'country' => e(countryLabel($l)),
         'url' => '#stop-' . (array_search($l, $stops, true) + 1),
     ], $mapStops), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
     var map = initMap('event-map', stops, {

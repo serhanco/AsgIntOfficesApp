@@ -262,4 +262,12 @@ return [
     'gallery_close' => 'Mbyll',
     'gallery_prev' => 'Fotoja e mëparshme',
     'gallery_next' => 'Fotoja tjetër',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'Në cilat vende ndodhet Acıbadem?',
+    'offices_answer' => 'Acıbadem ka %2$d zyra ndërkombëtare në %1$d vende: %3$s.',
+    'offices_answer_note' => 'Këto janë zyra mbështetjeje dhe informimi për pacientët, jo klinika; trajtimi bëhet në spitalet Acıbadem në Turqi.',
+    'seo_offices_desc' => 'Adresat, telefonat dhe e-mailet e %1$d zyrave ndërkombëtare të Acıbadem në %2$d vende. Gjeni zyrën më të afërt.',
+    'seo_events_desc' => 'Vizita mjekësh të Acıbadem, ditë konsultash falas, prezantime dhe panaire: %d evente të ardhshme. Gjeni një në qytetin tuaj.',
+    // World map description for search engines
+    'seo_map_desc' => '%1$d zyrat ndërkombëtare të Acıbadem në %2$d vende në një hartë interaktive të botës. Prekni një shenjë për adresën, telefonin dhe lokacionin.',
 ];

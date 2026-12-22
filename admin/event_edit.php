@@ -211,6 +211,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             // Address changed: the old one (QR codes, ads) forwards to the new one
             if (!empty($oldSlug) && $oldSlug !== $event['slug']) seoRememberMove('/event/' . $oldSlug, '/event/' . $event['slug']);
+            // Tell Bing/Yandex now (public, listed events only)
+            indexNowEvent($event, (string)($oldSlug ?? ''));
             header('Location: event_edit.php?id=' . $id . '&saved=1');
             exit;
         } catch (PDOException $e) {
@@ -305,6 +307,7 @@ function stopRow(int $i, array $s, array $offices, callable $h, string $input): 
             <?php if ($error): ?><div class="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg max-w-3xl"><?= $h($error) ?></div><?php endif; ?>
             <?php if ($success): ?><div class="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg max-w-3xl"><?= $h($success) ?></div><?php endif; ?>
 
+            <?php if ($isEdit && empty($event['external_only']) && !array_filter(array_column($stops, 'starts_on'))): ?><div class="mb-4 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg max-w-3xl text-sm">Bu etkinliğin hiçbir lokasyonunda tarih yok. Tarih girilmeden Google bu sayfayı etkinlik olarak tanıyamaz (arama sonuçlarında tarih ve yer bilgisiyle çıkmaz). Tarih henüz belli değilse sorun değil, belli olunca ekleyin.</div><?php endif; ?>
             <?php if ($readOnly): ?><div class="mb-4 bg-gray-50 border border-gray-200 text-gray-700 px-4 py-3 rounded-lg max-w-3xl text-sm"><?= $event['is_published'] ? 'Bu etkinlik yayında; değişiklikleri yöneticiler yapar.' : 'Bu taslağı başka biri ekledi; yalnızca inceleyebilirsiniz.' ?></div><?php endif; ?>
             <form method="POST" enctype="multipart/form-data" class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 md:p-6 max-w-3xl space-y-6">
                 <?= csrf_field() ?>

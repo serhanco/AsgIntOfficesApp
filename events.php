@@ -44,7 +44,12 @@ foreach ($upcoming as $ev) { if ($ev['start']) { $firstDate = max($ev['start'], 
 $pageTitle = __('events_title');
 $currentPage = 'events';
 $needsMap = false;
-$metaDescription = __('events_subtitle');
+$listedUpcoming = array_values(array_filter($upcoming, fn($ev) => !$ev['href_ext'] && $ev['visibility'] === 'listed'));
+$metaDescription = $listedUpcoming ? __('seo_events_desc', count($listedUpcoming)) : __('events_subtitle');
+$jsonLd = [
+    sdItemList(__('events_title'), array_map(fn($ev) => [$ev['title'], seoUrl('/event/' . $ev['slug'], $ev['content_lang'])], $listedUpcoming)),
+    sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('events_title'), seoUrl('/events')]]),
+];
 
 require __DIR__ . '/includes/v2/header.php';
 
