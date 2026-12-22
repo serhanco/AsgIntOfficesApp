@@ -14,6 +14,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'delete' && isset($_POST['id
     if ($oldSlug !== '') seoRememberMove('/office/' . $oldSlug, '/nearest');
     $stmt = $db->prepare("DELETE FROM offices WHERE id = ?");
     $stmt->execute([$id]);
+    if ($oldSlug !== '') indexNowPing(['/offices', '/office/' . $oldSlug]);
     header('Location: offices.php?msg=deleted');
     exit;
 }
@@ -23,6 +24,9 @@ if (isset($_POST['action']) && $_POST['action'] === 'toggle_active' && isset($_P
     $id = (int)$_POST['id'];
     $stmt = $db->prepare("UPDATE offices SET is_active = NOT is_active WHERE id = ?");
     $stmt->execute([$id]);
+    $stmt = $db->prepare("SELECT slug, country_code FROM offices WHERE id = ?");
+    $stmt->execute([$id]);
+    if ($row = $stmt->fetch()) indexNowOffice($row['slug'], $row['country_code']);
     header('Location: offices.php?msg=updated');
     exit;
 }
@@ -54,6 +58,7 @@ $msg = $_GET['msg'] ?? '';
             <a href="events.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Etkinlikler</a>
             <a href="event_requests.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Talepler</a>
             <a href="settings.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Ayarlar</a>
+            <a href="seo_check.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Arama kontrolü</a>
             <a href="admins.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Yöneticiler</a>
             <a href="../apply_update.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Güncellemeler</a>
             <a href="../" target="_blank" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Siteyi gör ↗</a>

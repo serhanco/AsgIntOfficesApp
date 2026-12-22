@@ -13,6 +13,7 @@ RewriteRule ^nearest-beta/?$ / [R=301,L]
 RewriteRule ^contracted-institutions/?$ contracted-institutions.php [L,QSA]
 # Sitemap for search engines, built from the database on each request
 RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^sitemap-(pages|offices|events)\.xml$ sitemap.php?type=$1 [L,QSA]
 # The same list for people
 RewriteRule ^sitemap/?$ sitemap-page.php [L,QSA]
 # Site summary for AI assistants, built from the database

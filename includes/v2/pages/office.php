@@ -45,8 +45,8 @@ $tagStyle = [
     <div class="hero__shade"></div>
     <div class="wrap wrap--narrow relative pt-24 pb-10 sm:pt-32 md:pt-40 md:pb-14">
         <a href="<?= getBaseUrl() ?>/offices" class="rise inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1.5 text-sm font-semibold backdrop-blur-md hover:bg-white/20 transition-colors" style="-webkit-backdrop-filter: blur(12px)">
-            <?= getFlagImg($office['country'], $office['country_code']) ?>
-            <bdi><?= e($office['country']) ?></bdi>
+            <?= getFlagImg($countryName, $office['country_code']) ?>
+            <bdi><?= e($countryName) ?></bdi>
         </a>
         <h1 class="rise mt-4 text-4xl sm:text-5xl md:text-6xl" style="--d:.08s"><bdi><?= e($office['display_name']) ?></bdi></h1>
         <p class="hero__lead rise mt-3 flex items-start gap-2 text-sm sm:text-base max-w-2xl" style="--d:.14s">
@@ -94,7 +94,7 @@ $tagStyle = [
             $shownActs = array_merge($shownActs, $demoActs ?? []);
             ?>
             <div class="flex items-center justify-between gap-4 mb-6">
-                <h2 class="text-xl font-extrabold text-navy"><?= __('office_activities_h', '<bdi>' . e($office['country']) . '</bdi>') ?></h2>
+                <h2 class="text-xl font-extrabold text-navy"><?= __('office_activities_h', '<bdi>' . e($countryName) . '</bdi>') ?></h2>
                 <span class="count-pill"><?= count($shownActs) ?></span>
             </div>
             <div class="space-y-3">
@@ -350,7 +350,7 @@ $tagStyle = [
     <?php if (!empty($relatedOffices)): ?>
     <section data-track-area="office_related" class="pt-6 reveal">
         <div class="flex items-center gap-3 mb-5">
-            <h2 class="text-2xl font-extrabold text-navy"><?= __('office_other_in', '<bdi>' . e($office['country']) . '</bdi>') ?></h2>
+            <h2 class="text-2xl font-extrabold text-navy"><?= __('office_other_in', '<bdi>' . e($countryName) . '</bdi>') ?></h2>
             <span class="count-pill"><?= count($relatedOffices) ?></span>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -391,7 +391,7 @@ document.addEventListener('DOMContentLoaded', function () {
         lat: <?= (float)$office['latitude'] ?>,
         lon: <?= (float)$office['longitude'] ?>,
         display_name: <?= json_encode($office['display_name'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>,
-        country: <?= json_encode($office['country'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>
+        country: <?= json_encode($countryName, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>
     }], {
         center: [<?= (float)$office['latitude'] ?>, <?= (float)$office['longitude'] ?>],
         zoom: 16,

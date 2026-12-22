@@ -3,6 +3,7 @@ require_once __DIR__ . '/language.php';
 require_once __DIR__ . '/events.php';
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/structured-data.php';
+require_once __DIR__ . '/indexnow.php';
 require_once __DIR__ . '/measurement.php';
 
 /**

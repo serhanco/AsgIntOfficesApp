@@ -260,4 +260,12 @@ return [
     'gallery_close' => 'Kapat',
     'gallery_prev' => 'Önceki fotoğraf',
     'gallery_next' => 'Sonraki fotoğraf',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'Acıbadem hangi ülkelerde?',
+    'offices_answer' => 'Acıbadem\'in %1$d ülkede %2$d uluslararası ofisi var: %3$s.',
+    'offices_answer_note' => 'Bu ofisler klinik değil, hasta destek ve bilgilendirme ofisleridir; tedavi Türkiye\'deki Acıbadem hastanelerinde yapılır.',
+    'seo_offices_desc' => 'Acıbadem\'in %2$d ülkedeki %1$d uluslararası ofisinin adres, telefon ve e-posta bilgileri. Size en yakın ofisi bulun.',
+    'seo_events_desc' => 'Acıbadem doktor ziyaretleri, ücretsiz konsültasyon günleri, sunumlar ve fuarlar: %d yaklaşan etkinlik. Şehrinizdekini bulun.',
+    // World map description for search engines
+    'seo_map_desc' => 'Acıbadem\'in %2$d ülkedeki %1$d uluslararası ofisi etkileşimli dünya haritasında. Adres, telefon ve yol tarifi için bir işarete dokunun.',
 ];

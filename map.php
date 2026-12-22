@@ -10,6 +10,7 @@ $offices = getAllOffices();
 $pageTitle = __('map_title');
 $currentPage = 'map';
 $needsMap = true;
-$metaDescription = __('map_floating_p');
+$metaDescription = __('seo_map_desc', count($offices), count(array_unique(array_column($offices, 'country_code'))));
+$jsonLd = [sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('map_title'), seoUrl('/map')]])];
 
 require __DIR__ . '/includes/v2/pages/map.php';

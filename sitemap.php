@@ -5,6 +5,9 @@
  * What is listed is decided in includes/sitemap-data.php; every page is given in all site languages (?lang=xx),
  * with hreflang links between the versions; the bare address (language from the browser) is the x-default link.
  * People get the same list as a page at /sitemap.
+ *
+ * /sitemap.xml is an index of three sitemaps, one per kind of page (/sitemap-pages.xml, /sitemap-offices.xml,
+ * /sitemap-events.xml), so Search Console reports indexing for each kind separately.
  */
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/db.php';
@@ -12,6 +15,8 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/sitemap-data.php';
 
 $entries = sitemapEntries();
+$groups = ['pages', 'offices', 'events'];
+$type = $_GET['type'] ?? '';
 
 header('Content-Type: application/xml; charset=utf-8');
 header('X-Robots-Tag: noindex');
@@ -26,6 +31,21 @@ if (extension_loaded('zlib') && !ini_get('zlib.output_compression')) {
 $x = fn(string $s) => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+
+if (!in_array($type, $groups, true)) {
+    // Index: one child sitemap per kind of page, dated by its newest change
+    echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($groups as $g) {
+        $dates = array_filter(array_column(array_filter($entries, fn($e) => $e['group'] === $g), 'lastmod'));
+        echo "  <sitemap>\n    <loc>" . $x(getBaseUrl() . '/sitemap-' . $g . '.xml') . "</loc>\n";
+        if ($dates) echo '    <lastmod>' . max($dates) . "</lastmod>\n";
+        echo "  </sitemap>\n";
+    }
+    echo "</sitemapindex>\n";
+    exit;
+}
+
+$entries = array_filter($entries, fn($e) => $e['group'] === $type);
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
 foreach ($entries as $entry) {
     if (!empty($entry['single'])) { // written in one language only (events): one address, no alternates

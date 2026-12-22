@@ -32,8 +32,8 @@ require __DIR__ . '/../header.php';
         <div class="relative w-full md:w-72">
             <select id="country-jump" onchange="scrollToCountry(this.value)" class="field" aria-label="<?= e(__('offices_jump_ph')) ?>">
                 <option value=""><?= __('offices_jump_ph') ?></option>
-                <?php foreach ($countries as $c): ?>
-                <option value="<?= e(strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $c['country']))) ?>"><?= e($c['country']) ?> (<?= $c['office_count'] ?>)</option>
+                <?php foreach ($groups as $g): ?>
+                <option value="<?= e($g['slug']) ?>"><?= e($g['label']) ?> (<?= count($g['offices']) ?>)</option>
                 <?php endforeach; ?>
             </select>
             <i class="ph ph-caret-down absolute end-5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" aria-hidden="true"></i>
@@ -49,9 +49,11 @@ require __DIR__ . '/../header.php';
     </div>
 
     <div class="columns-1 md:columns-2 xl:columns-3 gap-5">
-    <?php foreach ($grouped as $countryName => $countryOffices):
-        $cSlug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $countryName));
-        $cCode = $countryOffices[0]['country_code'];
+    <?php foreach ($groups as $g):
+        $countryName = $g['label'];
+        $cSlug = $g['slug'];
+        $cCode = $g['code'];
+        $countryOffices = $g['offices'];
     ?>
     <section data-track-area="offices_list" id="country-<?= e($cSlug) ?>" class="country-group card break-inside-avoid mb-5 p-2 reveal">
         <div class="flex items-center gap-3 px-4 pt-4 pb-3">
@@ -64,7 +66,7 @@ require __DIR__ . '/../header.php';
             <a href="<?= officeUrl($o['slug']) ?>"<?= trackAttrs(measureOfficeFields($o)) ?>
                class="office-card group flex items-center gap-3.5 p-3 rounded-2xl hover:bg-surface transition-colors"
                data-name="<?= strtolower(e($o['display_name'])) ?>"
-               data-country="<?= strtolower(e($o['country'])) ?>"
+               data-country="<?= e(mb_strtolower($o['country'] . ' ' . $countryName, 'UTF-8')) ?>"
                data-address="<?= strtolower(e($o['address'])) ?>">
                 <span class="icon-chip w-11 h-11 text-xl rounded-xl"><i class="ph-fill ph-buildings" aria-hidden="true"></i></span>
                 <span class="flex-1 min-w-0">
@@ -78,6 +80,13 @@ require __DIR__ . '/../header.php';
     </section>
     <?php endforeach; ?>
     </div>
+
+    <!-- Short answer: which countries (text from the same data as the list above) -->
+    <section data-track-area="offices_answer" class="card mt-5 p-6 sm:p-8 reveal">
+        <h2 class="text-lg sm:text-xl font-extrabold text-navy"><?= e(__('offices_answer_h')) ?></h2>
+        <p class="mt-3 text-ink leading-relaxed"><?= e(__('offices_answer', $totalCountries, $totalOffices, $countryList)) ?></p>
+        <p class="mt-2 text-muted text-sm leading-relaxed"><?= e(__('offices_answer_note')) ?></p>
+    </section>
 </div>
 
 </div>

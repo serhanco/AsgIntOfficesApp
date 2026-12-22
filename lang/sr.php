@@ -262,4 +262,12 @@ return [
     'gallery_close' => 'Zatvori',
     'gallery_prev' => 'Prethodna fotografija',
     'gallery_next' => 'Sledeća fotografija',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'U kojim zemljama je Acıbadem?',
+    'offices_answer' => 'Acıbadem ima %2$d međunarodnih kancelarija u %1$d zemalja: %3$s.',
+    'offices_answer_note' => 'To su kancelarije za podršku i informisanje pacijenata, a ne klinike; lečenje se obavlja u Acıbadem bolnicama u Turskoj.',
+    'seo_offices_desc' => 'Adrese, telefoni i e-mail adrese %1$d međunarodnih kancelarija Acıbadem u %2$d zemalja. Pronađite kancelariju najbližu vama.',
+    'seo_events_desc' => 'Posete Acıbadem lekara, dani besplatnih konsultacija, prezentacije i sajmovi: %d predstojećih događaja. Pronađite događaj u svom gradu.',
+    // World map description for search engines
+    'seo_map_desc' => '%1$d međunarodnih kancelarija Acıbadem u %2$d zemalja na interaktivnoj karti sveta. Dodirnite oznaku za adresu, telefon i putanju.',
 ];

@@ -27,6 +27,9 @@ $isPublished = function (int $eventId) use ($db): bool {
 
 if ($ready && ($_POST['action'] ?? '') === 'publish' && !$isContrib && $postId > 0) {
     $db->prepare("UPDATE events SET is_published = 1, updated_at = CURRENT_TIMESTAMP WHERE id = ?")->execute([$postId]);
+    $st = $db->prepare("SELECT * FROM events WHERE id = ?");
+    $st->execute([$postId]);
+    if ($row = $st->fetch()) indexNowEvent($row);
     header('Location: events.php?msg=published');
     exit;
 }
@@ -38,6 +41,7 @@ if ($ready && ($_POST['action'] ?? '') === 'delete' && isset($_POST['id']) && $c
     $oldSlug = (string)$stmt->fetchColumn();
     if ($oldSlug !== '') seoRememberMove('/event/' . $oldSlug, '/events');
     $db->prepare("DELETE FROM events WHERE id = ?")->execute([(int)$_POST['id']]);
+    if ($oldSlug !== '') indexNowPing(['/events', '/event/' . $oldSlug]);
     header('Location: events.php?msg=deleted');
     exit;
 }

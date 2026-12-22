@@ -262,4 +262,12 @@ return [
     'gallery_close' => 'Închide',
     'gallery_prev' => 'Fotografia anterioară',
     'gallery_next' => 'Fotografia următoare',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'În ce țări este prezent Acıbadem?',
+    'offices_answer' => 'Acıbadem are %2$d birouri internaționale în %1$d țări: %3$s.',
+    'offices_answer_note' => 'Acestea sunt birouri de sprijin și informare pentru pacienți, nu clinici; tratamentul are loc în spitalele Acıbadem din Turcia.',
+    'seo_offices_desc' => 'Adresele, telefoanele și e-mailurile celor %1$d birouri internaționale Acıbadem din %2$d țări. Găsiți biroul cel mai apropiat.',
+    'seo_events_desc' => 'Vizite ale medicilor Acıbadem, zile de consultații gratuite, prezentări și târguri: %d evenimente viitoare. Găsiți unul în orașul dvs.',
+    // World map description for search engines
+    'seo_map_desc' => 'Cele %1$d birouri internaționale Acıbadem din %2$d țări pe o hartă interactivă a lumii. Atingeți un reper pentru adresă, telefon și indicații.',
 ];

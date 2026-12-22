@@ -312,4 +312,12 @@ return [
     'gallery_close' => 'Close',
     'gallery_prev' => 'Previous photo',
     'gallery_next' => 'Next photo',
+    // Offices list answer and page descriptions
+    'offices_answer_h' => 'In which countries is Acıbadem?',
+    'offices_answer' => 'Acıbadem has %2$d international offices in %1$d countries: %3$s.',
+    'offices_answer_note' => 'These are patient-support and information offices, not clinics; treatment takes place at Acıbadem hospitals in Türkiye.',
+    'seo_offices_desc' => 'Addresses, phone numbers and e-mails of Acıbadem\'s %1$d international offices in %2$d countries. Find the office nearest to you.',
+    'seo_events_desc' => 'Acıbadem doctor visits, free consultation days, talks and fairs: %d upcoming events. Find one in your city.',
+    // World map description for search engines
+    'seo_map_desc' => 'All %1$d international Acıbadem offices in %2$d countries on an interactive world map. Tap a pin for the address, phone number and directions.',
 ];
