@@ -298,6 +298,7 @@ function stopRow(int $i, array $s, array $offices, callable $h, string $input): 
             <a href="events.php" class="text-gray-500 hover:text-gray-700">← Geri</a>
             <h2 class="text-xl font-semibold text-gray-800"><?= $readOnly ? 'Etkinliği İncele' : ($isEdit ? 'Etkinlik Düzenle' : ($isContrib ? 'Yeni Etkinlik (taslak)' : 'Yeni Etkinlik')) ?></h2>
             <?php if ($isEdit): ?><a href="<?= $h(eventUrl($event['slug'])) ?><?= !empty($event['external_only']) ? '?page=1' : '' ?>" target="_blank" class="ml-auto text-sm text-blue-600 hover:underline"><?= $event['is_published'] ? 'Sitede gör' : 'Önizle' ?> ↗</a><?php endif; ?>
+            <?php if ($isEdit && !$isContrib && landingReady()): $lpOn = in_array($id, landingEnabledIds(), true); ?><a href="event_landing.php?id=<?= $id ?>" class="text-sm font-medium <?= $lpOn ? 'text-purple-700' : 'text-gray-600' ?> hover:underline whitespace-nowrap">Özel landing<?= $lpOn ? ' (açık)' : '' ?> →</a><?php endif; ?>
         </header>
         <?= admin_mobile_nav('events.php') ?>
 

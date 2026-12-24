@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/mailer.php';
 require_admin_login();
 
 $db = getDb();
@@ -50,9 +51,33 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $values['acb_map_btn'] = ($_POST['acb_map_btn'] ?? '') === '1' ? '1' : '0';
     $values['office_whatsapp'] = ($_POST['office_whatsapp'] ?? '') === '1' ? '1' : '0';
     $values['footer_whatsapp'] = ($_POST['footer_whatsapp'] ?? '') === '1' ? '1' : '0';
+    // E-mail (SMTP) for the landing page registration notifications. The password is only replaced when a new one is typed.
+    foreach (['smtp_host' => 190, 'smtp_user' => 190, 'mail_from' => 190, 'mail_from_name' => 120, 'mail_cc_all' => 1000] as $k => $max) {
+        $values[$k] = mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
+    }
+    $port = trim((string)($_POST['smtp_port'] ?? ''));
+    if ($port !== '' && !preg_match('/^\d{2,5}$/', $port)) $err = 'SMTP portu bir sayı olmalı (genellikle 587 veya 465).';
+    $values['smtp_port'] = $port;
+    $values['smtp_secure'] = in_array($_POST['smtp_secure'] ?? '', ['tls', 'ssl', 'none'], true) ? $_POST['smtp_secure'] : 'tls';
+    $newPass = (string)($_POST['smtp_pass'] ?? '');
+    if ($newPass !== '') $values['smtp_pass'] = $newPass;
+    if (isset($_POST['smtp_pass_clear'])) $values['smtp_pass'] = '';
+    if ($values['mail_from'] !== '' && !filter_var($values['mail_from'], FILTER_VALIDATE_EMAIL)) $err = 'Gönderen adresi geçerli bir e-posta olmalı.';
+    foreach (preg_split('/[\s,;]+/', $values['mail_cc_all'], -1, PREG_SPLIT_NO_EMPTY) as $a) {
+        if (!filter_var($a, FILTER_VALIDATE_EMAIL)) { $err = 'Her kayıtta CC: "' . $a . '" geçerli bir e-posta adresi değil.'; break; }
+    }
+    $testTo = trim((string)($_POST['mail_test_to'] ?? ''));
+    if (isset($_POST['mail_test']) && !filter_var($testTo, FILTER_VALIDATE_EMAIL)) $err = 'Test e-postası için geçerli bir alıcı adresi yazın.';
     if ($err === '') {
         $st = $db->prepare("INSERT INTO site_settings (skey, svalue) VALUES (?, ?) ON DUPLICATE KEY UPDATE svalue = VALUES(svalue)");
         foreach ($values as $k => $v) $st->execute([$k, $v]);
+        if (isset($_POST['mail_test'])) {
+            $GLOBALS['__site_settings_reload'] = true;
+            $testErr = sendMailTestNow($testTo);
+            $_SESSION['mail_test_result'] = $testErr === '' ? 'ok:' . $testTo : 'err:' . $testErr;
+            header('Location: settings.php?msg=mailtest#mail');
+            exit;
+        }
         header('Location: settings.php?msg=saved');
         exit;
     }
@@ -62,10 +87,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $err !== '') {
     $cur = $_POST;
 } else {
     $cur = [];
-    if ($ready) foreach (array_merge(array_keys($fields), ['ga4_id', 'consent_mode', 'stat_served', 'acb_hospitals', 'acb_years', 'acb_map_btn', 'office_whatsapp', 'footer_whatsapp', 'measure_method', 'gtm_id', 'meta_pixel_id']) as $k) $cur[$k] = siteSetting($k);
+    if ($ready) foreach (array_merge(array_keys($fields), ['ga4_id', 'consent_mode', 'stat_served', 'acb_hospitals', 'acb_years', 'acb_map_btn', 'office_whatsapp', 'footer_whatsapp', 'measure_method', 'gtm_id', 'meta_pixel_id',
+        'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'mail_from', 'mail_from_name', 'mail_cc_all']) as $k) $cur[$k] = siteSetting($k);
 }
 $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
-$nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => 'Ekipler', 'events.php' => 'Etkinlikler', 'event_requests.php' => 'Talepler', 'settings.php' => 'Ayarlar', 'admins.php' => 'Yöneticiler', '../apply_update.php' => 'Güncellemeler'];
+
+/** Sends the Ayarlar test mail with the settings just saved. Returns '' on success, else the error. */
+function sendMailTestNow(string $to): string {
+    return sendSiteMail([$to], [], 'Acıbadem World: test e-postası', mailLayout('acibadem.world', 'Test e-postası', 'Bu e-posta Ayarlar → E-posta gönderimi bölümünden gönderildi. Geldiyse özel landing kayıt bildirimleri de bu ayarlarla gönderilir.', [['Sunucu', mailSetting('smtp_host')], ['Gönderen', mailSetting('mail_from') ?: mailSetting('smtp_user')], ['Zaman', date('d.m.Y H:i')]]), 'Test e-postası. Ayarlar doğru.');
+}
+$nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => 'Ekipler', 'events.php' => 'Etkinlikler', 'event_requests.php' => 'Talepler', 'event_registrations.php' => 'Kayıtlar', 'settings.php' => 'Ayarlar', 'admins.php' => 'Yöneticiler', '../apply_update.php' => 'Güncellemeler'];
 ?>
 <!DOCTYPE html>
 <html lang="tr">
@@ -109,6 +140,10 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
                 <?php endif; ?>
                 <?php if ($err): ?>
                     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg"><?= $h($err) ?></div>
+                <?php endif; ?>
+                <?php $mt = ($_GET['msg'] ?? '') === 'mailtest' ? (string)($_SESSION['mail_test_result'] ?? '') : ''; unset($_SESSION['mail_test_result']); ?>
+                <?php if ($mt !== ''): ?>
+                    <div class="<?= strpos($mt, 'ok:') === 0 ? 'bg-green-50 border-green-200 text-green-700' : 'bg-red-50 border-red-200 text-red-700' ?> border px-4 py-3 rounded-lg">Ayarlar kaydedildi. <?= strpos($mt, 'ok:') === 0 ? 'Test e-postası gönderildi: ' . $h(substr($mt, 3)) . ' (gelen kutusunu ve spam klasörünü kontrol edin).' : 'Test e-postası gönderilemedi: ' . $h(substr($mt, 4)) ?></div>
                 <?php endif; ?>
 
                 <form method="POST" class="space-y-6">
@@ -201,6 +236,42 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
                             <p class="text-xs">Özel kod alanlarındaki GA4/GTM/Meta kodları yukarıdaki seçimden bağımsız yüklenir. Ölçüm kodunu yalnızca bu bölümdeki alanlara girin, özel kod alanından silin.</p>
                         </div>
                         <?php endif; ?>
+                    </section>
+
+                    <section id="mail" class="bg-white border border-gray-200 rounded-lg shadow-sm p-5 md:p-6">
+                        <h3 class="font-semibold text-gray-900">E-posta gönderimi (özel landing kayıt bildirimleri)</h3>
+                        <p class="text-sm text-gray-600 mt-1">Özel landing sayfalarındaki formdan kayıt geldiğinde etkinliğe girilen alıcılara e-posta gider. Bunun için bir e-posta hesabının SMTP bilgileri gerekir (Hostinger e-posta, kurumsal e-posta vb.). Ayar yokken kayıtlar yine saklanır, yalnız e-posta gitmez.</p>
+                        <?php $src = fn($k) => mailSettingSource($k) === 'config' ? '<span class="text-xs text-blue-700"> (config.php\'deki değer geçerli)</span>' : ''; ?>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <label class="block"><span class="text-xs font-medium text-gray-700">SMTP sunucusu<?= $src('smtp_host') ?></span>
+                                <input type="text" name="smtp_host" value="<?= $h($cur['smtp_host'] ?? '') ?>" placeholder="smtp.hostinger.com" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 font-mono" dir="ltr"></label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="block"><span class="text-xs font-medium text-gray-700">Port<?= $src('smtp_port') ?></span>
+                                    <input type="text" name="smtp_port" value="<?= $h($cur['smtp_port'] ?? '') ?>" placeholder="587" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 font-mono" dir="ltr"></label>
+                                <label class="block"><span class="text-xs font-medium text-gray-700">Güvenlik</span>
+                                    <select name="smtp_secure" class="mt-1 w-full border border-gray-300 rounded-md px-2 py-2">
+                                        <?php $sec = $cur['smtp_secure'] ?? 'tls'; foreach (['tls' => 'TLS (587)', 'ssl' => 'SSL (465)', 'none' => 'Yok'] as $k => $l): ?><option value="<?= $k ?>" <?= $sec === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?>
+                                    </select></label>
+                            </div>
+                            <label class="block"><span class="text-xs font-medium text-gray-700">Kullanıcı (e-posta hesabı)<?= $src('smtp_user') ?></span>
+                                <input type="text" name="smtp_user" value="<?= $h($cur['smtp_user'] ?? '') ?>" placeholder="noreply@acibadem.world" autocomplete="off" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 font-mono" dir="ltr"></label>
+                            <label class="block"><span class="text-xs font-medium text-gray-700">Şifre<?= $src('smtp_pass') ?></span>
+                                <input type="password" name="smtp_pass" value="" placeholder="<?= mailSetting('smtp_pass') !== '' ? '•••••••• (kayıtlı, değiştirmek için yazın)' : 'Şifre' ?>" autocomplete="new-password" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2" dir="ltr">
+                                <?php if (siteSetting('smtp_pass') !== ''): ?><span class="mt-1 inline-flex items-center gap-1 text-xs text-gray-600"><input type="checkbox" name="smtp_pass_clear" value="1"> Kayıtlı şifreyi sil</span><?php endif; ?></label>
+                            <label class="block"><span class="text-xs font-medium text-gray-700">Gönderen adresi <span class="font-normal text-gray-500">(boşsa kullanıcı)</span><?= $src('mail_from') ?></span>
+                                <input type="email" name="mail_from" value="<?= $h($cur['mail_from'] ?? '') ?>" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 font-mono" dir="ltr"></label>
+                            <label class="block"><span class="text-xs font-medium text-gray-700">Gönderen adı<?= $src('mail_from_name') ?></span>
+                                <input type="text" name="mail_from_name" value="<?= $h($cur['mail_from_name'] ?? '') ?>" placeholder="Acıbadem International" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2"></label>
+                            <label class="block sm:col-span-2"><span class="text-xs font-medium text-gray-700">Her kayıtta CC <span class="font-normal text-gray-500">(tüm etkinliklerde bilgiye girecek adresler; virgülle ayırın)</span><?= $src('mail_cc_all') ?></span>
+                                <input type="text" name="mail_cc_all" value="<?= $h($cur['mail_cc_all'] ?? '') ?>" class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 font-mono" dir="ltr"></label>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Şifre veritabanında saklanır ve bu ekranda bir daha gösterilmez. İsterseniz sunucudaki config.php'ye <code>define('SMTP_PASS', '...');</code> yazabilirsiniz; o zaman buradaki değerin yerine o kullanılır (diğer alanlar için SMTP_HOST, SMTP_USER, MAIL_FROM, MAIL_CC_ALL).</p>
+                        <div class="mt-4 flex flex-wrap items-end gap-3 rounded-md border border-gray-200 bg-gray-50 p-3">
+                            <label class="block text-sm"><span class="text-xs font-medium text-gray-700">Test alıcısı</span>
+                                <input type="email" name="mail_test_to" value="" placeholder="adiniz@ornek.com" class="mt-1 w-64 max-w-full border border-gray-300 rounded-md px-3 py-2" dir="ltr"></label>
+                            <button type="submit" name="mail_test" value="1" class="bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 px-4 py-2 rounded-md text-sm font-medium">Kaydet ve test e-postası gönder</button>
+                            <span class="text-xs text-gray-600">Durum: <?= mailConfigured() ? '<b class="text-green-700">ayarlı</b>' : '<b class="text-gray-700">ayarlı değil</b>' ?></span>
+                        </div>
                     </section>
 
                     <section class="bg-white border border-gray-200 rounded-lg shadow-sm p-5 md:p-6">

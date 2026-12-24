@@ -50,6 +50,10 @@ if ($reqReady) {
     $n = $one("SELECT COUNT(*) FROM event_requests WHERE status = 'new'");
     if ($n > 0) array_unshift($todo, [$n . ' etkinlik talebi yanıt bekliyor', 'Talepler', 'event_requests.php', 'blue']);
 }
+if (landingReady()) {
+    $n = $one("SELECT COUNT(*) FROM event_registrations WHERE status = 'new'");
+    if ($n > 0) array_unshift($todo, [$n . ' yeni etkinlik kaydı (landing formu)', 'Kayıtlar', 'event_registrations.php?status=new', 'blue']);
+}
 if ($hasWhatsapp && officeWhatsappEnabled()) { // while switched off in Ayarlar, empty numbers are not a to-do
     $n = $one("SELECT COUNT(*) FROM offices WHERE is_active = 1 AND (whatsapp IS NULL OR whatsapp = '')");
     if ($n > 0) $todo[] = [$n . ' ofiste WhatsApp numarası boş (butonu görünmez)', 'Ofisler', 'offices.php', 'blue'];
@@ -61,7 +65,7 @@ $undated = count(array_filter($upcoming, fn($e) => !$e['start']));
 if ($undated > 0) $todo[] = [$undated . ' etkinliğin tarihi yok', 'Etkinlikler', 'events.php', 'blue'];
 
 $fmt = fn($d) => $d ? date('d.m.Y', strtotime($d)) : 'Tarih yok';
-$nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => 'Ekipler', 'events.php' => 'Etkinlikler', 'event_requests.php' => 'Talepler', 'settings.php' => 'Ayarlar', 'admins.php' => 'Yöneticiler', '../apply_update.php' => 'Güncellemeler'];
+$nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => 'Ekipler', 'events.php' => 'Etkinlikler', 'event_requests.php' => 'Talepler', 'event_registrations.php' => 'Kayıtlar', 'settings.php' => 'Ayarlar', 'admins.php' => 'Yöneticiler', '../apply_update.php' => 'Güncellemeler'];
 $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>

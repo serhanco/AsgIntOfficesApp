@@ -96,6 +96,8 @@ function detectLangFromHeader(string $header): ?string {
     if ($lang === null && isset($_COOKIE['user_lang']) && in_array($_COOKIE['user_lang'], $supported, true)) {
         $lang = $_COOKIE['user_lang'];
     }
+    // The visitor picked this language (now or on an earlier visit); a page may otherwise choose its own
+    $GLOBALS['lang_chosen'] = $lang !== null;
 
     // 3. Browser / device language list
     if ($lang === null && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
@@ -125,6 +127,20 @@ function detectLangFromHeader(string $header): ?string {
     $GLOBALS['current_lang']    = $lang;
     $GLOBALS['__translations']  = $translations;
 })();
+
+/**
+ * Switch the language of this one page (no cookie): e.g. a special event landing page opens in the event's own
+ * language when the visitor has not picked one. Call before any text is printed.
+ */
+function setPageLang(string $lang): void {
+    if (!in_array($lang, SUPPORTED_LANGS, true) || $lang === ($GLOBALS['current_lang'] ?? '')) return;
+    $translations = require __DIR__ . '/../lang/' . DEFAULT_LANG . '.php';
+    if ($lang !== DEFAULT_LANG && file_exists(__DIR__ . '/../lang/' . $lang . '.php')) {
+        $translations = array_merge($translations, require __DIR__ . '/../lang/' . $lang . '.php');
+    }
+    $GLOBALS['current_lang'] = $lang;
+    $GLOBALS['__translations'] = $translations;
+}
 
 /**
  * Translate a key.
