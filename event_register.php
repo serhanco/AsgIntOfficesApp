@@ -46,27 +46,48 @@ $event = $slug !== '' ? getEventBySlug($slug) : null;
 $landing = $event ? getEventLanding((int)$event['id']) : null;
 if (!$event || !$landing || !$landing['is_enabled'] || $landing['form_mode'] !== 'on') reg_done(404, 'error');
 $backUrl = $event['url'];
+// Same language as the page the visitor filled in (country names, the consent text that is stored)
+$pageLang = $str('page_lang', 8);
+if ($pageLang !== '') setPageLang($pageLang);
 
 if ($str('website', 50) !== '') reg_done(200, 'ok'); // honeypot: pretend success so bots move on
 
-$fields = LANDING_FORM_TYPES[$landing['form_type']]['fields'];
+$modes = landingFieldModes($landing);
 $reg = [
     'full_name'   => $str('full_name', 200),
-    'email'       => $str('email', 200),
-    'phone'       => $str('phone', 60),
-    'institution' => isset($fields['institution']) ? $str('institution', 200) : '',
-    'country'     => strtolower($str('country', 5)),
+    'email'       => $modes['email'] !== 'hidden' ? $str('email', 200) : '',
+    'phone'       => $modes['phone'] !== 'hidden' ? $str('phone', 60) : '',
+    'institution' => $modes['institution'] !== 'hidden' ? $str('institution', 200) : '',
+    'country'     => $modes['country'] !== 'hidden' ? strtolower($str('country', 5)) : '',
 ];
 $bad = [];
-foreach ($fields as $f => $required) {
-    $v = $f === 'country' ? $reg['country'] : $reg[$f];
-    if ($required && $v === '') $bad[] = $f;
+if ($reg['full_name'] === '') $bad[] = 'full_name';
+foreach ($modes as $f => $mode) {
+    if ($mode === 'required' && $reg[$f] === '') $bad[] = $f;
 }
 if ($reg['email'] !== '' && !filter_var($reg['email'], FILTER_VALIDATE_EMAIL)) $bad[] = 'email';
 if ($reg['phone'] !== '' && strlen(preg_replace('/\D/', '', $reg['phone'])) < 6) $bad[] = 'phone';
 $lang = langHtml();
 $countryOptions = landingCountryOptions($landing, $event, $GLOBALS['current_lang'] ?? 'en');
 if ($reg['country'] !== '' && !isset($countryOptions[$reg['country']])) $bad[] = 'country';
+
+// The event's own questions: answers are kept together with the question text as it was asked
+$answers = [];
+$posted = is_array($_POST['q'] ?? null) ? $_POST['q'] : [];
+foreach ($landing['questions'] as $q) {
+    $raw = $posted[$q['id']] ?? '';
+    $raw = is_string($raw) ? trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', ' ', $raw)) : '';
+    $val = '';
+    switch ($q['type']) {
+        case 'textarea': $val = mb_substr(preg_replace("/\R{3,}/u", "\n\n", str_replace("\r\n", "\n", $raw)), 0, 2000); break;
+        case 'select':
+        case 'radio':    $val = in_array($raw, $q['options'], true) ? $raw : ''; if ($raw !== '' && $val === '') $bad[] = 'q[' . $q['id'] . ']'; break;
+        case 'checkbox': $val = $raw === 'yes' ? 'yes' : ''; break;
+        default:         $val = mb_substr(preg_replace('/\s+/u', ' ', $raw), 0, 300);
+    }
+    if ($q['required'] && $val === '') $bad[] = 'q[' . $q['id'] . ']';
+    if ($val !== '') $answers[] = ['id' => $q['id'], 'label' => $q['label'], 'type' => $q['type'], 'value' => $val];
+}
 if (($_POST['consent'] ?? '') !== 'yes') $bad[] = 'consent';
 if ($bad) reg_done(422, 'error', ['fields' => array_values(array_unique($bad))]);
 
@@ -88,10 +109,11 @@ $now = gmdate('Y-m-d H:i:s');
 $db = getDb();
 try {
     $db->prepare("INSERT INTO event_registrations (event_id, created_at, full_name, email, phone, institution, country_code, phase, lang, visitor_country,
-                  utm_source, utm_medium, utm_campaign, consent, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')")
+                  utm_source, utm_medium, utm_campaign, consent, answers_json, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')")
        ->execute([(int)$event['id'], $now, $reg['full_name'], $reg['email'] ?: null, $reg['phone'] ?: null, $reg['institution'] ?: null,
                   $reg['country'] ?: null, $phase, mb_substr($lang, 0, 8), $visitorCc ?: null,
-                  $utm['utm_source'] ?: null, $utm['utm_medium'] ?: null, $utm['utm_campaign'] ?: null, $consent]);
+                  $utm['utm_source'] ?: null, $utm['utm_medium'] ?: null, $utm['utm_campaign'] ?: null, $consent,
+                  $answers ? json_encode($answers, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null]);
     $id = (int)$db->lastInsertId();
 } catch (\Throwable $e) {
     error_log('event registration store failed: ' . $e->getMessage());
@@ -116,6 +138,9 @@ if ($to || $cc) {
         ['Phone', $reg['phone']],
         ['Institution', $reg['institution']],
         ['Country', $countryName],
+    ];
+    foreach ($answers as $a) $rows[] = [$a['label'], $a['type'] === 'checkbox' ? 'Yes' : str_replace("\n", ' / ', $a['value'])];
+    $rows = [...$rows,
         ['Page language', strtoupper($lang)],
         ['Visitor location', $visitorCc !== '' ? landingCountryName($visitorCc, 'en') : ''],
         ['Source (UTM)', $source],

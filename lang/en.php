@@ -353,4 +353,5 @@ return [
     'lp_err_fields' => 'Please fill in the required fields marked with *.',
     'lp_required' => 'Fields marked with * are required.',
     'lp_website' => 'Website',
+    'lp_choose' => 'Select',
 ];

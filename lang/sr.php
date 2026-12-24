@@ -303,4 +303,5 @@ return [
     'lp_err_fields' => 'Popunite obavezna polja označena sa *.',
     'lp_required' => 'Polja označena sa * su obavezna.',
     'lp_website' => 'Veb-sajt',
+    'lp_choose' => 'Izaberite',
 ];

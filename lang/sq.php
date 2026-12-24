@@ -303,4 +303,5 @@ return [
     'lp_err_fields' => 'Ju lutemi plotësoni fushat e detyrueshme të shënuara me *.',
     'lp_required' => 'Fushat e shënuara me * janë të detyrueshme.',
     'lp_website' => 'Faqja e internetit',
+    'lp_choose' => 'Zgjidhni',
 ];

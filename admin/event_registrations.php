@@ -60,8 +60,9 @@ if ($ready) {
     if ($f['from']) { $where[] = 'r.created_at >= ?'; $args[] = (new DateTime($f['from'] . ' 00:00', new DateTimeZone('Europe/Istanbul')))->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'); }
     if ($f['to']) { $where[] = 'r.created_at < ?'; $args[] = (new DateTime($f['to'] . ' 00:00 +1 day', new DateTimeZone('Europe/Istanbul')))->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'); }
     if ($f['q'] !== '') {
-        $where[] = '(r.full_name LIKE ? OR r.email LIKE ? OR r.phone LIKE ? OR r.institution LIKE ?)';
+        $where[] = '(r.full_name LIKE ? OR r.email LIKE ? OR r.phone LIKE ? OR r.institution LIKE ? OR r.answers_json LIKE ?)';
         array_push($args, ...array_fill(0, 4, '%' . $f['q'] . '%'));
+        $args[] = '%' . trim(json_encode($f['q'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), '"') . '%';
     }
     $st = $db->prepare("SELECT r.* FROM event_registrations r" . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . " ORDER BY r.created_at DESC, r.id DESC");
     $st->execute($args);
@@ -74,6 +75,20 @@ $source = function (array $r): string {
     $s = trim((string)$r['utm_source']);
     return $s !== '' ? $s . ($r['utm_medium'] ? ' / ' . $r['utm_medium'] : '') : 'Doğrudan / bilinmiyor';
 };
+
+// Answers to the events' own questions; a checkbox answer reads "Evet"
+$ansText = fn(array $a) => $a['type'] === 'checkbox' ? 'Evet' : (string)$a['value'];
+foreach ($rows as &$r) $r['answers'] = landingAnswers($r['answers_json'] ?? null);
+unset($r);
+// Choice questions (list, single choice, checkbox) get a count per answer, by question text
+$byAnswer = [];
+foreach ($rows as $r) foreach ($r['answers'] as $a) {
+    if (!in_array($a['type'] ?? '', ['select', 'radio', 'checkbox'], true)) continue;
+    $v = $ansText($a);
+    $byAnswer[$a['label']][$v] = ($byAnswer[$a['label']][$v] ?? 0) + 1;
+}
+foreach ($byAnswer as &$counts) arsort($counts);
+unset($counts);
 
 // Summary of what is filtered
 $sum = ['total' => count($rows), 'new' => 0, 'contacted' => 0, 'closed' => 0, 'mail_err' => 0, 'stay' => 0];
@@ -107,6 +122,14 @@ if ($ready && ($_GET['export'] ?? '') === 'xlsx') {
         ['title' => 'Telefon', 'width' => 18],
         ['title' => 'Kurum / hastane', 'width' => 30, 'type' => 'wrap'],
         ['title' => 'Ülke', 'width' => 18],
+    ];
+    // One column per extra question: the filtered event's questions in their order, then any other asked in these rows
+    $qLabels = [];
+    if ($f['event']) foreach ((getEventLanding($f['event'])['questions'] ?? []) as $q) $qLabels[$q['label']] = true;
+    foreach ($rows as $r) foreach ($r['answers'] as $a) $qLabels[$a['label']] = true;
+    $qLabels = array_keys($qLabels);
+    foreach ($qLabels as $l) $cols[] = ['title' => mb_strimwidth($l, 0, 80, '…'), 'width' => 24, 'type' => 'wrap'];
+    $cols = [...$cols,
         ['title' => 'Sayfa dili', 'width' => 9],
         ['title' => 'Ziyaretçi konumu', 'width' => 15],
         ['title' => 'Kaynak (utm_source)', 'width' => 18],
@@ -119,8 +142,11 @@ if ($ready && ($_GET['export'] ?? '') === 'xlsx') {
     ];
     $out = [];
     foreach ($rows as $r) {
+        $byLabel = [];
+        foreach ($r['answers'] as $a) $byLabel[$a['label']] = $ansText($a);
         $out[] = [(int)$r['id'], $tr($r['created_at']), $eventTitles[(int)$r['event_id']] ?? '', REG_PHASE[$r['phase']] ?? $r['phase'],
             $r['full_name'], (string)$r['email'], (string)$r['phone'], (string)$r['institution'], $cName($r['country_code']),
+            ...array_map(fn($l) => $byLabel[$l] ?? '', $qLabels),
             strtoupper((string)$r['lang']), $cName($r['visitor_country'] ? strtolower($r['visitor_country']) : ''),
             (string)$r['utm_source'], (string)$r['utm_medium'], (string)$r['utm_campaign'],
             REG_STATUS[$r['status']] ?? $r['status'], (string)$r['note'],
@@ -135,6 +161,7 @@ if ($ready && ($_GET['export'] ?? '') === 'xlsx') {
     foreach ($bySource as $k => $n) $summary[] = ['Kaynak', $k, $n];
     foreach ($byCampaign as $k => $n) $summary[] = ['Kampanya', $k, $n];
     foreach ($byDay as $k => $n) $summary[] = ['Gün', date('d.m.Y', strtotime($k)), $n];
+    foreach ($byAnswer as $label => $counts) foreach ($counts as $v => $n) $summary[] = [mb_strimwidth($label, 0, 60, '…'), $v, $n];
     $filterText = [];
     if ($f['event']) $filterText[] = 'Etkinlik: ' . ($eventTitles[$f['event']] ?? $f['event']);
     if ($f['from'] || $f['to']) $filterText[] = 'Tarih: ' . ($f['from'] ?: '…') . ' – ' . ($f['to'] ?: '…');
@@ -147,7 +174,7 @@ if ($ready && ($_GET['export'] ?? '') === 'xlsx') {
     try {
         $path = xlsx_build([
             ['name' => 'Kayıtlar', 'columns' => $cols, 'rows' => $out, 'freeze_cols' => 5, 'first' => true],
-            ['name' => 'Özet', 'columns' => [['title' => 'Grup', 'width' => 14, 'type' => 'bold'], ['title' => 'Değer', 'width' => 48, 'type' => 'wrap'], ['title' => 'Kayıt', 'width' => 10, 'type' => 'number']], 'rows' => $summary],
+            ['name' => 'Özet', 'columns' => [['title' => 'Grup', 'width' => 24, 'type' => 'bold'], ['title' => 'Değer', 'width' => 48, 'type' => 'wrap'], ['title' => 'Kayıt', 'width' => 10, 'type' => 'number']], 'rows' => $summary],
         ], 'Etkinlik kayıtları');
     } catch (Throwable $e) {
         die('Excel oluşturulamadı: ' . $h($e->getMessage()));
@@ -201,7 +228,7 @@ $bar = function (array $data, int $limit = 8) use ($h): string {
             <?php if (!$ready): ?>
             <div class="max-w-3xl bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg text-sm">Kayıtlar için <code>patch_20261224_event_landing.sql</code> yaması gerekiyor. <a href="../apply_update.php" class="underline font-medium">Güncellemeler</a> ekranından uygulayabilirsiniz.</div>
             <?php else: ?>
-            <p class="text-sm text-gray-600 mb-4 max-w-4xl">Özel landing sayfalarındaki formlardan gelen kayıtlar. Saatler İstanbul saatidir. Excel, aşağıdaki filtrenin aynısını iki sayfa olarak indirir: kayıt listesi ve özet (ülke, kaynak, kampanya, gün).</p>
+            <p class="text-sm text-gray-600 mb-4 max-w-4xl">Özel landing sayfalarındaki formlardan gelen kayıtlar. Saatler İstanbul saatidir. Excel, aşağıdaki filtrenin aynısını iki sayfa olarak indirir: kayıt listesi (ek soruların cevapları ayrı sütunlarda) ve özet (ülke, kaynak, kampanya, gün, seçimli soruların dağılımı).</p>
 
             <form method="GET" class="bg-white rounded-lg border border-gray-200 p-3 md:p-4 mb-5 flex flex-wrap gap-3 items-end">
                 <label class="text-xs text-gray-600">Etkinlik<br>
@@ -213,7 +240,7 @@ $bar = function (array $data, int $limit = 8) use ($h): string {
                 <label class="text-xs text-gray-600">Durum<br><select name="status" class="<?= $input ?>"><option value="">Tümü</option><?php foreach (REG_STATUS as $k => $l): ?><option value="<?= $k ?>" <?= $f['status'] === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
                 <label class="text-xs text-gray-600">Aşama<br><select name="phase" class="<?= $input ?>"><option value="">Tümü</option><?php foreach (REG_PHASE as $k => $l): ?><option value="<?= $k ?>" <?= $f['phase'] === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
                 <label class="text-xs text-gray-600">Ülke<br><select name="country" class="<?= $input ?>"><option value="">Tümü</option><?php foreach ($countriesInData as $cc => $n): ?><option value="<?= $h($cc) ?>" <?= $f['country'] === $cc ? 'selected' : '' ?>><?= $h($n) ?></option><?php endforeach; ?></select></label>
-                <label class="text-xs text-gray-600">Ara<br><input type="search" name="q" value="<?= $h($f['q']) ?>" placeholder="ad, e-posta, telefon, kurum" class="<?= $input ?>"></label>
+                <label class="text-xs text-gray-600">Ara<br><input type="search" name="q" value="<?= $h($f['q']) ?>" placeholder="ad, e-posta, telefon, kurum, cevap" class="<?= $input ?> w-64"></label>
                 <button class="text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md px-3 py-1.5">Filtrele</button>
                 <?php if ($query): ?><a href="event_registrations.php" class="text-sm text-gray-600 hover:underline py-1.5">Temizle</a><?php endif; ?>
             </form>
@@ -238,6 +265,12 @@ $bar = function (array $data, int $limit = 8) use ($h): string {
                 </div>
             </div>
 
+            <?php if ($byAnswer): ?>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-5">
+                <?php foreach ($byAnswer as $label => $counts): ?><div class="bg-white rounded-lg border border-gray-200 p-4"><h3 class="text-sm font-semibold text-gray-800 mb-3" dir="auto"><?= $h($label) ?></h3><?= $bar($counts) ?></div><?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+
             <div class="bg-white rounded-lg border border-gray-200 overflow-x-auto">
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500"><tr>
@@ -248,7 +281,8 @@ $bar = function (array $data, int $limit = 8) use ($h): string {
                     <?php foreach ($rows as $r): $digits = preg_replace('/\D/', '', (string)$r['phone']); ?>
                     <tr class="align-top <?= $r['status'] === 'new' ? 'bg-blue-50/40' : '' ?>">
                         <td class="px-3 py-2 whitespace-nowrap"><?= $tr($r['created_at']) ?><?php if ($r['phase'] === 'stay'): ?><br><span class="text-[11px] text-amber-700">iletişimde kalın</span><?php endif; ?></td>
-                        <td class="px-3 py-2"><b dir="auto"><?= $h($r['full_name']) ?></b><?php if ($r['institution']): ?><br><span class="text-gray-600" dir="auto"><?= $h($r['institution']) ?></span><?php endif; ?></td>
+                        <td class="px-3 py-2<?= $r['answers'] ? ' min-w-[15rem]' : '' ?>"><b dir="auto"><?= $h($r['full_name']) ?></b><?php if ($r['institution']): ?><br><span class="text-gray-600" dir="auto"><?= $h($r['institution']) ?></span><?php endif; ?>
+                            <?php if ($r['answers']): ?><dl class="mt-1 text-xs text-gray-700 space-y-0.5 max-w-[22rem]"><?php foreach ($r['answers'] as $a): ?><div><dt class="inline text-gray-500" dir="auto"><?= $h($a['label']) ?>:</dt> <dd class="inline whitespace-pre-line" dir="auto"><?= $h($ansText($a)) ?></dd></div><?php endforeach; ?></dl><?php endif; ?></td>
                         <td class="px-3 py-2 whitespace-nowrap"><?php if ($r['email']): ?><a class="text-blue-600 hover:underline" href="mailto:<?= $h($r['email']) ?>"><?= $h($r['email']) ?></a><br><?php endif; ?>
                             <?php if ($r['phone']): ?><a class="text-gray-700 hover:underline" href="tel:<?= $h($digits) ?>" dir="ltr"><?= $h($r['phone']) ?></a><?php if (strlen($digits) >= 8): ?> · <a class="text-green-700 hover:underline" target="_blank" rel="noopener" href="https://wa.me/<?= $h($digits) ?>">WA</a><?php endif; ?><?php endif; ?></td>
                         <td class="px-3 py-2"><?= $h($cName($r['country_code'])) ?><?php if ($r['visitor_country'] && strtolower($r['visitor_country']) !== $r['country_code']): ?><br><span class="text-[11px] text-gray-500" title="Ziyaretçinin bağlandığı ülke (Cloudflare)">konum: <?= $h($cName(strtolower($r['visitor_country']))) ?></span><?php endif; ?></td>

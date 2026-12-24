@@ -301,4 +301,5 @@ return [
     'lp_err_fields' => 'Lütfen * ile işaretli zorunlu alanları doldurun.',
     'lp_required' => '* ile işaretli alanlar zorunludur.',
     'lp_website' => 'Web sitesi',
+    'lp_choose' => 'Seçin',
 ];

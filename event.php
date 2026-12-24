@@ -51,6 +51,9 @@ if (landingReady()) {
     $adminLook = isAdminVisitor();
     if ($cfg && ($cfg['is_enabled'] ? !($adminLook && isset($_GET['standard'])) : ($adminLook && isset($_GET['landing'])))) $landing = $cfg;
     if ($landing && !$cfg['is_enabled']) { $noIndex = true; header('Cache-Control: no-store'); }
+    // The landing opens in the event's own language unless the visitor picked one (language menu, ?lang=, earlier
+    // visit), so buttons and form labels match the event's texts. The language menu still switches it.
+    if ($landing && empty($GLOBALS['lang_chosen'])) setPageLang($event['content_lang']);
 }
 
 // Registration on an outside page: while the event is ahead, our address (QR codes, old links) forwards there.

@@ -45,6 +45,37 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $lp['form_mode'] = ($_POST['form_mode'] ?? 'on') === 'off' ? 'off' : 'on';
     $lp['form_type'] = isset(LANDING_FORM_TYPES[$_POST['form_type'] ?? '']) ? $_POST['form_type'] : 'b2b';
     $lp['form_countries'] = array_values(array_filter(array_map(fn($c) => strtolower((string)$c), (array)($_POST['form_countries'] ?? [])), fn($c) => isset(COUNTRY_NAMES_TR[strtoupper($c)])));
+    // Standard fields: the whole setting is stored, so it stays as chosen whatever the preset says later
+    $ff = [];
+    foreach (LANDING_FIELD_NAMES as $k => $_) {
+        $m = (string)($_POST['field_' . $k] ?? '');
+        $ff[$k] = isset(LANDING_FIELD_MODES[$m]) ? $m : LANDING_FORM_TYPES[$lp['form_type']]['fields'][$k];
+    }
+    $lp['form_fields'] = $ff;
+    // Extra questions, in the order shown
+    $questions = [];
+    $qErr = '';
+    foreach (array_slice(array_values((array)($_POST['questions'] ?? [])), 0, LANDING_QUESTIONS_MAX) as $i => $q) {
+        $q = (array)$q;
+        $label = mb_substr(trim((string)($q['label'] ?? '')), 0, 300);
+        if ($label === '') continue;
+        $type = isset(LANDING_QUESTION_TYPES[$q['type'] ?? '']) ? $q['type'] : 'text';
+        $opts = [];
+        if (in_array($type, ['select', 'radio'], true)) {
+            foreach (preg_split('/\R/u', (string)($q['options'] ?? '')) as $o) {
+                $o = mb_substr(trim($o), 0, 150);
+                if ($o !== '' && !in_array($o, $opts, true)) $opts[] = $o;
+            }
+            $opts = array_slice($opts, 0, LANDING_OPTIONS_MAX);
+            if (count($opts) < 2 && !$qErr) $qErr = 'Ek soru "' . mb_strimwidth($label, 0, 40, '…') . '": açılır liste ve tek seçim için en az iki seçenek yazın (her satıra bir seçenek).';
+        }
+        $qid = (string)($q['id'] ?? '');
+        if (!preg_match('/^q[a-f0-9]{6}$/', $qid) || in_array($qid, array_column($questions, 'id'), true)) $qid = 'q' . bin2hex(random_bytes(3));
+        $questions[] = ['id' => $qid, 'label' => $label, 'type' => $type, 'required' => !empty($q['required']), 'options' => $opts];
+    }
+    $lp['questions'] = $questions;
+    if ($qErr) $error = $qErr;
+    if (!$error && $ff['email'] !== 'required' && $ff['phone'] !== 'required') $error = 'Kayıt formu: kişiye geri dönebilmek için e-posta ya da telefondan en az biri "Zorunlu" olmalı.';
     $lp['form_title'] = $t('form_title', 160);
     $lp['form_lead'] = $t('form_lead', 255);
     $lp['consent_text'] = $t('consent_text', 2000);
@@ -91,6 +122,8 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'speakers_json' => $lp['speakers'] ? json_encode($lp['speakers'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
             'program_title' => $lp['program_title'] ?: null, 'program_lead' => $lp['program_lead'] ?: null, 'program_text' => $lp['program_text'] ?: null,
             'form_mode' => $lp['form_mode'], 'form_type' => $lp['form_type'], 'form_countries' => $lp['form_countries'] ? implode(',', $lp['form_countries']) : null,
+            'form_fields' => json_encode($lp['form_fields']),
+            'form_questions' => $lp['questions'] ? json_encode($lp['questions'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
             'form_title' => $lp['form_title'] ?: null, 'form_lead' => $lp['form_lead'] ?: null, 'consent_text' => $lp['consent_text'] ?: null,
             'notify_to' => $lp['notify_to'] ?: null, 'notify_cc' => $lp['notify_cc'] ?: null,
         ];
@@ -124,6 +157,28 @@ uksort($countryList, function ($a, $b) use ($selCountries, $eventCountries) { //
 $speakerRows = $lp['speakers'] ?: [['name' => '', 'role' => '', 'title' => '', 'url' => '', 'photo' => '']];
 $programSample = "# Friday, December 11, 2026\n* 20:00 | Opening Dinner | Welcome reception and networking.\n# Saturday, December 12, 2026\n## Preoperative Matters\n9:00 - 9:10 | Introduction and objectives | S. Al Maskari / J. Parvizi\n9:10 - 9:20 | Modern Arthroplasty: What are the essential elements?\n~ 10:30 - 11:00 | Break\n11:00 - 12:30 | Case Discussions\n> Moderator: S. Al Maskari\n~ 12:30 - 14:00 | Lunch\n* 19:00 | Gala Dinner | A special evening to conclude the scientific sessions.";
 $previewUrl = $ev ? $ev['url'] . ($lp['is_enabled'] ? '' : '?landing=1') : '';
+
+/** One extra question row in the form editor. */
+function landingQuestionRow(string $i, array $q, callable $h): string {
+    $choice = in_array($q['type'], ['select', 'radio'], true);
+    ob_start(); ?>
+    <div class="rounded-md border border-gray-200 p-3" data-question>
+        <input type="hidden" name="questions[<?= $i ?>][id]" value="<?= $h($q['id']) ?>">
+        <div class="flex flex-wrap items-center gap-2 mb-2 text-xs"><b class="text-gray-700"><span data-qno><?= is_numeric($i) ? (int)$i + 1 : '' ?></span>. soru</b>
+            <label class="inline-flex items-center gap-1 ms-3 text-gray-700"><input type="checkbox" name="questions[<?= $i ?>][required]" value="1" <?= $q['required'] ? 'checked' : '' ?>> Zorunlu</label>
+            <span class="ms-auto flex gap-3"><button type="button" class="text-gray-600 hover:underline" data-qup>↑ Yukarı</button><button type="button" class="text-red-700 hover:underline" data-qremove>Sil</button></span></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <input type="text" name="questions[<?= $i ?>][label]" value="<?= $h($q['label']) ?>" maxlength="300" dir="auto" placeholder="Soru metni (örn. Uzmanlık alanınız)" class="md:col-span-2 rounded-md border-gray-300 border px-3 py-2 text-sm">
+            <select name="questions[<?= $i ?>][type]" data-qtype class="rounded-md border-gray-300 border px-2 py-2 text-sm bg-white">
+                <?php foreach (LANDING_QUESTION_TYPES as $k => $l): ?><option value="<?= $k ?>" <?= $q['type'] === $k ? 'selected' : '' ?>><?= $h($l) ?></option><?php endforeach; ?>
+            </select>
+        </div>
+        <div class="mt-2<?= $choice ? '' : ' hidden' ?>" data-qopts>
+            <textarea name="questions[<?= $i ?>][options]" rows="3" dir="auto" placeholder="Seçenekler: her satıra bir seçenek" class="block w-full rounded-md border-gray-300 border px-3 py-2 text-sm"><?= $h(implode("\n", $q['options'])) ?></textarea>
+        </div>
+    </div>
+    <?php return ob_get_clean();
+}
 
 /** Image field with current preview, upload and remove. */
 function landingImageField(string $key, string $label, string $hint, string $current, callable $h): string {
@@ -163,6 +218,7 @@ function landingImageField(string $key, string $label, string $hint, string $cur
                 <p class="text-sm text-gray-500">Etkinlik</p>
                 <p class="text-lg font-semibold text-gray-900" dir="auto"><?= $h($row['title']) ?></p>
                 <p class="text-sm text-gray-600 mt-1">Başlık, tarih, lokasyon, açıklama, kapak görseli, program PDF'i ve ilişkiler <a class="text-blue-600 underline" href="event_edit.php?id=<?= $id ?>">etkinlik ekranından</a> gelir. Bu ekran yalnızca landing sayfasına özel bölümleri yönetir. Landing açıkken etkinliğin adresi (<code><?= $h('/event/' . $row['slug']) ?></code>) bu sayfayı açar; listeler, ana sayfa, ofis sayfaları ve QR kodlar aynı adrese gitmeye devam eder.</p>
+                <p class="text-sm text-gray-600 mt-1">Dil: bu ekrandaki metinleri etkinliğin dilinde yazın (<?= $h(LANGUAGES[$ev['content_lang'] ?? 'en']['name'] ?? 'English') ?>, etkinlik ekranındaki "İçerik dili"). Sayfa, ziyaretçi dil seçmediyse bu dilde açılır; düğmeler ve form alan adları 17 dilde hazırdır, ziyaretçi dil menüsünden değiştirebilir.</p>
                 <?php if ($regCount): ?><p class="mt-2 text-sm"><a class="font-semibold text-blue-700 hover:underline" href="event_registrations.php?event=<?= $id ?>"><?= $regCount ?> kayıt →</a></p><?php endif; ?>
             </div>
 
@@ -277,13 +333,26 @@ function landingImageField(string $key, string $label, string $hint, string $cur
                     </div>
                     <p class="text-xs text-gray-500">Etkinlik bittiğinde form kendiliğinden "İletişimde kalalım" formuna döner ve sayfanın üstünde "Bu etkinlik gerçekleşti" bandı çıkar. Bu dönemdeki kayıtlar listede "iletişimde kalın" olarak ayrılır.</p>
                     <div>
-                        <span class="block text-sm font-medium text-gray-700">Form tipi</span>
+                        <span class="block text-sm font-medium text-gray-700">Form tipi <span class="font-normal text-gray-500">(alanların başlangıç ayarı ve hazır onay metni)</span></span>
                         <div class="mt-2 space-y-1 text-sm">
                             <?php foreach (LANDING_FORM_TYPES as $k => $ft): ?>
-                            <label class="flex items-start gap-2"><input type="radio" name="form_type" value="<?= $k ?>" class="mt-1" <?= $lp['form_type'] === $k ? 'checked' : '' ?>>
-                                <span><b><?= $h($ft['label']) ?></b><span class="block text-xs text-gray-500">Alanlar: <?= $h(implode(', ', array_map(fn($f, $req) => ['full_name' => 'ad soyad', 'email' => 'e-posta', 'phone' => 'telefon', 'institution' => 'kurum/hastane', 'country' => 'ülke'][$f] . ($req ? '' : ' (isteğe bağlı)'), array_keys($ft['fields']), $ft['fields']))) ?> + onay kutusu</span></span></label>
+                            <label class="flex items-start gap-2"><input type="radio" name="form_type" value="<?= $k ?>" class="mt-1" data-preset='<?= $h(json_encode($ft['fields'])) ?>' <?= $lp['form_type'] === $k ? 'checked' : '' ?>>
+                                <span><b><?= $h($ft['label']) ?></b><span class="block text-xs text-gray-500">Ad soyad, <?= $h(implode(', ', array_filter(array_map(fn($f, $m) => $m === 'hidden' ? '' : mb_strtolower(LANDING_FIELD_NAMES[$f]) . ($m === 'optional' ? ' (isteğe bağlı)' : ''), array_keys($ft['fields']), $ft['fields'])))) ?> + onay kutusu</span></span></label>
                             <?php endforeach; ?>
                         </div>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Alanlar</span>
+                        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+                            <div class="flex items-center justify-between gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-2"><span>Ad soyad</span><span class="text-xs text-gray-500">Her zaman zorunlu</span></div>
+                            <?php $curModes = landingFieldModes($lp); foreach (LANDING_FIELD_NAMES as $k => $lbl): ?>
+                            <label class="flex items-center justify-between gap-2 rounded-md border border-gray-200 px-3 py-2"><span><?= $h($lbl) ?></span>
+                                <select name="field_<?= $k ?>" data-field="<?= $k ?>" class="rounded border-gray-300 border px-2 py-1 text-sm bg-white">
+                                    <?php foreach (LANDING_FIELD_MODES as $m => $ml): ?><option value="<?= $m ?>" <?= $curModes[$k] === $m ? 'selected' : '' ?>><?= $ml ?></option><?php endforeach; ?>
+                                </select></label>
+                            <?php endforeach; ?>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">Form tipini değiştirince alanlar o tipin başlangıç ayarına döner. Kişiye geri dönebilmek için e-posta ya da telefondan en az biri zorunlu olmalı. Alan adları ziyaretçinin dilinde (17 dil) görünür.</p>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Ülke listesi <span class="font-normal text-gray-500">(Ctrl/Cmd ile birden çok seçin)</span></label>
@@ -291,6 +360,15 @@ function landingImageField(string $key, string $label, string $hint, string $cur
                             <?php foreach ($countryList as $cc => $name): ?><option value="<?= strtolower($cc) ?>" <?= in_array(strtolower($cc), $selCountries, true) ? 'selected' : '' ?>><?= $h($name) ?><?= in_array(strtolower($cc), $eventCountries, true) ? ' · etkinlik ülkesi' : '' ?></option><?php endforeach; ?>
                         </select>
                         <p class="mt-1 text-xs text-gray-500">Seçim yoksa etkinliğin ülkeleri (lokasyon ve ilişkiler), o da yoksa tüm ülkeler listelenir. "Diğer" seçeneği her zaman en sonda bulunur. Ülke adları ziyaretçinin dilinde gösterilir.</p>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Ek sorular <span class="font-normal text-gray-500">(en fazla <?= LANDING_QUESTIONS_MAX ?>, isteğe bağlı)</span></span>
+                        <p class="mt-1 text-xs text-gray-500">Bu etkinliğe özel sorular: uzmanlık alanı, katılım şekli, konaklama, not gibi. Soruları etkinliğin dilinde yazın; ziyaretçi dili ne olursa olsun bu metin aynen görünür. Cevaplar kayıtla birlikte saklanır, Kayıtlar ekranında ve Excel'de ayrı sütun olarak çıkar. Sonradan soru metnini değiştirseniz de eski kayıtlarda o günkü soru metni kalır.</p>
+                        <div class="mt-3 space-y-3" data-questions>
+                            <?php foreach ($lp['questions'] as $i => $q): ?><?= landingQuestionRow((string)$i, $q, $h) ?><?php endforeach; ?>
+                        </div>
+                        <template data-question-tpl><?= landingQuestionRow('__i__', ['id' => '', 'label' => '', 'type' => 'text', 'required' => false, 'options' => []], $h) ?></template>
+                        <button type="button" class="mt-2 text-sm text-blue-700 hover:underline" data-question-add>+ Soru ekle</button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div><label class="block text-sm font-medium text-gray-700">Form başlığı <span class="font-normal text-gray-500">(boşsa "Kayıt talebi" / "İletişimde kalalım")</span></label>
@@ -360,6 +438,41 @@ function landingImageField(string $key, string $label, string $hint, string $cur
         node.querySelectorAll('img, label.text-red-700').forEach(function (el) { el.remove(); });
         list.appendChild(node);
         renumber();
+    });
+    // Extra questions: add from the template, move up, remove; options only for list / single choice
+    var qList = document.querySelector('[data-questions]'), qTpl = document.querySelector('[data-question-tpl]'), qMax = <?= LANDING_QUESTIONS_MAX ?>;
+    function qRenumber() {
+        qList.querySelectorAll('[data-question]').forEach(function (row, i) {
+            row.querySelector('[data-qno]').textContent = i + 1;
+            row.querySelectorAll('[name^="questions["]').forEach(function (el) { el.name = el.name.replace(/^questions\[[^\]]+\]/, 'questions[' + i + ']'); });
+        });
+        document.querySelector('[data-question-add]').classList.toggle('hidden', qList.children.length >= qMax);
+    }
+    if (qList && qTpl) {
+        document.querySelector('[data-question-add]').addEventListener('click', function () {
+            if (qList.children.length >= qMax) return;
+            qList.appendChild(qTpl.content.firstElementChild.cloneNode(true));
+            qRenumber();
+            qList.lastElementChild.querySelector('input[type=text]').focus();
+        });
+        qList.addEventListener('click', function (e) {
+            var row = e.target.closest('[data-question]');
+            if (!row) return;
+            if (e.target.matches('[data-qremove]')) { row.remove(); qRenumber(); }
+            else if (e.target.matches('[data-qup]') && row.previousElementSibling) { qList.insertBefore(row, row.previousElementSibling); qRenumber(); }
+        });
+        qList.addEventListener('change', function (e) {
+            if (!e.target.matches('[data-qtype]')) return;
+            e.target.closest('[data-question]').querySelector('[data-qopts]').classList.toggle('hidden', ['select', 'radio'].indexOf(e.target.value) < 0);
+        });
+        qRenumber();
+    }
+    // Form type: fields go back to that type's starting setting
+    document.querySelectorAll('[name="form_type"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+            var p = JSON.parse(r.dataset.preset || '{}');
+            Object.keys(p).forEach(function (k) { var s = document.querySelector('[data-field="' + k + '"]'); if (s) s.value = p[k]; });
+        });
     });
     var sample = document.querySelector('[data-sample]'), ta = document.querySelector('[data-program]');
     if (sample && ta) sample.addEventListener('click', function () {

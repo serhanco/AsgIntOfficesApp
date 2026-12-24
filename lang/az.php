@@ -303,4 +303,5 @@ return [
     'lp_err_fields' => 'Zəhmət olmasa * ilə işarələnmiş məcburi xanaları doldurun.',
     'lp_required' => '* ilə işarələnmiş xanalar məcburidir.',
     'lp_website' => 'Veb sayt',
+    'lp_choose' => 'Seçin',
 ];

@@ -16,7 +16,7 @@ $days     = landingParseProgram((string)$lp['program_text']);
 $speakers = $lp['speakers'];
 $pdfUrl   = $event['file_url'] !== '' ? imageUrl($event['file_url']) : '';
 $formOn   = $lp['form_mode'] === 'on';
-$fields   = LANDING_FORM_TYPES[$lp['form_type']]['fields'];
+$modes    = landingFieldModes($lp);
 $about    = trim($event['description']);
 $heroBg   = $lp['hero_image'] !== '' ? imageUrl($lp['hero_image']) : ($event['image_url'] ? imageUrl($event['image_url']) : '');
 $sideImg  = $lp['side_image'] !== '' ? imageUrl($lp['side_image']) : '';
@@ -200,23 +200,61 @@ require __DIR__ . '/../header.php';
                     <div class="lp-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                     <div class="lp-form__err<?= $kayit === 'hata' ? '' : ' hidden' ?>" data-lp-err role="alert"><?= e(__('lp_err')) ?></div>
 
+                    <input type="hidden" name="page_lang" value="<?= e($GLOBALS['current_lang'] ?? 'en') ?>">
+                    <?php
+                    // Standard fields as set for this event; two per row, the last one full width when the count is odd
+                    $mark = fn(string $mode) => $mode === 'required' ? ' *' : ' <em>' . e(__('lp_optional')) . '</em>';
+                    $req = fn(string $mode) => $mode === 'required' ? ' required' : '';
+                    $shown = array_keys(array_filter($modes, fn($m) => $m !== 'hidden'));
+                    $wide = fn(string $f) => count($shown) % 2 === 1 && end($shown) === $f ? ' lp-field--full' : '';
+                    ?>
                     <label class="lp-field lp-field--full"><span><?= e(__('lp_f_name')) ?> *</span>
                         <input type="text" name="full_name" required maxlength="200" autocomplete="name" class="field"></label>
-                    <?php if (isset($fields['email'])): ?>
-                    <label class="lp-field"><span><?= e(__('lp_f_email')) ?><?= $fields['email'] ? ' *' : ' <em>' . e(__('lp_optional')) . '</em>' ?></span>
-                        <input type="email" name="email" <?= $fields['email'] ? 'required' : '' ?> maxlength="200" autocomplete="email" dir="ltr" class="field"></label>
+                    <?php if ($modes['email'] !== 'hidden'): ?>
+                    <label class="lp-field<?= $wide('email') ?>"><span><?= e(__('lp_f_email')) ?><?= $mark($modes['email']) ?></span>
+                        <input type="email" name="email"<?= $req($modes['email']) ?> maxlength="200" autocomplete="email" dir="ltr" class="field"></label>
                     <?php endif; ?>
-                    <label class="lp-field"><span><?= e(__('lp_f_phone')) ?><?= !empty($fields['phone']) ? ' *' : '' ?></span>
-                        <input type="tel" name="phone" <?= !empty($fields['phone']) ? 'required' : '' ?> maxlength="60" autocomplete="tel" dir="ltr" class="field"></label>
-                    <?php if (isset($fields['institution'])): ?>
-                    <label class="lp-field"><span><?= e(__('lp_f_inst')) ?> *</span>
-                        <input type="text" name="institution" required maxlength="200" autocomplete="organization" placeholder="<?= e(__('lp_f_inst_ph')) ?>" class="field"></label>
+                    <?php if ($modes['phone'] !== 'hidden'): ?>
+                    <label class="lp-field<?= $wide('phone') ?>"><span><?= e(__('lp_f_phone')) ?><?= $mark($modes['phone']) ?></span>
+                        <input type="tel" name="phone"<?= $req($modes['phone']) ?> maxlength="60" autocomplete="tel" dir="ltr" class="field"></label>
                     <?php endif; ?>
-                    <label class="lp-field<?= isset($fields['institution']) ? '' : ' lp-field--full' ?>"><span><?= e(__('lp_f_country')) ?> *</span>
-                        <select name="country" required class="field">
+                    <?php if ($modes['institution'] !== 'hidden'): ?>
+                    <label class="lp-field<?= $wide('institution') ?>"><span><?= e(__('lp_f_inst')) ?><?= $mark($modes['institution']) ?></span>
+                        <input type="text" name="institution"<?= $req($modes['institution']) ?> maxlength="200" autocomplete="organization" placeholder="<?= e(__('lp_f_inst_ph')) ?>" class="field"></label>
+                    <?php endif; ?>
+                    <?php if ($modes['country'] !== 'hidden'): ?>
+                    <label class="lp-field<?= $wide('country') ?>"><span><?= e(__('lp_f_country')) ?><?= $mark($modes['country']) ?></span>
+                        <select name="country"<?= $req($modes['country']) ?> class="field">
                             <option value=""><?= e(__('lp_f_country_ph')) ?></option>
                             <?php foreach ($countryOptions as $cc => $name): ?><option value="<?= e($cc) ?>"><?= e($name) ?></option><?php endforeach; ?>
                         </select></label>
+                    <?php endif; ?>
+                    <?php foreach ($lp['questions'] as $q): $qn = 'q[' . $q['id'] . ']'; $qr = $q['required'] ? ' required' : ''; ?>
+                    <?php if ($q['type'] === 'checkbox'): ?>
+                    <label class="lp-consent lp-field--full">
+                        <input type="checkbox" name="<?= e($qn) ?>" value="yes"<?= $qr ?>>
+                        <span<?= $cAttr ?>><?= e($q['label']) ?><?= $q['required'] ? ' *' : '' ?></span>
+                    </label>
+                    <?php elseif ($q['type'] === 'radio'): ?>
+                    <fieldset class="lp-field lp-field--full lp-choices">
+                        <legend<?= $cAttr ?>><?= e($q['label']) ?><?= $q['required'] ? ' *' : ' <em>' . e(__('lp_optional')) . '</em>' ?></legend>
+                        <?php foreach ($q['options'] as $o): ?><label<?= $cAttr ?>><input type="radio" name="<?= e($qn) ?>" value="<?= e($o) ?>"<?= $qr ?>> <span><?= e($o) ?></span></label><?php endforeach; ?>
+                    </fieldset>
+                    <?php else: ?>
+                    <label class="lp-field lp-field--full"><span<?= $cAttr ?>><?= e($q['label']) ?><?= $q['required'] ? ' *' : ' <em>' . e(__('lp_optional')) . '</em>' ?></span>
+                        <?php if ($q['type'] === 'select'): ?>
+                        <select name="<?= e($qn) ?>"<?= $qr ?> class="field"<?= $cAttr ?>>
+                            <option value=""><?= e(__('lp_choose')) ?></option>
+                            <?php foreach ($q['options'] as $o): ?><option value="<?= e($o) ?>"><?= e($o) ?></option><?php endforeach; ?>
+                        </select>
+                        <?php elseif ($q['type'] === 'textarea'): ?>
+                        <textarea name="<?= e($qn) ?>"<?= $qr ?> rows="3" maxlength="2000" class="field" dir="auto"></textarea>
+                        <?php else: ?>
+                        <input type="text" name="<?= e($qn) ?>"<?= $qr ?> maxlength="300" class="field" dir="auto">
+                        <?php endif; ?>
+                    </label>
+                    <?php endif; ?>
+                    <?php endforeach; ?>
                     <label class="lp-consent lp-field--full">
                         <input type="checkbox" name="consent" value="yes" required>
                         <span<?= trim((string)$lp['consent_text']) !== '' ? $cAttr : '' ?>><?= e(landingConsentText($lp)) ?></span>
@@ -243,6 +281,10 @@ require __DIR__ . '/../header.php';
     var form = document.querySelector('[data-lp-form]');
     if (!form) return;
     var done = document.querySelector('[data-lp-done]'), err = form.querySelector('[data-lp-err]'), btn = form.querySelector('[data-lp-submit]');
+    // A corrected field (or radio group) loses its red mark right away
+    form.addEventListener('change', function (ev) {
+        if (ev.target.name) form.querySelectorAll('[name="' + ev.target.name + '"]').forEach(function (el) { el.classList.remove('is-bad'); });
+    });
     form.addEventListener('submit', function (ev) {
         if (!window.fetch || !window.FormData) return; // plain post, the server redirects back
         ev.preventDefault();
@@ -250,7 +292,7 @@ require __DIR__ . '/../header.php';
         form.querySelectorAll('.is-bad').forEach(function (el) { el.classList.remove('is-bad'); });
         if (!form.checkValidity()) {
             var first = null;
-            form.querySelectorAll('input, select').forEach(function (el) { if (!el.checkValidity()) { el.classList.add('is-bad'); first = first || el; } });
+            form.querySelectorAll('input, select, textarea').forEach(function (el) { if (!el.checkValidity()) { el.classList.add('is-bad'); first = first || el; } });
             err.textContent = <?= json_encode(__('lp_err_fields'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
             err.classList.remove('hidden');
             if (first) first.focus();
@@ -267,7 +309,7 @@ require __DIR__ . '/../header.php';
                 if (window.asgTrack) window.asgTrack('event_registration', { cta_type: 'form', cta_position: 'event_landing', method: form.dataset.phase, event_audience: form.dataset.trackAudience });
             })
             .catch(function (res) {
-                (res && res.fields || []).forEach(function (f) { var el = form.querySelector('[name="' + f + '"]'); if (el) el.classList.add('is-bad'); });
+                (res && res.fields || []).forEach(function (f) { form.querySelectorAll('[name="' + f + '"]').forEach(function (el) { el.classList.add('is-bad'); }); });
                 err.textContent = (res && res.fields) ? <?= json_encode(__('lp_err_fields'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?> : <?= json_encode(__('lp_err'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
                 err.classList.remove('hidden');
                 btn.disabled = false; btn.textContent = btn.dataset.label;

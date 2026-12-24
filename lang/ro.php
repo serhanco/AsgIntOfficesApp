@@ -303,4 +303,5 @@ return [
     'lp_err_fields' => 'Te rugăm să completezi câmpurile obligatorii marcate cu *.',
     'lp_required' => 'Câmpurile marcate cu * sunt obligatorii.',
     'lp_website' => 'Site web',
+    'lp_choose' => 'Selectați',
 ];

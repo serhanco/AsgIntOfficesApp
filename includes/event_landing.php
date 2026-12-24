@@ -19,11 +19,27 @@ const LANDING_ACCENTS = [
     'white' => ['label' => 'Beyaz',        'color' => '#ffffff', 'ink' => '#092c74'],
 ];
 
-/** Form presets: which fields are asked (required unless noted). */
+/**
+ * Form presets: the starting setting of the standard fields (the full name is always asked and required).
+ * Each event can change them in the admin (event_landing.form_fields): 'required', 'optional' or 'hidden'.
+ */
 const LANDING_FORM_TYPES = [
-    'b2b' => ['label' => 'Sağlık profesyonelleri / kurumlar (B2B)', 'fields' => ['full_name' => true, 'email' => true, 'phone' => true, 'institution' => true, 'country' => true]],
-    'b2c' => ['label' => 'Hastalar ve yakınları (B2C)',             'fields' => ['full_name' => true, 'phone' => true, 'email' => false, 'country' => true]],
+    'b2b' => ['label' => 'Sağlık profesyonelleri / kurumlar (B2B)', 'fields' => ['email' => 'required', 'phone' => 'required', 'institution' => 'required', 'country' => 'required']],
+    'b2c' => ['label' => 'Hastalar ve yakınları (B2C)',             'fields' => ['email' => 'optional', 'phone' => 'required', 'institution' => 'hidden', 'country' => 'required']],
 ];
+const LANDING_FIELD_NAMES = ['email' => 'E-posta', 'phone' => 'Telefon', 'institution' => 'Kurum / hastane', 'country' => 'Ülke'];
+const LANDING_FIELD_MODES = ['required' => 'Zorunlu', 'optional' => 'İsteğe bağlı', 'hidden' => 'Sorulmasın'];
+
+/** The event's own extra questions (written in the event's language): types and limits. */
+const LANDING_QUESTION_TYPES = [
+    'text'     => 'Kısa metin',
+    'textarea' => 'Uzun metin',
+    'select'   => 'Açılır liste',
+    'radio'    => 'Tek seçim',
+    'checkbox' => 'Onay kutusu',
+];
+const LANDING_QUESTIONS_MAX = 8;
+const LANDING_OPTIONS_MAX = 30;
 
 /** Has patch_20261224_event_landing.sql been applied? */
 function landingReady(): bool {
@@ -61,7 +77,7 @@ function landingDefaults(int $eventId = 0): array {
         'hero_image' => '', 'side_image' => '', 'partner_logo' => '',
         'speakers_title' => '', 'speakers_lead' => '', 'speakers' => [],
         'program_title' => '', 'program_lead' => '', 'program_text' => '',
-        'form_mode' => 'on', 'form_type' => 'b2b', 'form_countries' => [], 'form_title' => '', 'form_lead' => '',
+        'form_mode' => 'on', 'form_type' => 'b2b', 'form_countries' => [], 'form_fields' => [], 'questions' => [], 'form_title' => '', 'form_lead' => '',
         'consent_text' => '', 'notify_to' => '', 'notify_cc' => '',
     ];
 }
@@ -85,7 +101,44 @@ function getEventLanding(int $eventId): ?array {
     $sp = json_decode((string)$row['speakers_json'], true);
     $l['speakers'] = is_array($sp) ? array_values(array_filter($sp, fn($s) => is_array($s) && trim((string)($s['name'] ?? '')) !== '')) : [];
     $l['form_countries'] = landingCodeList((string)$row['form_countries']);
+    $ff = json_decode((string)($row['form_fields'] ?? ''), true);
+    $l['form_fields'] = is_array($ff) ? $ff : [];
+    $l['questions'] = landingCleanQuestions(json_decode((string)($row['form_questions'] ?? ''), true));
     return $l;
+}
+
+/** Standard field setting of a landing: the preset of its form type, changed by the admin's own choices. */
+function landingFieldModes(array $landing): array {
+    $modes = LANDING_FORM_TYPES[$landing['form_type']]['fields'] ?? LANDING_FORM_TYPES['b2b']['fields'];
+    foreach ((array)($landing['form_fields'] ?? []) as $k => $m) {
+        if (isset($modes[$k]) && isset(LANDING_FIELD_MODES[$m])) $modes[$k] = $m;
+    }
+    return $modes;
+}
+
+/** Extra questions as stored: [{id, label, type, required, options[]}], broken entries dropped. */
+function landingCleanQuestions($list): array {
+    $out = [];
+    $seen = [];
+    foreach (is_array($list) ? $list : [] as $q) {
+        if (!is_array($q)) continue;
+        $id = (string)($q['id'] ?? '');
+        $label = trim((string)($q['label'] ?? ''));
+        $type = (string)($q['type'] ?? '');
+        if (!preg_match('/^q[a-f0-9]{6}$/', $id) || isset($seen[$id]) || $label === '' || !isset(LANDING_QUESTION_TYPES[$type])) continue;
+        $opts = in_array($type, ['select', 'radio'], true) ? array_values(array_filter(array_map(fn($o) => trim((string)$o), (array)($q['options'] ?? [])), fn($o) => $o !== '')) : [];
+        if (in_array($type, ['select', 'radio'], true) && count($opts) < 2) continue;
+        $seen[$id] = true;
+        $out[] = ['id' => $id, 'label' => $label, 'type' => $type, 'required' => !empty($q['required']), 'options' => $opts];
+        if (count($out) >= LANDING_QUESTIONS_MAX) break;
+    }
+    return $out;
+}
+
+/** Stored answers of one registration: [{label, type, value}] in the order asked. */
+function landingAnswers(?string $json): array {
+    $a = json_decode((string)$json, true);
+    return is_array($a) ? array_values(array_filter($a, fn($x) => is_array($x) && isset($x['label'], $x['value']))) : [];
 }
 
 /** "bh, iq,KW" -> ['bh', 'iq', 'kw'] */

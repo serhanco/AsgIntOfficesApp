@@ -171,6 +171,14 @@ html:has(.lp-subnav) { scroll-padding-top: calc(var(--header-h) + 72px); }
 .lp-consent { display: flex; gap: .7rem; align-items: flex-start; font-size: .88rem; line-height: 1.55; color: #44546b; cursor: pointer; }
 .lp-consent input { width: 20px; height: 20px; margin-top: .1rem; flex-shrink: 0; accent-color: var(--lp-dark-2); }
 .lp-consent input.is-bad { outline: 2px solid #dc2626; outline-offset: 2px; }
+.lp-form textarea.field { min-height: 96px; resize: vertical; line-height: 1.5; }
+.lp-choices { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lp-choices legend { display: block; padding: 0; font-size: .85rem; font-weight: 700; color: #2a3a52; margin-bottom: .5rem; }
+.lp-choices legend em { font-style: normal; font-weight: 500; color: #8696aa; }
+.lp-choices label { display: flex; gap: .65rem; align-items: center; padding: .65rem .9rem; margin-bottom: .45rem; border: 1.5px solid #dde4ee; border-radius: 12px; background: #fbfcfe; font-size: .95rem; color: var(--lp-dark); cursor: pointer; }
+.lp-choices label:has(input:checked) { border-color: var(--lp-dark-2); background: #fff; box-shadow: 0 0 0 3px rgba(12,45,116,.08); }
+.lp-choices input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--lp-dark-2); }
+.lp-choices input.is-bad { outline: 2px solid #dc2626; outline-offset: 2px; }
 .lp-form__err { grid-column: 1 / -1; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 12px; padding: .8rem 1rem; font-size: .92rem; font-weight: 600; }
 .lp-form__req { margin: 0; font-size: .78rem; color: #8696aa; text-align: center; }
 .lp-hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
