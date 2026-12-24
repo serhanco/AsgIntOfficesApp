@@ -84,6 +84,7 @@ function client_ip(): string {
 /** Site setting saved in the admin (table site_settings). Empty string when unset or the patch is not applied yet. */
 function siteSetting(string $key): string {
     static $all = null;
+    if (!empty($GLOBALS['__site_settings_reload'])) { $all = null; $GLOBALS['__site_settings_reload'] = false; } // after a save in the admin
     if ($all === null) {
         $all = [];
         try {

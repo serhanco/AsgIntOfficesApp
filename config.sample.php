@@ -15,3 +15,13 @@ define('UPDATE_KEY', '');
 // define('GA4_ID', 'G-XXXXXXXXXX');
 // Optional: show the team status saved in the admin panel (default: everyone shows as online).
 // define('TEAM_STATUS_LIVE', true);
+// Optional: e-mail (SMTP) for special event landing form notifications. Normally set in admin
+// Ayarlar → E-posta gönderimi; a value defined here wins over the admin field (e.g. keep the password here).
+// define('SMTP_HOST', 'smtp.hostinger.com');
+// define('SMTP_PORT', 587);
+// define('SMTP_SECURE', 'tls'); // tls | ssl | none
+// define('SMTP_USER', 'noreply@example.com');
+// define('SMTP_PASS', '');
+// define('MAIL_FROM', 'noreply@example.com');
+// define('MAIL_FROM_NAME', 'Acıbadem International');
+// define('MAIL_CC_ALL', 'marketing@example.com');
