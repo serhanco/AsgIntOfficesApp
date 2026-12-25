@@ -60,6 +60,14 @@ require __DIR__ . '/../header.php';
         </div>
     </div>
     <?php endif; ?>
+    <?php if (!empty($fbBox)): // the event's feedback form takes answers: offered right under the menu ?>
+    <div class="lp-ended lp-ended--fb">
+        <div class="wrap lp-ended__in"><i class="ph-fill ph-chat-centered-text" aria-hidden="true"></i>
+            <p><b><?= e(__('fb_box_h')) ?></b> <?= e(__('fb_box_p')) ?></p>
+            <a href="<?= e(feedbackUrl($event)) ?>" class="lp-btn lp-btn--accent lp-btn--sm" data-track-cta="event_feedback" data-track-position="event_landing"><?= e(__('fb_box_btn')) ?></a>
+        </div>
+    </div>
+    <?php endif; ?>
 
     <section class="lp-hero<?= $heroBg ? ' lp-hero--img' : '' ?>">
         <?php if ($heroBg): ?><img class="lp-hero__bg" src="<?= e($heroBg) ?>" alt="" fetchpriority="high"><?php endif; ?>
