@@ -44,6 +44,8 @@ if ($ready && ($_POST['action'] ?? '') === 'delete' && isset($_POST['id']) && $c
 
 $events = $ready ? sortEvents(getEvents(false, 'all')) : [];
 $regCounts = landingRegistrationCounts(); // special landing page form entries per event
+$fbCounts = feedbackCounts(); // feedback form answers per event
+$fbOnIds = feedbackEnabledIds();
 // Drafts first, so what waits for approval is on top
 usort($events, fn($a, $b) => (int)$a['is_published'] <=> (int)$b['is_published']);
 $draftCount = count(array_filter($events, fn($e) => !$e['is_published']));
@@ -115,6 +117,8 @@ $fmt = fn($d) => $d ? date('d.m.Y', strtotime($d)) : '';
                                         <?php if ($ev['external']): ?>· <span class="text-gray-600">Dış link ↗</span><?php endif; ?>
                                         <?php if ($ev['landing']): ?>· <span class="font-semibold text-purple-700">Özel landing</span><?php endif; ?>
                                         <?php if (!empty($regCounts[$ev['id']]) && !$isContrib): ?>· <a class="font-semibold text-green-700 hover:underline" href="event_registrations.php?event=<?= $ev['id'] ?>"><?= (int)$regCounts[$ev['id']] ?> kayıt</a><?php endif; ?>
+                                        <?php if (in_array($ev['id'], $fbOnIds, true) && !$isContrib): ?>· <span class="font-semibold text-amber-700">Geri bildirim formu</span><?php endif; ?>
+                                        <?php if (!empty($fbCounts[$ev['id']]) && !$isContrib): ?>· <a class="font-semibold text-amber-700 hover:underline" href="feedback.php?event=<?= $ev['id'] ?>"><?= (int)$fbCounts[$ev['id']] ?> yanıt</a><?php endif; ?>
                                         <?php if ($ev['is_global']): ?>· <span class="text-gray-600">Konumdan bağımsız</span><?php endif; ?></div>
                                     <?php if (!empty($owners[$ev['id']]['name'])): ?><div class="text-xs text-gray-500 mt-1">Ekleyen: <?= htmlspecialchars($owners[$ev['id']]['name']) ?><?= $owners[$ev['id']]['id'] === $meId ? ' (siz)' : '' ?></div><?php endif; ?>
                                 </td>
@@ -136,9 +140,10 @@ $fmt = fn($d) => $d ? date('d.m.Y', strtotime($d)) : '';
                                     <form method="POST" action="events.php" class="inline mr-4" onsubmit="return confirm('Bu etkinlik sitede yayınlansın mı?');"><?= csrf_field() ?><input type="hidden" name="action" value="publish"><input type="hidden" name="id" value="<?= $ev['id'] ?>"><button type="submit" class="text-green-700 hover:text-green-900">Yayınla</button></form>
                                     <?php endif; ?>
                                     <?php if (!$isContrib && landingReady()): ?><a href="event_landing.php?id=<?= $ev['id'] ?>" class="text-purple-700 hover:text-purple-900 mr-4" title="Özel landing sayfası">Landing</a><?php endif; ?>
+                                    <?php if (!$isContrib && feedbackReady()): ?><a href="event_feedback.php?id=<?= $ev['id'] ?>" class="text-amber-700 hover:text-amber-900 mr-4" title="Geri bildirim formu">Geri bildirim</a><?php endif; ?>
                                     <a href="event_edit.php?id=<?= $ev['id'] ?>" class="text-indigo-600 hover:text-indigo-900<?= $mine ? ' mr-4' : '' ?>"><?= $mine ? 'Düzenle' : 'İncele' ?></a>
                                     <?php if ($mine): ?>
-                                    <form method="POST" action="events.php" class="inline" onsubmit="return confirm('Bu etkinlik, tüm lokasyonları ve varsa landing formu kayıtları silinecek. Emin misiniz?');">
+                                    <form method="POST" action="events.php" class="inline" onsubmit="return confirm('Bu etkinlik, tüm lokasyonları ve varsa landing kayıtları ile geri bildirim yanıtları silinecek. Emin misiniz?');">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="<?= $ev['id'] ?>">

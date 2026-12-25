@@ -48,6 +48,7 @@ const EVENT_AUDIENCES = ['b2c', 'b2b'];
 const EVENT_VISIBILITY = ['listed', 'link', 'internal'];
 
 require_once __DIR__ . '/event_landing.php';
+require_once __DIR__ . '/event_feedback.php';
 
 function eventsReady(): bool {
     static $ready = null;

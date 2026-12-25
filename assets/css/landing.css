@@ -44,6 +44,10 @@ html:has(.lp-subnav) { scroll-padding-top: calc(var(--header-h) + 72px); }
 .lp-ended { background: #fff8e6; color: #7a5200; border-bottom: 1px solid #f3dfa8; }
 .lp-ended__in { display: flex; gap: .7rem; align-items: flex-start; padding-block: .9rem; font-size: .95rem; line-height: 1.55; }
 .lp-ended__in i { font-size: 1.3rem; flex-shrink: 0; margin-top: .1rem; color: #b57d00; }
+.lp-ended--fb { background: #eef6fd; color: #0c2d74; border-bottom-color: #cfe3f6; }
+.lp-ended--fb .lp-ended__in { align-items: center; flex-wrap: wrap; }
+.lp-ended--fb .lp-ended__in i { color: #1479a8; }
+.lp-ended--fb .lp-ended__in p { flex: 1 1 280px; margin: 0; }
 
 /* Hero */
 .lp-hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--lp-dark);
