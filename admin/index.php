@@ -50,7 +50,9 @@ if ($reqReady) {
     $n = $one("SELECT COUNT(*) FROM event_requests WHERE status = 'new'");
     if ($n > 0) array_unshift($todo, [$n . ' etkinlik talebi yanıt bekliyor', 'Talepler', 'event_requests.php', 'blue']);
 }
-if ($hasWhatsapp && officeWhatsappEnabled()) { // while switched off in Ayarlar, empty numbers are not a to-do
+$settingsReady = (bool)$db->query("SHOW TABLES LIKE 'site_settings'")->fetchColumn();
+if ($settingsReady && hqWhatsapp() === '') $todo[] = ['Genel merkez WhatsApp numarası girilmemiş: sitede merkez WhatsApp düğmeleri görünmüyor', 'Ayarlar', 'settings.php', 'amber'];
+if ($hasWhatsapp && officeWaMode() === 'own') { // hidden or redirected to one number: empty office numbers are not a to-do
     $n = $one("SELECT COUNT(*) FROM offices WHERE is_active = 1 AND (whatsapp IS NULL OR whatsapp = '')");
     if ($n > 0) $todo[] = [$n . ' ofiste WhatsApp numarası boş (butonu görünmez)', 'Ofisler', 'offices.php', 'blue'];
 }
@@ -120,6 +122,16 @@ $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
                     <div class="text-3xl font-bold text-gray-900 mt-1"><?= $teamCount ?></div>
                 </a>
             </div>
+
+            <?php if ($settingsReady):
+                require_once __DIR__ . '/includes/office_wa_card.php';
+                [$waErr, $waShared] = $_SESSION['wa_card_err'] ?? ['', null];
+                unset($_SESSION['wa_card_err']);
+                if (($_GET['msg'] ?? '') === 'wa_saved'): ?>
+                <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">WhatsApp düğmeleri kaydedildi. Değişiklik sitede hemen geçerli olur.</div>
+                <?php endif; ?>
+            <?= office_wa_card($db, 'index', $waErr, $waShared !== null ? ['office_wa_shared' => $waShared] : null) ?>
+            <?php endif; ?>
 
             <!-- Quick actions -->
             <div class="flex flex-wrap gap-3">

@@ -174,10 +174,11 @@ $navItems = [
                     <i class="ph ph-arrow-right arrow text-white/50" aria-hidden="true"></i>
                 </a>
             </nav>
-            <div class="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-bold" data-track-owner="hq">
-                <a href="https://wa.me/905359650466" target="_blank" rel="noopener" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-whatsapp-logo text-2xl text-[#4ee38a] block mb-1" aria-hidden="true"></i><?= __('js_whatsapp') ?></a>
-                <a href="tel:+902164445544" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-phone text-2xl text-[#8fd6f3] block mb-1" aria-hidden="true"></i><?= __('js_call') ?></a>
-                <a href="mailto:international@acibadem.com" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-envelope-simple text-2xl text-[#8fd6f3] block mb-1" aria-hidden="true"></i><?= __('js_email') ?></a>
+            <?php $drawerWa = phoneDigits(hqWhatsapp()); $drawerTel = hqPhone(); // Ayarlar: '' = button left out, the others share the row ?>
+            <div class="mt-5 grid <?= ['grid-cols-1', 'grid-cols-2', 'grid-cols-3'][($drawerWa !== '') + ($drawerTel !== '')] ?> gap-2 text-center text-xs font-bold" data-track-owner="hq">
+                <?php if ($drawerWa !== ''): ?><a href="https://wa.me/<?= e($drawerWa) ?>" target="_blank" rel="noopener" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-whatsapp-logo text-2xl text-[#4ee38a] block mb-1" aria-hidden="true"></i><?= __('js_whatsapp') ?></a><?php endif; ?>
+                <?php if ($drawerTel !== ''): ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $drawerTel)) ?>" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-phone text-2xl text-[#8fd6f3] block mb-1" aria-hidden="true"></i><?= __('js_call') ?></a><?php endif; ?>
+                <a href="mailto:<?= e(HQ_EMAIL) ?>" class="rounded-2xl bg-white/5 py-3 text-white"><i class="ph-fill ph-envelope-simple text-2xl text-[#8fd6f3] block mb-1" aria-hidden="true"></i><?= __('js_email') ?></a>
             </div>
         </div>
     </div>
