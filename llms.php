@@ -25,7 +25,7 @@ $out[] = '> Directory of the local information and contact offices of Acıbadem 
 $out[] = '';
 $out[] = 'What the offices do: they are patient-support and information offices, not clinics. No treatment is given at an office: treatment takes place at Acıbadem hospitals in Türkiye. The office team guides patients from the first enquiry to follow-up care, forwards medical reports to the relevant Acıbadem specialist for a free online consultation or written second opinion, can provide an invitation letter for visa formalities, and hosts local doctor visits and talks.';
 $out[] = '';
-$out[] = 'Head office (international patients): phone ' . SEO_HQ_PHONE . ', email ' . SEO_HQ_EMAIL . ', address ' . implode(', ', array_slice(SEO_HQ_ADDRESS, 0, 3)) . ', Türkiye. Countries without an office are served by the head office.';
+$out[] = 'Head office (international patients): ' . (hqPhone() !== '' ? 'phone ' . hqPhone() . ', ' : '') . 'email ' . SEO_HQ_EMAIL . ', address ' . implode(', ', array_slice(SEO_HQ_ADDRESS, 0, 3)) . ', Türkiye. Countries without an office are served by the head office.';
 $out[] = '';
 $out[] = 'Every page is available in 17 languages with ?lang=xx (en, tr, de, fr, ru, uk, ar, fa, az, ka, ro, bg, sq, sr, bs, hr, mk).';
 $out[] = '';

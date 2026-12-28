@@ -1,4 +1,9 @@
 <?php
+// Head office e-mail and address (not managed in the admin): one place for the whole site. The head office numbers
+// are not in the code, they come from Ayarlar: see hqWhatsapp() and hqPhone() below.
+const HQ_EMAIL   = 'international@acibadem.com';
+const HQ_ADDRESS = 'Atatürk Mah. Feza Sok. No:3 Ataşehir / İstanbul';
+
 require_once __DIR__ . '/language.php';
 require_once __DIR__ . '/events.php';
 require_once __DIR__ . '/seo.php';
@@ -244,7 +249,7 @@ function apiOfficePayload(array $o, ?array $photos = null, bool $withPhotoList =
         'country_code' => $o['country_code'],
         'address' => $o['address'],
         'phone' => $o['phone'],
-        'whatsapp' => officeWhatsappEnabled() ? (array_key_exists('whatsapp', $o) ? $o['whatsapp'] : $o['phone']) : '',
+        'whatsapp' => officeApiWhatsapp($o),
         'email' => $o['email'],
         'latitude' => (float)$o['latitude'],
         'longitude' => (float)$o['longitude']
@@ -267,13 +272,60 @@ function activeOfficeCount(): int {
     return $n;
 }
 
+/** Digits of a phone number, as wa.me and the measurement script want them ('+90 500 000 00 00' -> '905000000000'). */
+function phoneDigits(string $number): string {
+    return preg_replace('/\D/', '', $number);
+}
+
 /**
- * Office and event WhatsApp buttons are shown only when switched on in the admin (Ayarlar).
- * Off by default: an unset setting (or no site_settings table yet) counts as off. The numbers stay in the database.
- * Head office WhatsApp in the header, footer, head office card and event request form is not affected.
+ * A phone number typed in the admin is accepted when it has 8 to 15 digits and only +, spaces, dots, dashes and brackets
+ * around them. '' is accepted (= no number).
  */
+function phoneNumberValid(string $number): bool {
+    if ($number === '') return true;
+    $n = strlen(phoneDigits($number));
+    return $n >= 8 && $n <= 15 && preg_match('/^\+?[0-9 ().\-]+$/', $number) === 1;
+}
+
+/**
+ * Head office WhatsApp line, as typed in Ayarlar (e.g. '+90 500 000 00 00'). The number is not written in the code:
+ * '' (not entered yet) hides every head office WhatsApp button (top menu, head office card, event pages, request form, footer).
+ */
+function hqWhatsapp(): string {
+    return trim(siteSetting('hq_whatsapp'));
+}
+
+/**
+ * Head office phone (call centre) as shown on the site: '' when it is switched off in Ayarlar (the default) or not entered.
+ * Used by the finder's head office card, the footer, the mobile menu, event contact boxes and the structured data.
+ */
+function hqPhone(): string {
+    return siteSetting('hq_phone_show') === '1' ? trim(siteSetting('hq_phone')) : '';
+}
+
+/**
+ * Office and event WhatsApp buttons, switched in the admin (Dashboard or Ayarlar):
+ *   'off'    hidden (default; the numbers stay in the database)
+ *   'own'    each office's own number; offices without one show no button
+ *   'shared' every office and event button goes to one number entered in the admin (crisis / pool line),
+ *            offices without their own number included
+ * Before 2026-12 the switch was the 'office_whatsapp' setting (1 = own); it is still read when 'office_wa_mode' is not set.
+ * Head office WhatsApp (menu, head office card, request form, footer) is not affected.
+ */
+function officeWaMode(): string {
+    $mode = siteSetting('office_wa_mode');
+    if (!in_array($mode, ['off', 'own', 'shared'], true)) $mode = siteSetting('office_whatsapp') === '1' ? 'own' : 'off';
+    if ($mode === 'shared' && officeWaShared() === '') $mode = 'off'; // never point buttons at an empty number
+    return $mode;
+}
+
+/** The one number used by every office and event WhatsApp button in 'shared' mode, as typed in the admin. */
+function officeWaShared(): string {
+    return trim(siteSetting('office_wa_shared'));
+}
+
 function officeWhatsappEnabled(): bool {
-    return siteSetting('office_whatsapp') === '1';
+    return officeWaMode() !== 'off';
 }
 
 /**
@@ -282,16 +334,25 @@ function officeWhatsappEnabled(): bool {
  * Header, head office card and event request form keep their head office WhatsApp.
  */
 function footerWhatsappEnabled(): bool {
-    return siteSetting('footer_whatsapp') === '1';
+    return siteSetting('footer_whatsapp') === '1' && hqWhatsapp() !== '';
 }
 
 /**
- * WhatsApp number of an office, digits only ('' = none, the button is hidden).
+ * WhatsApp number of an office, digits only ('' = none, the button is hidden). In 'shared' mode the shared number.
  * Before the whatsapp column exists (patch not applied yet) the phone number is used, as before.
  */
 function officeWhatsapp(array $office): string {
+    if (officeWaMode() === 'shared') return phoneDigits(officeWaShared());
     $value = array_key_exists('whatsapp', $office) ? (string)$office['whatsapp'] : (string)($office['phone'] ?? '');
-    return preg_replace('/[^0-9]/', '', $value);
+    return phoneDigits($value);
+}
+
+/** WhatsApp number of an office in the offices API: as typed (unchanged format), the shared number in 'shared' mode, '' when off. */
+function officeApiWhatsapp(array $o): string {
+    $mode = officeWaMode();
+    if ($mode === 'off') return '';
+    if ($mode === 'shared') return officeWaShared();
+    return (string)(array_key_exists('whatsapp', $o) ? $o['whatsapp'] : $o['phone']);
 }
 
 /**

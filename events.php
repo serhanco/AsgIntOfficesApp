@@ -48,8 +48,8 @@ $metaDescription = __('events_subtitle');
 
 require __DIR__ . '/includes/v2/header.php';
 
-$hqWa = 'https://wa.me/905359650466';
-$hqMail = 'international@acibadem.com';
+$hqWaDigits = phoneDigits(hqWhatsapp()); // Ayarlar; '' = no WhatsApp button in the request form
+$hqMail = HQ_EMAIL;
 ?>
 <div class="ev-theme">
 
@@ -220,8 +220,10 @@ $hqMail = 'international@acibadem.com';
                 <button type="submit" class="btn btn--primary w-full !mt-4" data-req-send><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i><span><?= __('events_req_send') ?></span></button>
                 <p class="text-xs text-[#9fb3d1]"><?= __('events_req_note') ?></p>
                 <p id="req-status" class="text-sm font-semibold hidden" role="status" aria-live="polite"></p>
-                <div class="grid sm:grid-cols-2 gap-3 pt-1">
-                    <a href="<?= e($hqWa) ?>" data-track-id="event_request" data-req-wa target="_blank" rel="noopener" class="btn btn--ghost"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><?= __('js_whatsapp') ?></a>
+                <div class="grid <?= $hqWaDigits !== '' ? 'sm:grid-cols-2' : '' ?> gap-3 pt-1">
+                    <?php if ($hqWaDigits !== ''): ?>
+                    <a href="https://wa.me/<?= e($hqWaDigits) ?>" data-wa="<?= e($hqWaDigits) ?>" data-track-id="event_request" data-req-wa target="_blank" rel="noopener" class="btn btn--ghost"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><?= __('js_whatsapp') ?></a>
+                    <?php endif; ?>
                     <a href="mailto:<?= e($hqMail) ?>" data-track-id="event_request" data-req-mail class="btn btn--ghost"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><?= __('js_email') ?></a>
                 </div>
             </form>
@@ -428,8 +430,8 @@ $hqMail = 'international@acibadem.com';
         }
         function update() {
             var m = encodeURIComponent(msg());
-            wa.href = 'https://wa.me/905359650466?text=' + m;
-            mail.href = 'mailto:international@acibadem.com?subject=' + encodeURIComponent(label()) + '&body=' + m;
+            if (wa) wa.href = 'https://wa.me/' + wa.dataset.wa + '?text=' + m;
+            mail.href = 'mailto:' + <?= json_encode(HQ_EMAIL) ?> + '?subject=' + encodeURIComponent(label()) + '&body=' + m;
         }
         function payload(channel) {
             return JSON.stringify({ type: type.value, place: where.value, contact: contact.value, channel: channel, website: $('#req-website').value });
@@ -444,6 +446,7 @@ $hqMail = 'international@acibadem.com';
         // Opening WhatsApp or e-mail is also noted for the admin (nothing is lost if this fails)
         ['wa', 'mail'].forEach(function (k) {
             var a = k === 'wa' ? wa : mail;
+            if (!a) return; // no head office WhatsApp entered in Ayarlar
             a.addEventListener('click', function () {
                 try {
                     var blob = new Blob([payload(k === 'wa' ? 'whatsapp' : 'email')], { type: 'application/json' });

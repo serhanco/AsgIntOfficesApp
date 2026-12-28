@@ -402,7 +402,7 @@ function eventContact(array $ev, string $visitorCc = ''): array {
     if ($office) {
         return ['office' => $office, 'phone' => (string)$office['phone'], 'email' => (string)$office['email'], 'whatsapp' => officeWhatsapp($office)];
     }
-    return ['office' => null, 'phone' => '+90 216 444 5544', 'email' => 'international@acibadem.com', 'whatsapp' => '905359650466'];
+    return ['office' => null, 'phone' => hqPhone(), 'email' => HQ_EMAIL, 'whatsapp' => phoneDigits(hqWhatsapp())];
 }
 
 /** URL-safe slug that is not used by another event yet. */
