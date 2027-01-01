@@ -3,9 +3,27 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/mailer.php';
 require_admin_login();
+require_once __DIR__ . '/includes/office_wa_card.php';
 
 $db = getDb();
 $ready = (bool)$db->query("SHOW TABLES LIKE 'site_settings'")->fetchColumn();
+
+// One-click office WhatsApp switch (card on this page and on the Dashboard): saved on its own, the rest of the form is untouched
+$waErr = '';
+$waBack = ($_POST['back'] ?? '') === 'index' ? 'index' : 'settings';
+if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'office_wa') {
+    $waErr = office_wa_card_save($db);
+    if ($waErr === '') {
+        header('Location: ' . ($waBack === 'index' ? 'index.php?msg=wa_saved#office-wa' : 'settings.php?msg=wa_saved#office-wa'));
+        exit;
+    }
+    if ($waBack === 'index') { // the Dashboard shows the error in its card
+        $_SESSION['wa_card_err'] = [$waErr, (string)($_POST['office_wa_shared'] ?? '')];
+        header('Location: index.php#office-wa');
+        exit;
+    }
+}
+$waPosted = $waErr !== '' ? $_POST : null;
 
 $fields = [
     'head_code'   => ['<head> içine eklenecek kod', 'Her sayfanın <head> bölümünün sonuna eklenir. Doğrulama etiketleri (meta) ve ek stil için uygundur. Google Tag Manager, GA4 ve Meta Pixel için buraya kod koymayın; yukarıdaki Ölçüm bölümündeki alanları kullanın.'],
@@ -16,7 +34,7 @@ $maxLen = 20000;
 $msg = '';
 $err = '';
 
-if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST' && $waErr === '') {
     $values = [];
     foreach ($fields as $key => $_) {
         $v = str_replace("\r\n", "\n", (string)($_POST[$key] ?? ''));
@@ -49,7 +67,14 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $values[$k] = $v;
     }
     $values['acb_map_btn'] = ($_POST['acb_map_btn'] ?? '') === '1' ? '1' : '0';
-    $values['office_whatsapp'] = ($_POST['office_whatsapp'] ?? '') === '1' ? '1' : '0';
+    // Head office numbers: typed here, never written in the code ('' = the buttons for that number are left out)
+    foreach (['hq_whatsapp' => 'Genel merkez WhatsApp numarası', 'hq_phone' => 'Genel merkez telefon numarası'] as $k => $lbl) {
+        $v = trim((string)($_POST[$k] ?? ''));
+        if (!phoneNumberValid($v)) $err = $lbl . ' geçersiz. Ülke koduyla yazın, ör. +90 216 xxx xx xx.';
+        $values[$k] = $v;
+    }
+    $values['hq_phone_show'] = ($_POST['hq_phone_show'] ?? '') === '1' ? '1' : '0';
+    if ($values['hq_phone_show'] === '1' && $values['hq_phone'] === '') $err = 'Genel merkez telefonunu göstermek için numarasını yazın.';
     $values['footer_whatsapp'] = ($_POST['footer_whatsapp'] ?? '') === '1' ? '1' : '0';
     // E-mail (SMTP) for the landing page registration notifications. The password is only replaced when a new one is typed.
     foreach (['smtp_host' => 190, 'smtp_user' => 190, 'mail_from' => 190, 'mail_from_name' => 120, 'mail_cc_all' => 1000] as $k => $max) {
@@ -83,11 +108,11 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $err !== '') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $err !== '' && $waErr === '') {
     $cur = $_POST;
 } else {
     $cur = [];
-    if ($ready) foreach (array_merge(array_keys($fields), ['ga4_id', 'consent_mode', 'stat_served', 'acb_hospitals', 'acb_years', 'acb_map_btn', 'office_whatsapp', 'footer_whatsapp', 'measure_method', 'gtm_id', 'meta_pixel_id',
+    if ($ready) foreach (array_merge(array_keys($fields), ['ga4_id', 'consent_mode', 'stat_served', 'acb_hospitals', 'acb_years', 'acb_map_btn', 'hq_whatsapp', 'hq_phone', 'hq_phone_show', 'footer_whatsapp', 'measure_method', 'gtm_id', 'meta_pixel_id',
         'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'mail_from', 'mail_from_name', 'mail_cc_all']) as $k) $cur[$k] = siteSetting($k);
 }
 $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
@@ -135,9 +160,12 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
                     <a href="../apply_update.php" class="inline-block mt-3 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-md text-sm font-medium">Yamayı uygula</a>
                 </div>
             <?php else: ?>
-                <?php if (($_GET['msg'] ?? '') === 'saved'): ?>
+                <?php if (in_array($_GET['msg'] ?? '', ['saved', 'wa_saved'], true)): ?>
                     <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">Kaydedildi. Değişiklik sitede hemen geçerli olur.</div>
                 <?php endif; ?>
+
+                <?= office_wa_card($db, 'settings', $waErr, $waPosted) ?>
+
                 <?php if ($err): ?>
                     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg"><?= $h($err) ?></div>
                 <?php endif; ?>
@@ -150,18 +178,31 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
                     <?= csrf_field() ?>
 
                     <section class="bg-white border border-gray-200 rounded-lg shadow-sm p-5 md:p-6">
-                        <h3 class="font-semibold text-gray-900">WhatsApp düğmeleri (ofisler ve etkinlikler)</h3>
-                        <p class="text-sm text-gray-600 mt-1">Kapalıyken ofis sayfalarında, etkinlik detay sayfalarında ve ana sayfadaki ofis kartında WhatsApp düğmesi görünmez; diğer düğmeler (ara, e-posta, yol tarifi) boşluk bırakmadan yerleşir. Ofislere girilen WhatsApp numaraları silinmez, açtığınızda hemen geri gelir. Üst menü ve genel merkez kartındaki merkez WhatsApp hattı bu ayardan etkilenmez; alt bilgideki merkez WhatsApp'ı aşağıdaki ayrı anahtar yönetir.</p>
-                        <label class="mt-3 flex gap-3 items-start text-sm text-gray-800">
-                            <input type="checkbox" name="office_whatsapp" value="1" class="mt-0.5 h-4 w-4" <?= ($cur['office_whatsapp'] ?? '') === '1' ? 'checked' : '' ?>>
-                            <span><strong>Ofis ve etkinlik WhatsApp düğmelerini göster</strong></span>
-                        </label>
-                        <p class="mt-2 text-xs text-gray-500">Şu an sitede: <?= ($cur['office_whatsapp'] ?? '') === '1' ? '<span class="font-semibold text-green-700">açık</span>' : '<span class="font-semibold text-gray-700">kapalı</span>' ?></p>
+                        <h3 class="font-semibold text-gray-900">Genel merkez iletişim numaraları</h3>
+                        <p class="text-sm text-gray-600 mt-1">Numaralar kodda yazılı değildir, yalnızca buradan gelir. Boş bırakılan numaranın düğmesi sitede hiçbir yerde görünmez; diğer düğmeler boşluk bırakmadan yerleşir. Ülke koduyla, sitede görünmesini istediğiniz biçimde yazın (ör. <code>+90 5xx xxx xx xx</code>).</p>
+                        <div class="mt-4 grid gap-5 sm:grid-cols-2">
+                            <div>
+                                <label for="hq_whatsapp" class="block text-sm font-medium text-gray-800">Genel merkez WhatsApp numarası</label>
+                                <input type="text" id="hq_whatsapp" name="hq_whatsapp" value="<?= $h($cur['hq_whatsapp'] ?? '') ?>" placeholder="+90 5xx xxx xx xx" maxlength="30" inputmode="tel" dir="ltr"
+                                       class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm font-mono">
+                                <p class="text-xs text-gray-500 mt-1">Üst menü (mobil), en yakın ofis aramasındaki genel merkez kartı, ofisi olmayan ülke kartı, genel merkeze bağlı etkinlikler, etkinlik talep formu ve (aşağıdaki anahtar açıksa) alt bilgi.</p>
+                            </div>
+                            <div>
+                                <label for="hq_phone" class="block text-sm font-medium text-gray-800">Genel merkez telefon numarası</label>
+                                <input type="text" id="hq_phone" name="hq_phone" value="<?= $h($cur['hq_phone'] ?? '') ?>" placeholder="+90 216 xxx xx xx" maxlength="30" inputmode="tel" dir="ltr"
+                                       class="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm font-mono">
+                                <label class="mt-2 flex gap-3 items-start text-sm text-gray-800">
+                                    <input type="checkbox" name="hq_phone_show" value="1" class="mt-0.5 h-4 w-4" <?= ($cur['hq_phone_show'] ?? '') === '1' ? 'checked' : '' ?>>
+                                    <span><strong>Telefonu sitede göster</strong></span>
+                                </label>
+                                <p class="text-xs text-gray-500 mt-1">Kapalıyken (varsayılan) numara kayıtlı kalır ama sitede görünmez: en yakın ofis aramasındaki genel merkez kartı, alt bilgi, mobil menü, genel merkeze bağlı etkinlikler ve arama motorlarına verilen bilgi (yapılandırılmış veri, llms.txt). Şu an sitede: <?= hqPhone() !== '' ? '<span class="font-semibold text-green-700">görünüyor</span>' : '<span class="font-semibold text-gray-700">gizli</span>' ?></p>
+                            </div>
+                        </div>
                     </section>
 
                     <section class="bg-white border border-gray-200 rounded-lg shadow-sm p-5 md:p-6">
                         <h3 class="font-semibold text-gray-900">Alt bilgi (footer) WhatsApp</h3>
-                        <p class="text-sm text-gray-600 mt-1">Kapalıyken sayfaların en altındaki alt bilgide merkez WhatsApp düğmesi ve WhatsApp numarası satırı görünmez; Ara düğmesi ve diğer iletişim satırları boşluk bırakmadan yerleşir. Üst menü, genel merkez kartı ve etkinlik talep formundaki merkez WhatsApp bu ayardan etkilenmez.</p>
+                        <p class="text-sm text-gray-600 mt-1">Kapalıyken sayfaların en altındaki alt bilgide merkez WhatsApp düğmesi ve WhatsApp numarası satırı görünmez; Ara düğmesi ve diğer iletişim satırları boşluk bırakmadan yerleşir. Üst menü, genel merkez kartı ve etkinlik talep formundaki merkez WhatsApp bu ayardan etkilenmez. Numara yukarıdaki "Genel merkez WhatsApp numarası" alanından gelir; alan boşsa anahtar açık olsa da görünmez.</p>
                         <label class="mt-3 flex gap-3 items-start text-sm text-gray-800">
                             <input type="checkbox" name="footer_whatsapp" value="1" class="mt-0.5 h-4 w-4" <?= ($cur['footer_whatsapp'] ?? '') === '1' ? 'checked' : '' ?>>
                             <span><strong>Alt bilgide merkez WhatsApp'ı göster</strong></span>

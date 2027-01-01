@@ -24,10 +24,11 @@ function finderConfig(array $offices): array {
 
     // Head office: shown when there is no office in the visitor's country (and for Türkiye)
     $hq = [
-        'phone'    => '+90 216 444 5544',
-        'whatsapp' => '+90 535 965 0466',
-        'email'    => 'international@acibadem.com',
-        'address'  => 'Atatürk Mah. Feza Sok. No:3 Ataşehir / İstanbul',
+        // Numbers from Ayarlar: '' (not entered, or the phone switched off) = that button is left out
+        'phone'    => hqPhone(),
+        'whatsapp' => hqWhatsapp(),
+        'email'    => HQ_EMAIL,
+        'address'  => HQ_ADDRESS,
         'country_code' => 'tr',
     ];
 
