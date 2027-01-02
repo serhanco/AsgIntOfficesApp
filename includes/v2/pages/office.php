@@ -282,14 +282,17 @@ $tagStyle = [
     </script>
     <?php endif; ?>
 
-    <!-- FAQ + quick access -->
-    <div class="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <!-- FAQ + quick access. $faqs (office.php): null = the five questions of the language files, [] = none (box left out) -->
+    <?php $faqList = $faqs ?? null; $hasFaq = $faqList === null || $faqList; ?>
+    <div class="grid gap-6 sm:gap-8<?= $hasFaq ? ' lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : '' ?>">
+        <?php if ($hasFaq): ?>
         <section data-track-area="office_faq" class="card p-6 sm:p-8 faq reveal">
             <div class="flex items-center gap-3 mb-5">
                 <span class="icon-chip w-10 h-10 text-xl rounded-xl"><i class="ph-fill ph-question" aria-hidden="true"></i></span>
                 <h2 class="text-xl font-extrabold text-navy"><?= __('office_faq_h') ?></h2>
             </div>
             <div class="space-y-1">
+                <?php if ($faqList === null): ?>
                 <?php for ($q = 1; $q <= 5; $q++): ?>
                 <details name="faq" class="rounded-2xl transition-colors">
                     <summary class="flex items-center justify-between gap-4 p-4 text-start">
@@ -299,8 +302,52 @@ $tagStyle = [
                     <div class="faq__a px-4 pb-4 pe-12 text-sm text-muted leading-relaxed"><?= __('faq_a' . $q) ?></div>
                 </details>
                 <?php endfor; ?>
+                <?php else: ?>
+                <?php foreach ($faqList as $fi => $f):
+                    // A text shown in English because the visitor's language has none gets its own language and direction
+                    $fLang = $f['lang'] !== ($GLOBALS['current_lang'] ?? '') ? ' lang="' . e(LANGUAGES[$f['lang']]['html'] ?? $f['lang']) . '" dir="' . $f['dir'] . '"' : ''; ?>
+                <?php if ($fi === FAQ_VISIBLE): ?><div class="space-y-1" data-faq-more hidden><?php endif; ?>
+                <details name="faq" class="rounded-2xl transition-colors" data-faq="<?= e($f['code']) ?>">
+                    <summary class="flex items-center justify-between gap-4 p-4 text-start">
+                        <span class="text-[0.95rem] font-semibold text-ink transition-colors"<?= $fLang ?>><?= e($f['question']) ?></span>
+                        <span class="w-8 h-8 rounded-full bg-aqua-soft text-azure inline-flex items-center justify-center flex-shrink-0"><i class="ph ph-plus" aria-hidden="true"></i></span>
+                    </summary>
+                    <div class="faq__a px-4 pb-4 pe-12 text-sm text-muted leading-relaxed"<?= $fLang ?>><?php if ($f['short']): ?><span class="faq__badge faq__badge--<?= $f['short'] ?>" lang="<?= e(langHtml()) ?>" dir="<?= langDir() ?>"><?= __('faq_' . $f['short']) ?></span> <?php endif; ?><?= faqAnswerHtml($f['answer']) ?></div>
+                </details>
+                <?php endforeach; ?>
+                <?php if (count($faqList) > FAQ_VISIBLE): ?></div>
+                <div class="pt-3"><button type="button" class="btn btn--line btn--sm" data-faq-all data-track="off"><i class="ph ph-caret-down" aria-hidden="true"></i><?= __('faq_show_all', count($faqList)) ?></button></div>
+                <?php endif; ?>
+                <?php endif; ?>
             </div>
         </section>
+        <?php if ($faqList !== null): ?>
+        <script>
+        (function () {
+            var box = document.querySelector('[data-track-area="office_faq"]');
+            if (!box) return;
+            var all = box.querySelector('[data-faq-all]');
+            if (all) all.addEventListener('click', function () {
+                var more = box.querySelector('[data-faq-more]');
+                if (more) more.hidden = false;
+                all.parentNode.remove();
+            });
+            // Measurement: which question was opened (docs/olcumleme-sozlesmesi.md, faq_open)
+            var page = box.closest('[data-office-id]');
+            [].forEach.call(box.querySelectorAll('details[data-faq]'), function (d) {
+                d.addEventListener('toggle', function () {
+                    if (!d.open || d.dataset.faqSent) return;
+                    d.dataset.faqSent = '1';
+                    var p = { cta_id: d.getAttribute('data-faq'), cta_type: 'other', cta_position: 'office_faq', cta_owner: 'office' };
+                    if (page) { p.office_id = page.getAttribute('data-office-id'); p.office_slug = page.getAttribute('data-office-slug'); p.office_country = page.getAttribute('data-office-country'); }
+                    if (window.asgTrack) window.asgTrack('faq_open', p);
+                    else (window.asgTrackQ = window.asgTrackQ || []).push(['faq_open', p]);
+                });
+            });
+        })();
+        </script>
+        <?php endif; ?>
+        <?php endif; ?>
 
         <section data-track-area="office_quick" class="card p-6 sm:p-8 reveal" style="--d:.08s">
             <h2 class="text-xl font-extrabold text-navy mb-5"><?= __('office_quick_h') ?></h2>

@@ -83,7 +83,7 @@ Boş alanlar `null` gelir. **Kişisel veri (form içeriği, telefon, e-posta) as
 | `filter_use` | Etkinlik filtreleri (`method`: type / country / search / view_list / view_calendar), sayfa başına tür başına bir kez | | |
 | `finder_result` | En yakın ofis kartının cevabı (`method`: gps / ip / timezone / language / search / chip / test; `cta_id`: office / hq / no_office / unknown) | | |
 | `location_prompt` | Konum izni (`method`: granted / denied) | | |
-| `faq_open` | (ileride) SSS sorusu açıldı, `cta_id` = soru kodu | | |
+| `faq_open` | Ofis sayfasında SSS sorusu açıldı (yalnız veritabanı SSS'leri açıkken; soru başına sayfada bir kez). `cta_id` = soru kodu, `cta_position` = `office_faq`, ofis alanları dolu | | |
 
 ### Alanlar
 

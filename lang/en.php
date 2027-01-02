@@ -127,11 +127,14 @@ return [
     'faq_q2'              => 'How much will my treatment cost?',
     'faq_a2'              => 'You receive a personalised, itemised cost estimate after your case is reviewed by the relevant specialist. Prices are confirmed only after a consultation — there is no obligation before that point.',
     'faq_q3'              => 'How do I get a second opinion or online consultation?',
-    'faq_a3'              => 'Send your medical reports, scans and test results to the office team by WhatsApp or email. The team will forward them to the relevant Acıbadem specialist and arrange either an online video consultation or a written second opinion — before you travel.',
+    'faq_a3'              => 'Send your medical reports, scans and test results to the office team by email. The team will forward them to the relevant Acıbadem specialist and arrange either an online video consultation or a written second opinion — before you travel.',
     'faq_q4'              => 'Do I need a visa to travel to Turkey?',
     'faq_a4'              => 'Entry requirements depend on your nationality. Please check the current Turkey entry rules for your country. The office can provide an official invitation letter from Acıbadem where one is needed for visa or entry formalities.',
     'faq_q5'              => 'How can I be sure Acıbadem hospitals are safe?',
     'faq_a5'              => 'Acıbadem operates JCI-accredited hospitals held to international quality and patient-safety standards — the same accreditation used by leading hospitals in the US, UK and across Europe. Each facility is independently audited and certified.',
+    'faq_yes'             => 'Yes',
+    'faq_no'              => 'No',
+    'faq_show_all'        => 'Show all questions (%d)',
 
     // Office detail — Quick Access
     'office_quick_h'      => 'Quick Access',

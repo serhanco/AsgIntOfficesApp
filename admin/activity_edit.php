@@ -91,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <nav class="flex-1 min-h-0 overflow-y-auto px-4 py-6 space-y-2">
             <a href="index.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800">Dashboard</a>
             <a href="offices.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800">Ofisler</a>
+            <a href="faq.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800">SSS</a>
             <a href="teams.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800">Ekipler</a>
             <a href="activities.php" class="block px-4 py-2 rounded-md bg-gray-800 text-white">Etkinlikler</a>
         </nav>
