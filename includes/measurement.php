@@ -138,10 +138,10 @@ function measurePageContext(string $template, array $extra = []): array {
 function measurementHead(array $context): string {
     $json = fn($v) => json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     $load = measureLoad();
-    $hqDigits = fn($s) => preg_replace('/\D/', '', $s);
     $cfg = [
         'mode' => $load,
-        'hq'   => ['phone' => $hqDigits('+90 216 444 5544'), 'whatsapp' => $hqDigits('+90 535 965 0466'), 'email' => 'international@acibadem.com'],
+        // Head office numbers from Ayarlar (the phone even while hidden, so an old link is still counted as head office)
+        'hq'   => ['phone' => phoneDigits(siteSetting('hq_phone')), 'whatsapp' => phoneDigits(hqWhatsapp()), 'email' => HQ_EMAIL],
         'pixel' => metaPixelDirect(),
     ];
     $html = consentDefaultScript();

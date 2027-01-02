@@ -10,8 +10,8 @@
  * Hospital or MedicalClinic.
  */
 
-const SEO_HQ_PHONE   = '+90 216 444 5544';
-const SEO_HQ_EMAIL   = 'international@acibadem.com';
+// Head office phone: hqPhone() (Ayarlar), left out while it is hidden on the site
+const SEO_HQ_EMAIL   = HQ_EMAIL;
 const SEO_HQ_ADDRESS = ['streetAddress' => 'Atatürk Mah. Feza Sok. No:3', 'addressLocality' => 'Ataşehir', 'addressRegion' => 'İstanbul', 'addressCountry' => 'TR'];
 
 function sdOrgId(): string { return getBaseUrl() . '/#organization'; }
@@ -20,7 +20,7 @@ function sdOrgId(): string { return getBaseUrl() . '/#organization'; }
 function sdSiteNodes(): array {
     $base = getBaseUrl();
     return [
-        [
+        array_filter([ // array_filter: no telephone while the head office phone is hidden
             '@type' => 'Organization',
             '@id' => sdOrgId(),
             'name' => 'Acıbadem International Offices',
@@ -29,17 +29,17 @@ function sdSiteNodes(): array {
             'logo' => $base . '/assets/images/og-logo.png',
             'description' => 'Local information and contact offices of Acıbadem Healthcare Group for international patients who want treatment in Türkiye.',
             'email' => SEO_HQ_EMAIL,
-            'telephone' => SEO_HQ_PHONE,
+            'telephone' => hqPhone() ?: null,
             'address' => ['@type' => 'PostalAddress'] + SEO_HQ_ADDRESS,
-            'contactPoint' => [[
+            'contactPoint' => [array_filter([
                 '@type' => 'ContactPoint',
                 'contactType' => 'customer service',
-                'telephone' => SEO_HQ_PHONE,
+                'telephone' => hqPhone() ?: null,
                 'email' => SEO_HQ_EMAIL,
                 'areaServed' => 'Worldwide',
-            ]],
+            ])],
             'parentOrganization' => ['@type' => 'Organization', 'name' => 'Acıbadem Healthcare Group', 'url' => 'https://www.acibadem.com.tr'],
-        ],
+        ]),
         [
             '@type' => 'WebSite',
             '@id' => $base . '/#website',

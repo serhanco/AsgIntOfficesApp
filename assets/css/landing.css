@@ -192,4 +192,7 @@ html:has(.lp-subnav) { scroll-padding-top: calc(var(--header-h) + 72px); }
 .lp-done h3 { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--lp-dark); }
 .lp-done p { margin: .6rem auto 0; color: #566880; max-width: 26rem; line-height: 1.6; }
 
+/* White accent: buttons on white cards need a colour of their own */
+.lp--acc-white .lp-form .lp-btn--accent { background: var(--lp-dark-2); color: #fff; }
+
 @media print { .lp-subnav, .lp-reg { display: none !important; } .lp-hero { color: #000; background: none; } }

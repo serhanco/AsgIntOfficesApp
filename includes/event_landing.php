@@ -20,6 +20,15 @@ const LANDING_ACCENTS = [
 ];
 
 /**
+ * Looks of the landing page: same template, content, form and admin; only the styling differs
+ * (the 'light' look adds assets/css/landing-light.css on top of landing.css).
+ */
+const LANDING_THEMES = [
+    'ijc'   => ['label' => 'Koyu (Oman IJC)',   'hint' => 'Lacivert, fotoğraf üzerinde büyük başlık, koyu kayıt bölümü.'],
+    'light' => ['label' => 'Açık (editoryal)',  'hint' => 'Açık zemin, fotoğraf yanda, zaman çizelgesi program, açık kayıt bölümü. Beyaz vurgu burada lacivert olur.'],
+];
+
+/**
  * Form presets: the starting setting of the standard fields (the full name is always asked and required).
  * Each event can change them in the admin (event_landing.form_fields): 'required', 'optional' or 'hidden'.
  */
@@ -73,7 +82,7 @@ function landingEnabledIds(): array {
 /** Empty landing settings (a new landing in the admin). */
 function landingDefaults(int $eventId = 0): array {
     return [
-        'event_id' => $eventId, 'is_enabled' => 0, 'accent' => 'gold', 'subtitle' => '', 'lead_text' => '',
+        'event_id' => $eventId, 'is_enabled' => 0, 'accent' => 'gold', 'theme' => 'ijc', 'subtitle' => '', 'lead_text' => '',
         'hero_image' => '', 'side_image' => '', 'partner_logo' => '',
         'speakers_title' => '', 'speakers_lead' => '', 'speakers' => [],
         'program_title' => '', 'program_lead' => '', 'program_text' => '',
@@ -96,6 +105,7 @@ function getEventLanding(int $eventId): ?array {
     $l = array_merge(landingDefaults($eventId), array_map(fn($v) => $v ?? '', $row));
     $l['is_enabled'] = (int)$row['is_enabled'];
     $l['accent'] = isset(LANDING_ACCENTS[$l['accent']]) ? $l['accent'] : 'gold';
+    $l['theme'] = isset(LANDING_THEMES[$l['theme']]) ? $l['theme'] : 'ijc';
     $l['form_type'] = isset(LANDING_FORM_TYPES[$l['form_type']]) ? $l['form_type'] : 'b2b';
     $l['form_mode'] = in_array($l['form_mode'], ['on', 'off'], true) ? $l['form_mode'] : 'on';
     $sp = json_decode((string)$row['speakers_json'], true);
