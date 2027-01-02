@@ -2,11 +2,12 @@
 -- with hero, speakers, day-by-day program, registration form and e-mail notification. Registrations are kept per event.
 -- Nothing changes on the site until a landing page is switched on in the admin. Safe to run twice.
 -- (Keep this file free of semicolons except at the end of statements: apply_update.php splits on them.)
--- form_fields: which standard fields are asked (required / optional / hidden), form_questions: the event's own extra questions.
+-- theme: the look ('ijc' dark, 'light' editorial), same content and form. form_fields: which standard fields are asked (required / optional / hidden), form_questions: the event's own extra questions.
 CREATE TABLE IF NOT EXISTS `event_landing` (
     `event_id` INT UNSIGNED NOT NULL PRIMARY KEY,
     `is_enabled` TINYINT(1) NOT NULL DEFAULT 0,
     `accent` VARCHAR(12) NOT NULL DEFAULT 'gold',
+    `theme` VARCHAR(12) NOT NULL DEFAULT 'ijc',
     `subtitle` VARCHAR(255) DEFAULT NULL,
     `lead_text` TEXT DEFAULT NULL,
     `hero_image` VARCHAR(500) DEFAULT NULL,

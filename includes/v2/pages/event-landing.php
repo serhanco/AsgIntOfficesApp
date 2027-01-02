@@ -8,6 +8,8 @@
  * Every block is optional: empty fields are simply not shown.
  */
 $lp       = $landing;
+// Admins can compare the looks without saving: ?gorunum=ijc / ?gorunum=light
+if (isset($_GET['gorunum'], LANDING_THEMES[$_GET['gorunum']]) && isAdminVisitor()) { $lp['theme'] = $_GET['gorunum']; $noIndex = true; }
 $acc      = landingAccent($lp);
 $past     = $event['status'] === 'past';
 $cDir     = textDir($event['title'] . ' ' . $event['description'] . ' ' . $lp['subtitle']);
@@ -36,9 +38,10 @@ if ($places) $menu['venue'] = __('lp_nav_venue');
 if ($formOn) $menu['register'] = $past ? __('lp_cta_stay') : __('lp_nav_register');
 $ctaLabel = $past ? __('lp_cta_stay') : __('lp_cta_register');
 
+if ($lp['theme'] === 'light') $extraHead = ($extraHead ?? '') . '<link rel="stylesheet" href="' . asset('assets/css/landing-light.css') . '">';
 require __DIR__ . '/../header.php';
 ?>
-<main id="main" class="lp flex-1" style="--lp-accent: <?= e($acc['color']) ?>; --lp-accent-ink: <?= e($acc['ink']) ?>" data-track-area="event_landing">
+<main id="main" class="lp lp--<?= e($lp['theme']) ?> lp--acc-<?= e($lp['accent']) ?> flex-1" style="--lp-accent: <?= e($acc['color']) ?>; --lp-accent-ink: <?= e($acc['ink']) ?>" data-track-area="event_landing">
     <?php if ($menu): ?>
     <nav class="lp-subnav" aria-label="<?= e($event['title']) ?>" data-lp-subnav>
         <div class="wrap lp-subnav__bar">

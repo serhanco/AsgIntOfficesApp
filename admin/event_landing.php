@@ -35,6 +35,7 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $t = fn(string $k, int $max) => mb_substr(trim(str_replace("\r\n", "\n", (string)($_POST[$k] ?? ''))), 0, $max);
     $lp['is_enabled'] = isset($_POST['is_enabled']) ? 1 : 0;
     $lp['accent'] = isset(LANDING_ACCENTS[$_POST['accent'] ?? '']) ? $_POST['accent'] : 'gold';
+    $lp['theme'] = isset(LANDING_THEMES[$_POST['theme'] ?? '']) ? $_POST['theme'] : 'ijc';
     $lp['subtitle'] = $t('subtitle', 255);
     $lp['lead_text'] = $t('lead_text', 2000);
     $lp['speakers_title'] = $t('speakers_title', 160);
@@ -116,7 +117,7 @@ if ($ready && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$error) {
         $cols = [
-            'is_enabled' => $lp['is_enabled'], 'accent' => $lp['accent'], 'subtitle' => $lp['subtitle'] ?: null, 'lead_text' => $lp['lead_text'] ?: null,
+            'is_enabled' => $lp['is_enabled'], 'accent' => $lp['accent'], 'theme' => $lp['theme'], 'subtitle' => $lp['subtitle'] ?: null, 'lead_text' => $lp['lead_text'] ?: null,
             'hero_image' => $lp['hero_image'] ?: null, 'side_image' => $lp['side_image'] ?: null, 'partner_logo' => $lp['partner_logo'] ?: null,
             'speakers_title' => $lp['speakers_title'] ?: null, 'speakers_lead' => $lp['speakers_lead'] ?: null,
             'speakers_json' => $lp['speakers'] ? json_encode($lp['speakers'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
@@ -253,9 +254,22 @@ function landingImageField(string $key, string $label, string $hint, string $cur
                         <textarea name="lead_text" dir="auto" rows="3" maxlength="2000" class="<?= $input ?>"><?= $h($lp['lead_text']) ?></textarea>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <?= landingImageField('hero_image', 'Arka plan görseli', 'Geniş fotoğraf (en az 1600 px). Koyu katmanın altında görünür. Boşsa etkinlik kapağı kullanılır.', (string)$lp['hero_image'], $h) ?>
+                        <?= landingImageField('hero_image', 'Arka plan görseli', 'Geniş fotoğraf (en az 1600 px). Koyu görünümde başlığın arkasında, açık görünümde yanda görünür. Boşsa etkinlik kapağı kullanılır.', (string)$lp['hero_image'], $h) ?>
                         <?= landingImageField('side_image', 'Yan görsel', 'Sağdaki afiş/banner (örn. konuşmacı görseli). Boşsa metin tek sütun olur.', (string)$lp['side_image'], $h) ?>
                         <?= landingImageField('partner_logo', 'Logo', 'İsteğe bağlı ortak/merkez logosu (örn. IJC). Beyaz kutu içinde gösterilir.', (string)$lp['partner_logo'], $h) ?>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Görünüm <span class="font-normal text-gray-500">(içerik, form ve kayıtlar aynı; yalnız tasarım değişir)</span></span>
+                        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <?php foreach (LANDING_THEMES as $k => $th): ?>
+                            <label class="flex items-start gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50/40">
+                                <input type="radio" name="theme" value="<?= $k ?>" class="mt-1" <?= $lp['theme'] === $k ? 'checked' : '' ?>>
+                                <span class="min-w-0"><b><?= $h($th['label']) ?></b><span class="block text-xs text-gray-500"><?= $h($th['hint']) ?></span>
+                                    <?php if ($previewUrl): ?><a class="text-xs text-blue-700 hover:underline" target="_blank" rel="noopener" href="<?= $h($previewUrl . (strpos($previewUrl, '?') === false ? '?' : '&') . 'gorunum=' . $k) ?>">Bu görünümle önizle ↗</a><?php endif; ?></span>
+                            </label>
+                            <?php endforeach; ?>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">Önizleme kaydedilmiş içerikle açılır; görünümü denemek için kaydetmeniz gerekmez.</p>
                     </div>
                     <div>
                         <span class="block text-sm font-medium text-gray-700">Vurgu rengi</span>
