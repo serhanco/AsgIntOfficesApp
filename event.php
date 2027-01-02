@@ -118,6 +118,10 @@ if ($coverImg !== '') {
     $coverSize = $local ? @getimagesize($local) : false;
 }
 
+// Feedback form of this event (admin: Etkinlikler → Geri bildirim formu): a box points to it while it takes answers
+$fbBox = feedbackBoxFor($event);
+$fbCss = $fbBox ? '<link rel="stylesheet" href="' . asset('assets/css/feedback.css') . '">' : '';
+
 if ($landing) {
     $pageTemplate = 'event_landing';
     if ($landing['hero_image'] !== '') $ogImage = imageUrl($landing['hero_image']);
@@ -126,11 +130,12 @@ if ($landing) {
         $plain = trim(preg_replace('/\s+/u', ' ', $landing['lead_text']));
         $metaDescription = mb_strlen($plain) > 160 ? preg_replace('/\s+\S*$/u', '', mb_substr($plain, 0, 157)) . '…' : $plain;
     }
-    $extraHead = '<link rel="stylesheet" href="' . asset('assets/css/landing.css') . '">';
+    $extraHead = '<link rel="stylesheet" href="' . asset('assets/css/landing.css') . '">' . $fbCss;
     require __DIR__ . '/includes/v2/pages/event-landing.php';
     exit;
 }
 
+$extraHead = $fbCss;
 require __DIR__ . '/includes/v2/header.php';
 ?>
 <?php if ($preview): ?><div style="background:#fef3c7;color:#92400e;text-align:center;padding:8px 16px;font:600 14px/1.4 system-ui,sans-serif" dir="ltr" lang="tr">Önizleme: bu etkinlik <?= $event['is_published'] ? 'iç kayıt olarak işaretli' : 'taslakta' ?>, ziyaretçiler göremez.</div><?php endif; ?>
@@ -183,6 +188,17 @@ require __DIR__ . '/includes/v2/header.php';
         <p class="text-sm font-semibold flex-1"><?= __('event_ended') ?></p>
         <a href="<?= getBaseUrl() ?>/events" class="text-sm font-bold underline underline-offset-2 whitespace-nowrap"><?= __('events_upcoming') ?></a>
     </div>
+    <?php endif; ?>
+
+    <?php if ($fbBox): ?>
+    <section data-track-area="event_feedback" class="card p-5 sm:p-6 fb-box reveal">
+        <span class="fb-box__icon"><i class="ph-fill ph-chat-centered-text" aria-hidden="true"></i></span>
+        <div class="fb-box__text">
+            <h2 class="text-lg font-extrabold text-navy"><?= __('fb_box_h') ?></h2>
+            <p class="mt-1 text-sm text-muted"><?= __('fb_box_p') ?></p>
+        </div>
+        <a href="<?= e(feedbackUrl($event)) ?>" data-track-id="event_feedback" class="btn btn--sm btn--primary"><i class="ph-fill ph-pencil-simple-line" aria-hidden="true"></i><?= __('fb_box_btn') ?></a>
+    </section>
     <?php endif; ?>
 
     <?php

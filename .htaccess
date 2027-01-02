@@ -7,6 +7,7 @@ RewriteRule ^map/?$ map.php [L,QSA]
 RewriteRule ^nearest/?$ nearest.php [L,QSA]
 RewriteRule ^events/?$ events.php [L,QSA]
 RewriteRule ^event/([a-z0-9-]+)\.ics$ event.php?slug=$1&ics=1 [L,QSA]
+RewriteRule ^event/([a-z0-9-]+)/feedback/?$ feedback.php?slug=$1 [L,QSA]
 RewriteRule ^event/([a-z0-9-]+)/?$ event.php?slug=$1 [L,QSA]
 # The finder test page became the home page
 RewriteRule ^nearest-beta/?$ / [R=301,L]
@@ -21,6 +22,7 @@ RewriteRule ^api/?$ api-docs.php [L,QSA]
 RewriteRule ^api/offices/?$ api.php [L,QSA]
 RewriteRule ^api/event-request/?$ event_request.php [L,QSA]
 RewriteRule ^api/event-register/?$ event_register.php [L,QSA]
+RewriteRule ^api/event-feedback/?$ event_feedback_submit.php [L,QSA]
 # Admin uploads live outside the site folder so deploys cannot delete them (see includes/storage.php);
 # media.php serves them at their old addresses
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -73,6 +73,7 @@ Boş alanlar `null` gelir. **Kişisel veri (form içeriği, telefon, e-posta) as
 | `click_consultation` | acibademinternational.com `/second-opinion`, `/online-consultation`, `/contact` | ✔ | Lead |
 | `event_request_submit` | Etkinlik talep formu, sunucu onayından sonra | ✔ | Lead |
 | `event_registration` | Özel landing kayıt formu, sunucu onayından sonra (`method`: `register` / `stay`) | ✔ | CompleteRegistration |
+| `event_feedback` | Etkinlik geri bildirim formu, sunucu onayından sonra (`method`: `b2b` / `b2c`, `cta_id`: `feedback` / `feedback_follow_up` = takip gerektiren yanıt) | ✔ | — |
 | `click_partner` | partner.acibademinternational.com | | |
 | `click_outbound` | Diğer dış bağlantılar | | |
 | `office_select` | Ofis sayfasına giden bağlantı, harita işareti, bulucu araması/seçimi | | |
@@ -91,7 +92,7 @@ Boş alanlar `null` gelir. **Kişisel veri (form içeriği, telefon, e-posta) as
 |---|---|
 | `cta_type` | `phone`, `whatsapp`, `email`, `directions`, `consultation`, `partner`, `outbound`, `calendar`, `share`, `language`, `office_link`, `event_link`, `form`, `filter`, `finder`, `location`, `other` |
 | `cta_owner` | `office`, `hq`, `event_location`, `event_contact` (boş = belirsiz) |
-| `cta_position` | `header`, `mobile_menu`, `footer`, `home_hero`, `finder_card`, `finder_search`, `home_events`, `home_explore`, `office_hero`, `office_events`, `office_team`, `office_contact`, `office_map`, `office_faq`, `office_quick`, `office_cards`, `office_related`, `office_dock`, `event_head`, `event_locations`, `event_people`, `event_program`, `event_offices`, `event_contact`, `event_side`, `event_others`, `events_list`, `events_calendar`, `events_filters`, `event_request`, `event_landing`, `offices_list`, `map`, `map_marker`, `unknown` |
+| `cta_position` | `header`, `mobile_menu`, `footer`, `home_hero`, `finder_card`, `finder_search`, `home_events`, `home_explore`, `office_hero`, `office_events`, `office_team`, `office_contact`, `office_map`, `office_faq`, `office_quick`, `office_cards`, `office_related`, `office_dock`, `event_head`, `event_locations`, `event_people`, `event_program`, `event_offices`, `event_contact`, `event_side`, `event_others`, `events_list`, `events_calendar`, `events_filters`, `event_request`, `event_landing`, `event_feedback`, `offices_list`, `map`, `map_marker`, `unknown` |
 | `cta_id` | Belirli düğmenin kalıcı kodu (ör. `second-opinion`, `event_request`, etkinlik türü) |
 | `office_*` | Düğmenin ait olduğu ofis; başka bir ofise giden bağlantıda o ofis |
 | `event_*` | Düğmenin ait olduğu etkinlik; `event_audience` = `b2c` / `b2b` |
