@@ -20,6 +20,7 @@ RewriteRule ^llms\.txt$ llms.php [L,QSA]
 RewriteRule ^api/?$ api-docs.php [L,QSA]
 RewriteRule ^api/offices/?$ api.php [L,QSA]
 RewriteRule ^api/event-request/?$ event_request.php [L,QSA]
+RewriteRule ^api/event-register/?$ event_register.php [L,QSA]
 # Admin uploads live outside the site folder so deploys cannot delete them (see includes/storage.php);
 # media.php serves them at their old addresses
 RewriteCond %{REQUEST_FILENAME} !-f

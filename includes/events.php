@@ -47,6 +47,8 @@ const EVENT_AUDIENCES = ['b2c', 'b2b'];
 /** listed = in lists, calendar and on the home page. link = only reachable with its address (QR, invitation). internal = not on the site at all. */
 const EVENT_VISIBILITY = ['listed', 'link', 'internal'];
 
+require_once __DIR__ . '/event_landing.php';
+
 function eventsReady(): bool {
     static $ready = null;
     if ($ready === null) {
@@ -301,8 +303,10 @@ function getEvents(bool $publishedOnly = true, string $scope = 'listed'): array 
         $end = $ends ? max($ends) : $start;
         $status = ($end === null || $end >= $today) ? 'upcoming' : 'past';
         // Registration on an outside page: links go there while the event is ahead, our short page after it ends
+        // A special landing page on this site (event_landing) always wins over an outside page
+        $landing = in_array((int)$ev['id'], landingEnabledIds(), true);
         $extLink = preg_match('#^https?://#i', (string)$ev['link_url']) ? (string)$ev['link_url'] : '';
-        $external = $extLink !== '' && !empty($ev['external_only']);
+        $external = $extLink !== '' && !empty($ev['external_only']) && !$landing;
         $out[] = [
             'id'           => (int)$ev['id'],
             'slug'         => $ev['slug'],
@@ -310,6 +314,7 @@ function getEvents(bool $publishedOnly = true, string $scope = 'listed'): array 
             'external'     => $external,
             'href'         => ($external && $status === 'upcoming') ? $extLink : eventUrl($ev['slug']),
             'href_ext'     => $external && $status === 'upcoming',
+            'landing'      => $landing,
             'tag_key'      => $ev['tag_key'],
             'icon'         => eventIcon($ev['tag_key']),
             'audience'     => $v2 && in_array($ev['audience'], EVENT_AUDIENCES, true) ? $ev['audience'] : 'b2c',

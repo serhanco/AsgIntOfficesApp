@@ -1,0 +1,126 @@
+/* Special event landing, "Açık (editoryal)" look: loaded after landing.css when the event's landing uses theme 'light'.
+   Same markup, content and form as the dark Oman IJC look; only the styling changes. Logical properties keep RTL working. */
+.lp--light {
+  --lp-ivory: #faf8f3; --lp-line: #e8e3d8; --lp-text: #3a4759;
+  --lp-accent-deep: color-mix(in srgb, var(--lp-accent) 52%, #0a1c36);
+  --lp-accent-soft: color-mix(in srgb, var(--lp-accent) 14%, #fff);
+  background: var(--lp-ivory);
+}
+/* White would vanish on the light background: the light look uses navy instead */
+.lp--light.lp--acc-white { --lp-accent: #0c2d74 !important; --lp-accent-ink: #fff !important; }
+
+/* In-page menu: white bar */
+.lp--light .lp-subnav { background: rgba(255,255,255,.94); color: var(--lp-dark); border-bottom: 1px solid var(--lp-line); box-shadow: 0 6px 20px rgba(10,28,54,.05); }
+.lp--light .lp-subnav__title { opacity: 1; color: var(--lp-dark); }
+.lp--light .lp-subnav__link { color: #4a5a70; }
+.lp--light .lp-subnav__link:hover { color: var(--lp-dark); background: var(--lp-ivory); }
+
+/* Hero: text on the light side, the photo fills the other half */
+.lp--light .lp-hero { color: var(--lp-dark); background: var(--lp-ivory); padding-block: clamp(3rem, 6vw, 5.5rem); }
+.lp--light .lp-hero::before { background: radial-gradient(circle at 8% 0%, var(--lp-accent-soft), transparent 42%); }
+[dir="rtl"] .lp--light .lp-hero::before { background: radial-gradient(circle at 92% 0%, var(--lp-accent-soft), transparent 42%); }
+.lp--light .lp-hero__bg { opacity: 1; z-index: -1; inset: 0 0 0 auto; width: 44%; border-end-start-radius: 56px; }
+[dir="rtl"] .lp--light .lp-hero__bg { inset: 0 auto 0 0; }
+@media (min-width: 1024px) {
+  /* The text keeps to its own half; a poster (side image) sits over the photo */
+  .lp--light .lp-hero--img .lp-hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+  .lp--light .lp-hero--img .lp-hero__grid--solo { grid-template-columns: minmax(0, 54%); }
+}
+.lp--light .lp-hero__logo { box-shadow: none; border: 1px solid var(--lp-line); }
+.lp--light .lp-badge { background: #fff; color: var(--lp-dark); border: 1.5px solid var(--lp-accent-deep); letter-spacing: .05em; }
+.lp--light .lp-badge i { color: var(--lp-accent-deep); }
+.lp--light .lp-hero__title { text-transform: none; font-size: clamp(2.3rem, 5.4vw, 4.3rem); letter-spacing: -.025em; line-height: 1.02; color: var(--lp-dark); }
+.lp--light .lp-hero__title:lang(ar), .lp--light .lp-hero__title:lang(fa), .lp--light .lp-hero__title:lang(ka) { letter-spacing: normal; line-height: 1.3; }
+.lp--light .lp-hero__sub { color: var(--lp-accent-deep); font-weight: 600; font-size: clamp(1.2rem, 2.3vw, 1.7rem); margin-top: 1rem; }
+.lp--light .lp-hero__sub::before { content: ''; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--lp-accent); margin-bottom: 1rem; }
+.lp--light .lp-hero__lead { color: var(--lp-text); }
+.lp--light .lp-hero .lp-btn--white { background: var(--lp-dark-2); color: #fff; box-shadow: 0 14px 30px rgba(12,45,116,.22); }
+.lp--light .lp-hero .lp-btn--ghost { background: transparent; color: var(--lp-dark-2); border-color: color-mix(in srgb, var(--lp-dark-2) 35%, transparent); }
+.lp--light .lp-hero .lp-btn--ghost:hover { background: #fff; border-color: var(--lp-dark-2); }
+.lp--light .lp-hero .lp-btn--link { color: var(--lp-dark-2); }
+.lp--light .lp-hero .lp-btn--link:hover { color: var(--lp-dark); }
+/* Poster / banner: a framed card over the photo */
+.lp--light .lp-hero__side-img { border: 8px solid #fff; border-radius: 20px; box-shadow: 0 30px 60px rgba(10,28,54,.28); }
+.lp--light .lp-hero--img .lp-hero__side { transform: rotate(-1.5deg); }
+[dir="rtl"] .lp--light .lp-hero--img .lp-hero__side { transform: rotate(1.5deg); }
+.lp--light .lp-hero__card { transform: rotate(1.5deg); box-shadow: 0 16px 36px rgba(10,28,54,.22); }
+[dir="rtl"] .lp--light .lp-hero__card { transform: rotate(-1.5deg); }
+.lp--light .lp-hero__card-icon { background: var(--lp-accent-soft); color: var(--lp-accent-deep); }
+@media (max-width: 1023px) {
+  /* Phones and tablets: the photo becomes a banner above the text */
+  .lp--light .lp-hero--img { padding-top: calc(clamp(210px, 52vw, 380px) + 2.2rem); }
+  .lp--light .lp-hero__bg, [dir="rtl"] .lp--light .lp-hero__bg { inset: 0 0 auto 0; width: 100%; height: clamp(210px, 52vw, 380px); border-radius: 0 0 36px 36px; }
+  .lp--light .lp-hero--img .lp-hero__side, [dir="rtl"] .lp--light .lp-hero--img .lp-hero__side { transform: none; }
+}
+
+/* Section titles start-aligned, with a line before the kicker */
+.lp--light .lp-sec--white { background: #fff; }
+.lp--light .lp-sec--surface { background: var(--lp-ivory); border-top-color: var(--lp-line); }
+.lp--light .lp-head { text-align: left; margin-inline: 0; max-width: 46rem; }
+[dir="rtl"] .lp--light .lp-head { text-align: right; } /* physical, so a title in the event's own direction lines up with its kicker */
+.lp--light .wrap--narrow .lp-head { max-width: none; }
+.lp--light .lp-kicker { display: flex; align-items: center; gap: .7rem; color: var(--lp-accent-deep); }
+.lp--light .lp-kicker::after { display: none; }
+.lp--light .lp-kicker::before { content: ''; width: 36px; height: 2px; background: var(--lp-accent); flex-shrink: 0; }
+.lp--light .lp-h2 { letter-spacing: -.015em; }
+.lp--light .lp-h2:lang(ar), .lp--light .lp-h2:lang(fa) { letter-spacing: normal; }
+
+/* About: a large start-aligned opening text with an accent rule */
+.lp--light .lp-about { margin-inline: 0; max-width: 52rem; font-size: clamp(1.12rem, 1.7vw, 1.35rem); line-height: 1.7; color: var(--lp-dark);
+  border-inline-start: 4px solid var(--lp-accent); padding-inline-start: clamp(1rem, 2.5vw, 1.8rem); }
+
+/* Speakers: horizontal cards, square photos */
+.lp--light .lp-speakers, .lp--light .lp-speakers--2, .lp--light .lp-speakers--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); max-width: none; margin-inline: 0; gap: 1rem; }
+.lp--light .lp-speakers--1 { max-width: 560px; }
+.lp--light .lp-speaker { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 1.2rem; align-content: center; text-align: start;
+  padding: 1.1rem; border-radius: 20px; border-color: var(--lp-line); box-shadow: none; background: #fff; }
+.lp--light .lp-speaker:hover { transform: none; box-shadow: 0 16px 36px rgba(10,28,54,.08); border-color: color-mix(in srgb, var(--lp-accent) 45%, var(--lp-line)); }
+.lp--light .lp-speaker__photo { grid-row: 1 / span 4; width: 104px; height: 104px; margin: 0; border-radius: 16px; box-shadow: none; background: var(--lp-ivory); align-self: center; }
+.lp--light .lp-speaker > :not(.lp-speaker__photo) { grid-column: 2; }
+.lp--light .lp-speaker__role { color: var(--lp-accent-deep); }
+.lp--light .lp-speaker__link { margin-top: .5rem; }
+
+/* Program: a timeline instead of boxed rows */
+.lp--light .lp-days { gap: 1.2rem; }
+.lp--light .lp-day { border-color: var(--lp-line); box-shadow: none; border-radius: 20px; }
+.lp--light .lp-day__title { background: #fff; color: var(--lp-dark); font-size: 1.2rem; padding-block: 1.2rem; border-bottom: 1px solid var(--lp-line); }
+.lp--light .lp-day__title i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--lp-accent-soft); color: var(--lp-accent-deep); font-size: 1.15rem; }
+.lp--light .lp-rows { position: relative; padding-block: .8rem; }
+.lp--light .lp-rows::before { content: ''; position: absolute; top: 1.2rem; bottom: 1.2rem; inset-inline-start: calc(1.4rem + 8rem); width: 2px; background: var(--lp-line); }
+.lp--light .lp-row { position: relative; border-top: 0; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 2rem; padding-block: .7rem; }
+.lp--light .lp-row:not(.lp-row--section)::before { content: ''; position: absolute; top: 1.05rem; inset-inline-start: calc(1.4rem + 8rem - 5px); width: 12px; height: 12px;
+  border-radius: 50%; background: #fff; border: 2.5px solid var(--lp-accent-deep); }
+.lp--light .lp-row__time { color: var(--lp-accent-deep); }
+.lp--light .lp-row--break { background: transparent; }
+.lp--light .lp-row--break::before { border-color: #c3cad5 !important; }
+.lp--light .lp-row--break .lp-row__title { font-style: italic; }
+.lp--light .lp-row--highlight { background: transparent; }
+.lp--light .lp-row--highlight::before { background: var(--lp-accent) !important; border-color: var(--lp-accent) !important; width: 16px !important; height: 16px !important;
+  inset-inline-start: calc(1.4rem + 8rem - 7px) !important; top: .95rem !important; }
+.lp--light .lp-row--highlight .lp-row__body { background: var(--lp-accent-soft); border-radius: 12px; padding: .55rem .8rem; margin-inline-start: -.8rem; }
+.lp--light .lp-row--section { position: relative; z-index: 1; padding-block: 1.1rem .4rem; }
+.lp--light .lp-row--section span { background: #fff; border-bottom: 0; color: var(--lp-accent-deep); padding: .25rem 0; }
+@media (max-width: 559px) {
+  .lp--light .lp-rows::before { inset-inline-start: 1.5rem; }
+  .lp--light .lp-row { grid-template-columns: minmax(0, 1fr); padding-inline-start: 2.6rem; }
+  .lp--light .lp-row:not(.lp-row--section)::before { inset-inline-start: calc(1.5rem - 5px); top: .95rem; }
+  .lp--light .lp-row--highlight::before { inset-inline-start: calc(1.5rem - 7px) !important; }
+  .lp--light .lp-row--section { padding-inline-start: 1.1rem; }
+}
+
+/* Venue */
+.lp--light .lp-venue { background: #fff; border-color: var(--lp-line); }
+.lp--light .lp-venue__icon { background: var(--lp-accent-soft); color: var(--lp-accent-deep); }
+
+/* Registration: a light, warm section with the form card */
+.lp--light .lp-reg { background: color-mix(in srgb, var(--lp-accent) 10%, var(--lp-ivory)); color: var(--lp-dark); border-top: 1px solid var(--lp-line); }
+.lp--light .lp-reg::before { background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--lp-accent) 22%, transparent), transparent 45%); }
+.lp--light .lp-kicker--light { color: var(--lp-accent-deep); }
+.lp--light .lp-h2--light { color: var(--lp-dark); }
+.lp--light .lp-reg__lead { color: var(--lp-text); }
+.lp--light .lp-reg__secure { color: #5a6a80; }
+.lp--light .lp-reg__secure i { color: var(--lp-accent-deep); }
+.lp--light .lp-form-card { border: 1px solid var(--lp-line); box-shadow: 0 24px 60px rgba(10,28,54,.10); }
+.lp--light .lp-form .field { background: #fff; }
+
+@media print { .lp--light .lp-hero__bg { display: none; } }
