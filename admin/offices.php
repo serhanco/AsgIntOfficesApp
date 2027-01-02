@@ -50,6 +50,7 @@ $msg = $_GET['msg'] ?? '';
         <nav class="flex-1 min-h-0 overflow-y-auto px-4 py-6 space-y-2">
             <a href="index.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Dashboard</a>
             <a href="offices.php" class="block px-4 py-2 rounded-md bg-gray-800 text-white">Ofisler</a>
+            <a href="faq.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800">SSS</a>
             <a href="teams.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Ekipler</a>
             <a href="events.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Etkinlikler</a>
             <a href="event_requests.php" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Talepler</a>

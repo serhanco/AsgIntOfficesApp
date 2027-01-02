@@ -54,6 +54,12 @@ $jsonLd = [
     sdBreadcrumb([[__('site_name'), seoUrl('/')], [__('offices_title'), seoUrl('/offices')], [$office['display_name'], $officeUrl]]),
 ];
 
+// Questions (admin › SSS): from the database once it is switched on, else the five of the language files (null).
+// The office's and its country's own questions also go to search engines as FAQPage (in the page's language).
+require_once __DIR__ . '/includes/faq.php';
+$faqs = faqFromDb() ? faqForOffice($office) : null;
+if ($faqs && ($faqLd = sdOfficeFaq($faqs, $officeUrl))) $jsonLd[] = $faqLd;
+
 $team = getOfficeTeam($office['id']);
 $activities = getOfficeActivities($office['id']);
 

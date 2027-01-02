@@ -286,6 +286,9 @@ select.field { padding-inline: 1.25rem 2.75rem; cursor: pointer; }
 .faq details[open] { background: var(--surface); }
 .faq details[open] summary span { color: var(--navy); }
 .faq__a { animation: faqIn .35s var(--ease); }
+.faq__badge { display: inline-block; margin-inline-end: .35rem; padding: .05rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 700; line-height: 1.4rem; vertical-align: 1px; }
+.faq__badge--yes { background: #e3f6ee; color: #12724b; }
+.faq__badge--no { background: #eef1f6; color: #34445f; }
 @keyframes faqIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Map page ---------- */

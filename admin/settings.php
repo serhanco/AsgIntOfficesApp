@@ -135,7 +135,7 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
     <aside class="w-64 shrink-0 bg-gray-900 text-white md:sticky md:top-0 md:h-screen flex-col hidden md:flex">
         <div class="h-16 shrink-0 flex items-center px-6 border-b border-gray-800 font-bold text-lg">Acıbadem Admin</div>
         <nav class="flex-1 min-h-0 overflow-y-auto px-4 py-6 space-y-2">
-            <?php foreach ($nav as $href => $label): ?>
+            <?php foreach (admin_with_faq($nav) as $href => $label): ?>
             <a href="<?= $href ?>" class="block px-4 py-2 rounded-md <?= $href === 'settings.php' ? 'bg-gray-800 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' ?>"><?= $label ?></a>
             <?php endforeach; ?>
             <a href="../" target="_blank" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Siteyi gör ↗</a>
@@ -147,7 +147,7 @@ $nav = ['index.php' => 'Dashboard', 'offices.php' => 'Ofisler', 'teams.php' => '
             <h2 class="text-xl font-semibold text-gray-800">Ayarlar</h2>
         </header>
         <nav class="md:hidden bg-gray-900 text-sm flex overflow-x-auto">
-            <?php foreach ($nav as $href => $label): ?>
+            <?php foreach (admin_with_faq($nav) as $href => $label): ?>
             <a href="<?= $href ?>" class="px-4 py-3 whitespace-nowrap <?= $href === 'settings.php' ? 'text-white bg-gray-800' : 'text-gray-300' ?>"><?= $label ?></a>
             <?php endforeach; ?>
         </nav>

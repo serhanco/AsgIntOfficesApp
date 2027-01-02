@@ -1,0 +1,1245 @@
+{
+ "version": 1,
+ "note": "Ready-made FAQ set, loaded from admin › SSS. New questions come in as drafts (not on the site) until an admin publishes them. Questions with lang_keys take their texts from lang/*.php (the five questions the site showed before). Questions with countries are shown only in those countries.",
+ "items": [
+  {
+   "code": "office_not_clinic",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 10,
+   "is_active": 1,
+   "lang_keys": [
+    "faq_q1",
+    "faq_a1"
+   ]
+  },
+  {
+   "code": "office_address",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 11,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "What is the office's address?",
+     "a": "The office address is {address}. You can find directions and the map on this page."
+    },
+    "tr": {
+     "q": "Ofisin adresi nedir?",
+     "a": "Ofisin adresi: {address}. Yol tarifini ve haritayı bu sayfada bulabilirsiniz."
+    },
+    "de": {
+     "q": "Wie lautet die Adresse des Büros?",
+     "a": "Die Adresse des Büros lautet: {address}. Wegbeschreibung und Karte finden Sie auf dieser Seite."
+    },
+    "fr": {
+     "q": "Quelle est l'adresse du bureau ?",
+     "a": "L'adresse du bureau est : {address}. Vous trouverez l'itinéraire et la carte sur cette page."
+    },
+    "ru": {
+     "q": "Какой адрес у офиса?",
+     "a": "Адрес офиса: {address}. Маршрут и карта есть на этой странице."
+    },
+    "uk": {
+     "q": "Яка адреса офісу?",
+     "a": "Адреса офісу: {address}. Маршрут і карта є на цій сторінці."
+    },
+    "ar": {
+     "q": "ما عنوان المكتب؟",
+     "a": "عنوان المكتب: {address}. تجد الاتجاهات والخريطة في هذه الصفحة."
+    },
+    "fa": {
+     "q": "نشانی دفتر کجاست؟",
+     "a": "نشانی دفتر: {address}. مسیر و نقشه را در همین صفحه می‌یابید."
+    },
+    "az": {
+     "q": "Ofisin ünvanı nədir?",
+     "a": "Ofisin ünvanı: {address}. Yol təsvirini və xəritəni bu səhifədə tapa bilərsiniz."
+    },
+    "ka": {
+     "q": "რა არის ოფისის მისამართი?",
+     "a": "ოფისის მისამართია: {address}. მარშრუტს და რუკას ამავე გვერდზე ნახავთ."
+    },
+    "ro": {
+     "q": "Care este adresa biroului?",
+     "a": "Adresa biroului este: {address}. Indicațiile de drum și harta le găsiți pe această pagină."
+    },
+    "bg": {
+     "q": "Какъв е адресът на офиса?",
+     "a": "Адресът на офиса е: {address}. Упътване и карта ще намерите на тази страница."
+    },
+    "sq": {
+     "q": "Cila është adresa e zyrës?",
+     "a": "Adresa e zyrës është: {address}. Udhëzimet dhe hartën i gjeni në këtë faqe."
+    },
+    "sr": {
+     "q": "Koja je adresa kancelarije?",
+     "a": "Adresa kancelarije je: {address}. Uputstva za dolazak i mapu možete naći na ovoj stranici."
+    },
+    "bs": {
+     "q": "Koja je adresa ureda?",
+     "a": "Adresa ureda je: {address}. Upute za dolazak i mapu možete pronaći na ovoj stranici."
+    },
+    "hr": {
+     "q": "Koja je adresa ureda?",
+     "a": "Adresa ureda je: {address}. Upute za dolazak i kartu možete pronaći na ovoj stranici."
+    },
+    "mk": {
+     "q": "Која е адресата на канцеларијата?",
+     "a": "Адресата на канцеларијата е: {address}. Упатство за доаѓање и мапа ќе најдете на оваа страница."
+    }
+   }
+  },
+  {
+   "code": "visit_free",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": "no",
+   "sort_order": 12,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Is there a fee to visit the office or get information?",
+     "a": "Visiting our office, getting information and discussing your treatment options are free of charge. You pay only for the medical services you receive at Acıbadem hospitals."
+    },
+    "tr": {
+     "q": "Ofisi ziyaret etmek ya da bilgi almak ücretli mi?",
+     "a": "Ofisimizi ziyaret etmek, bilgi almak ve tedavi seçenekleriniz hakkında görüşmek ücretsizdir. Ücret yalnızca Acıbadem hastanelerinde alacağınız tıbbi hizmetler için söz konusudur."
+    },
+    "de": {
+     "q": "Kostet der Besuch im Büro oder eine Auskunft etwas?",
+     "a": "Der Besuch in unserem Büro, Informationen und ein Gespräch über Ihre Behandlungsmöglichkeiten sind kostenlos. Sie bezahlen nur die medizinischen Leistungen, die Sie in den Acıbadem-Krankenhäusern erhalten."
+    },
+    "fr": {
+     "q": "La visite du bureau ou une demande d'information est-elle payante ?",
+     "a": "La visite de notre bureau, les informations et l'entretien sur vos options de traitement sont gratuits. Vous ne payez que les soins médicaux reçus dans les hôpitaux Acıbadem."
+    },
+    "ru": {
+     "q": "Нужно ли платить за посещение офиса или получение информации?",
+     "a": "Посещение нашего офиса, получение информации и обсуждение вариантов лечения бесплатны. Оплачиваются только медицинские услуги, которые вы получаете в больницах Acıbadem."
+    },
+    "uk": {
+     "q": "Чи потрібно платити за відвідування офісу або отримання інформації?",
+     "a": "Відвідування нашого офісу, отримання інформації та обговорення варіантів лікування безкоштовні. Оплачуються лише медичні послуги, які ви отримуєте в лікарнях Acıbadem."
+    },
+    "ar": {
+     "q": "هل زيارة المكتب أو الحصول على المعلومات مدفوعة؟",
+     "a": "زيارة مكتبنا والحصول على المعلومات ومناقشة خيارات علاجك مجانية. تدفع فقط مقابل الخدمات الطبية التي تتلقاها في مستشفيات أجيبادم."
+    },
+    "fa": {
+     "q": "آیا مراجعه به دفتر یا دریافت اطلاعات هزینه دارد؟",
+     "a": "مراجعه به دفتر ما، دریافت اطلاعات و گفت‌وگو درباره گزینه‌های درمان رایگان است. شما فقط هزینه خدمات پزشکی‌ای را که در بیمارستان‌های آجی‌بادم دریافت می‌کنید می‌پردازید."
+    },
+    "az": {
+     "q": "Ofisə gəlmək və ya məlumat almaq ödənişlidir?",
+     "a": "Ofisimizə gəlmək, məlumat almaq və müalicə seçimlərinizi müzakirə etmək pulsuzdur. Siz yalnız Acıbadem xəstəxanalarında aldığınız tibbi xidmətlərə görə ödəniş edirsiniz."
+    },
+    "ka": {
+     "q": "ოფისში მისვლა ან ინფორმაციის მიღება ფასიანია?",
+     "a": "ჩვენს ოფისში მისვლა, ინფორმაციის მიღება და მკურნალობის ვარიანტების განხილვა უფასოა. თქვენ იხდით მხოლოდ იმ სამედიცინო მომსახურების საფასურს, რომელსაც Acıbadem-ის საავადმყოფოებში მიიღებთ."
+    },
+    "ro": {
+     "q": "Vizita la birou sau obținerea de informații costă ceva?",
+     "a": "Vizita la biroul nostru, informațiile și discuția despre opțiunile de tratament sunt gratuite. Plătiți doar serviciile medicale primite în spitalele Acıbadem."
+    },
+    "bg": {
+     "q": "Платено ли е посещението в офиса или получаването на информация?",
+     "a": "Посещението в нашия офис, информацията и разговорът за възможностите за лечение са безплатни. Плащате само медицинските услуги, които получавате в болниците на Acıbadem."
+    },
+    "sq": {
+     "q": "A paguhet vizita në zyrë apo marrja e informacionit?",
+     "a": "Vizita në zyrën tonë, informacioni dhe biseda për mundësitë e trajtimit janë falas. Paguani vetëm shërbimet mjekësore që merrni në spitalet Acıbadem."
+    },
+    "sr": {
+     "q": "Da li se poseta kancelariji ili dobijanje informacija plaća?",
+     "a": "Poseta našoj kancelariji, informacije i razgovor o mogućnostima lečenja su besplatni. Plaćate samo medicinske usluge koje dobijete u bolnicama Acıbadem."
+    },
+    "bs": {
+     "q": "Da li se posjeta uredu ili dobivanje informacija plaća?",
+     "a": "Posjeta našem uredu, informacije i razgovor o mogućnostima liječenja su besplatni. Plaćate samo medicinske usluge koje dobijete u bolnicama Acıbadem."
+    },
+    "hr": {
+     "q": "Plaća li se posjet uredu ili dobivanje informacija?",
+     "a": "Posjet našem uredu, informacije i razgovor o mogućnostima liječenja su besplatni. Plaćate samo medicinske usluge koje dobijete u bolnicama Acıbadem."
+    },
+    "mk": {
+     "q": "Дали посетата на канцеларијата или добивањето информации се плаќа?",
+     "a": "Посетата на нашата канцеларија, информациите и разговорот за можностите за лекување се бесплатни. Плаќате само за медицинските услуги што ќе ги добиете во болниците на Acıbadem."
+    }
+   }
+  },
+  {
+   "code": "hospital_in_bg",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 13,
+   "is_active": 0,
+   "countries": [
+    "bg"
+   ],
+   "t": {
+    "en": {
+     "q": "Is there an Acıbadem hospital in this country?",
+     "a": "Acıbadem City Clinic hospitals in Bulgaria are part of the Acıbadem group. This office helps patients who plan treatment at an Acıbadem hospital in Türkiye."
+    },
+    "tr": {
+     "q": "Bu ülkede bir Acıbadem hastanesi var mı?",
+     "a": "Bulgaristan'daki Acıbadem City Clinic hastaneleri Acıbadem grubunun bir parçasıdır. Bu ofis, Türkiye'deki bir Acıbadem hastanesinde tedavi olmayı planlayan hastalara yardımcı olur."
+    },
+    "de": {
+     "q": "Gibt es in diesem Land ein Acıbadem-Krankenhaus?",
+     "a": "Die Krankenhäuser von Acıbadem City Clinic in Bulgarien gehören zur Acıbadem-Gruppe. Dieses Büro unterstützt Patientinnen und Patienten, die eine Behandlung in einem Acıbadem-Krankenhaus in der Türkei planen."
+    },
+    "fr": {
+     "q": "Y a-t-il un hôpital Acıbadem dans ce pays ?",
+     "a": "Les hôpitaux Acıbadem City Clinic en Bulgarie font partie du groupe Acıbadem. Ce bureau aide les patients qui envisagent un traitement dans un hôpital Acıbadem en Turquie."
+    },
+    "ru": {
+     "q": "Есть ли в этой стране больница Acıbadem?",
+     "a": "Больницы Acıbadem City Clinic в Болгарии входят в группу Acıbadem. Этот офис помогает пациентам, которые планируют лечение в больнице Acıbadem в Турции."
+    },
+    "uk": {
+     "q": "Чи є в цій країні лікарня Acıbadem?",
+     "a": "Лікарні Acıbadem City Clinic у Болгарії входять до групи Acıbadem. Цей офіс допомагає пацієнтам, які планують лікування в лікарні Acıbadem у Туреччині."
+    },
+    "ar": {
+     "q": "هل يوجد مستشفى أجيبادم في هذا البلد؟",
+     "a": "مستشفيات Acıbadem City Clinic في بلغاريا جزء من مجموعة أجيبادم. ويساعد هذا المكتب المرضى الذين يخططون للعلاج في أحد مستشفيات أجيبادم في تركيا."
+    },
+    "fa": {
+     "q": "آیا در این کشور بیمارستان آجی‌بادم وجود دارد؟",
+     "a": "بیمارستان‌های Acıbadem City Clinic در بلغارستان بخشی از گروه آجی‌بادم هستند. این دفتر به بیمارانی کمک می‌کند که قصد درمان در یکی از بیمارستان‌های آجی‌بادم در ترکیه را دارند."
+    },
+    "az": {
+     "q": "Bu ölkədə Acıbadem xəstəxanası varmı?",
+     "a": "Bolqarıstandakı Acıbadem City Clinic xəstəxanaları Acıbadem qrupunun bir hissəsidir. Bu ofis Türkiyədəki Acıbadem xəstəxanasında müalicə olunmağı planlaşdıran pasiyentlərə kömək edir."
+    },
+    "ka": {
+     "q": "არის ამ ქვეყანაში Acıbadem-ის საავადმყოფო?",
+     "a": "Acıbadem City Clinic-ის საავადმყოფოები ბულგარეთში Acıbadem-ის ჯგუფის ნაწილია. ეს ოფისი ეხმარება პაციენტებს, რომლებიც თურქეთში, Acıbadem-ის საავადმყოფოში მკურნალობას გეგმავენ."
+    },
+    "ro": {
+     "q": "Există un spital Acıbadem în această țară?",
+     "a": "Spitalele Acıbadem City Clinic din Bulgaria fac parte din grupul Acıbadem. Acest birou îi ajută pe pacienții care plănuiesc un tratament într-un spital Acıbadem din Turcia."
+    },
+    "bg": {
+     "q": "Има ли болница на Acıbadem в тази страна?",
+     "a": "Болниците Acıbadem City Clinic в България са част от групата Acıbadem. Този офис помага на пациентите, които планират лечение в болница Acıbadem в Турция."
+    },
+    "sq": {
+     "q": "A ka spital Acıbadem në këtë vend?",
+     "a": "Spitalet Acıbadem City Clinic në Bullgari janë pjesë e grupit Acıbadem. Kjo zyrë ndihmon pacientët që planifikojnë trajtim në një spital Acıbadem në Turqi."
+    },
+    "sr": {
+     "q": "Da li u ovoj zemlji postoji bolnica Acıbadem?",
+     "a": "Bolnice Acıbadem City Clinic u Bugarskoj deo su grupe Acıbadem. Ova kancelarija pomaže pacijentima koji planiraju lečenje u bolnici Acıbadem u Turskoj."
+    },
+    "bs": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Bolnice Acıbadem City Clinic u Bugarskoj dio su grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "hr": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Bolnice Acıbadem City Clinic u Bugarskoj dio su grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "mk": {
+     "q": "Дали во оваа земја има болница Acıbadem?",
+     "a": "Болниците Acıbadem City Clinic во Бугарија се дел од групацијата Acıbadem. Оваа канцеларија им помага на пациентите кои планираат лекување во болница Acıbadem во Турција."
+    }
+   }
+  },
+  {
+   "code": "hospital_in_mk",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 13,
+   "is_active": 0,
+   "countries": [
+    "mk"
+   ],
+   "t": {
+    "en": {
+     "q": "Is there an Acıbadem hospital in this country?",
+     "a": "Acıbadem Sistina Hospital in Skopje is part of the Acıbadem group. This office helps patients who plan treatment at an Acıbadem hospital in Türkiye."
+    },
+    "tr": {
+     "q": "Bu ülkede bir Acıbadem hastanesi var mı?",
+     "a": "Üsküp'teki Acıbadem Sistina Hastanesi Acıbadem grubunun bir parçasıdır. Bu ofis, Türkiye'deki bir Acıbadem hastanesinde tedavi olmayı planlayan hastalara yardımcı olur."
+    },
+    "de": {
+     "q": "Gibt es in diesem Land ein Acıbadem-Krankenhaus?",
+     "a": "Das Krankenhaus Acıbadem Sistina in Skopje gehört zur Acıbadem-Gruppe. Dieses Büro unterstützt Patientinnen und Patienten, die eine Behandlung in einem Acıbadem-Krankenhaus in der Türkei planen."
+    },
+    "fr": {
+     "q": "Y a-t-il un hôpital Acıbadem dans ce pays ?",
+     "a": "L'hôpital Acıbadem Sistina à Skopje fait partie du groupe Acıbadem. Ce bureau aide les patients qui envisagent un traitement dans un hôpital Acıbadem en Turquie."
+    },
+    "ru": {
+     "q": "Есть ли в этой стране больница Acıbadem?",
+     "a": "Больница Acıbadem Sistina в Скопье входит в группу Acıbadem. Этот офис помогает пациентам, которые планируют лечение в больнице Acıbadem в Турции."
+    },
+    "uk": {
+     "q": "Чи є в цій країні лікарня Acıbadem?",
+     "a": "Лікарня Acıbadem Sistina у Скоп'є входить до групи Acıbadem. Цей офіс допомагає пацієнтам, які планують лікування в лікарні Acıbadem у Туреччині."
+    },
+    "ar": {
+     "q": "هل يوجد مستشفى أجيبادم في هذا البلد؟",
+     "a": "مستشفى Acıbadem Sistina في سكوبيه جزء من مجموعة أجيبادم. ويساعد هذا المكتب المرضى الذين يخططون للعلاج في أحد مستشفيات أجيبادم في تركيا."
+    },
+    "fa": {
+     "q": "آیا در این کشور بیمارستان آجی‌بادم وجود دارد؟",
+     "a": "بیمارستان Acıbadem Sistina در اسکوپیه بخشی از گروه آجی‌بادم است. این دفتر به بیمارانی کمک می‌کند که قصد درمان در یکی از بیمارستان‌های آجی‌بادم در ترکیه را دارند."
+    },
+    "az": {
+     "q": "Bu ölkədə Acıbadem xəstəxanası varmı?",
+     "a": "Skopyedəki Acıbadem Sistina xəstəxanası Acıbadem qrupunun bir hissəsidir. Bu ofis Türkiyədəki Acıbadem xəstəxanasında müalicə olunmağı planlaşdıran pasiyentlərə kömək edir."
+    },
+    "ka": {
+     "q": "არის ამ ქვეყანაში Acıbadem-ის საავადმყოფო?",
+     "a": "Acıbadem Sistina-ს საავადმყოფო სკოპიეში Acıbadem-ის ჯგუფის ნაწილია. ეს ოფისი ეხმარება პაციენტებს, რომლებიც თურქეთში, Acıbadem-ის საავადმყოფოში მკურნალობას გეგმავენ."
+    },
+    "ro": {
+     "q": "Există un spital Acıbadem în această țară?",
+     "a": "Spitalul Acıbadem Sistina din Skopje face parte din grupul Acıbadem. Acest birou îi ajută pe pacienții care plănuiesc un tratament într-un spital Acıbadem din Turcia."
+    },
+    "bg": {
+     "q": "Има ли болница на Acıbadem в тази страна?",
+     "a": "Болница Acıbadem Sistina в Скопие е част от групата Acıbadem. Този офис помага на пациентите, които планират лечение в болница Acıbadem в Турция."
+    },
+    "sq": {
+     "q": "A ka spital Acıbadem në këtë vend?",
+     "a": "Spitali Acıbadem Sistina në Shkup është pjesë e grupit Acıbadem. Kjo zyrë ndihmon pacientët që planifikojnë trajtim në një spital Acıbadem në Turqi."
+    },
+    "sr": {
+     "q": "Da li u ovoj zemlji postoji bolnica Acıbadem?",
+     "a": "Bolnica Acıbadem Sistina u Skoplju deo je grupe Acıbadem. Ova kancelarija pomaže pacijentima koji planiraju lečenje u bolnici Acıbadem u Turskoj."
+    },
+    "bs": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Bolnica Acıbadem Sistina u Skoplju dio je grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "hr": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Bolnica Acıbadem Sistina u Skopju dio je grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "mk": {
+     "q": "Дали во оваа земја има болница Acıbadem?",
+     "a": "Болницата Acıbadem Sistina во Скопје е дел од групацијата Acıbadem. Оваа канцеларија им помага на пациентите кои планираат лекување во болница Acıbadem во Турција."
+    }
+   }
+  },
+  {
+   "code": "hospital_in_rs",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 13,
+   "is_active": 0,
+   "countries": [
+    "rs"
+   ],
+   "t": {
+    "en": {
+     "q": "Is there an Acıbadem hospital in this country?",
+     "a": "Acıbadem Bel Medic in Belgrade is part of the Acıbadem group. This office helps patients who plan treatment at an Acıbadem hospital in Türkiye."
+    },
+    "tr": {
+     "q": "Bu ülkede bir Acıbadem hastanesi var mı?",
+     "a": "Belgrad'daki Acıbadem Bel Medic, Acıbadem grubunun bir parçasıdır. Bu ofis, Türkiye'deki bir Acıbadem hastanesinde tedavi olmayı planlayan hastalara yardımcı olur."
+    },
+    "de": {
+     "q": "Gibt es in diesem Land ein Acıbadem-Krankenhaus?",
+     "a": "Acıbadem Bel Medic in Belgrad gehört zur Acıbadem-Gruppe. Dieses Büro unterstützt Patientinnen und Patienten, die eine Behandlung in einem Acıbadem-Krankenhaus in der Türkei planen."
+    },
+    "fr": {
+     "q": "Y a-t-il un hôpital Acıbadem dans ce pays ?",
+     "a": "Acıbadem Bel Medic à Belgrade fait partie du groupe Acıbadem. Ce bureau aide les patients qui envisagent un traitement dans un hôpital Acıbadem en Turquie."
+    },
+    "ru": {
+     "q": "Есть ли в этой стране больница Acıbadem?",
+     "a": "Acıbadem Bel Medic в Белграде входит в группу Acıbadem. Этот офис помогает пациентам, которые планируют лечение в больнице Acıbadem в Турции."
+    },
+    "uk": {
+     "q": "Чи є в цій країні лікарня Acıbadem?",
+     "a": "Acıbadem Bel Medic у Белграді входить до групи Acıbadem. Цей офіс допомагає пацієнтам, які планують лікування в лікарні Acıbadem у Туреччині."
+    },
+    "ar": {
+     "q": "هل يوجد مستشفى أجيبادم في هذا البلد؟",
+     "a": "يُعدّ Acıbadem Bel Medic في بلغراد جزءًا من مجموعة أجيبادم. ويساعد هذا المكتب المرضى الذين يخططون للعلاج في أحد مستشفيات أجيبادم في تركيا."
+    },
+    "fa": {
+     "q": "آیا در این کشور بیمارستان آجی‌بادم وجود دارد؟",
+     "a": "Acıbadem Bel Medic در بلگراد بخشی از گروه آجی‌بادم است. این دفتر به بیمارانی کمک می‌کند که قصد درمان در یکی از بیمارستان‌های آجی‌بادم در ترکیه را دارند."
+    },
+    "az": {
+     "q": "Bu ölkədə Acıbadem xəstəxanası varmı?",
+     "a": "Belqraddakı Acıbadem Bel Medic Acıbadem qrupunun bir hissəsidir. Bu ofis Türkiyədəki Acıbadem xəstəxanasında müalicə olunmağı planlaşdıran pasiyentlərə kömək edir."
+    },
+    "ka": {
+     "q": "არის ამ ქვეყანაში Acıbadem-ის საავადმყოფო?",
+     "a": "Acıbadem Bel Medic ბელგრადში Acıbadem-ის ჯგუფის ნაწილია. ეს ოფისი ეხმარება პაციენტებს, რომლებიც თურქეთში, Acıbadem-ის საავადმყოფოში მკურნალობას გეგმავენ."
+    },
+    "ro": {
+     "q": "Există un spital Acıbadem în această țară?",
+     "a": "Acıbadem Bel Medic din Belgrad face parte din grupul Acıbadem. Acest birou îi ajută pe pacienții care plănuiesc un tratament într-un spital Acıbadem din Turcia."
+    },
+    "bg": {
+     "q": "Има ли болница на Acıbadem в тази страна?",
+     "a": "Acıbadem Bel Medic в Белград е част от групата Acıbadem. Този офис помага на пациентите, които планират лечение в болница Acıbadem в Турция."
+    },
+    "sq": {
+     "q": "A ka spital Acıbadem në këtë vend?",
+     "a": "Acıbadem Bel Medic në Beograd është pjesë e grupit Acıbadem. Kjo zyrë ndihmon pacientët që planifikojnë trajtim në një spital Acıbadem në Turqi."
+    },
+    "sr": {
+     "q": "Da li u ovoj zemlji postoji bolnica Acıbadem?",
+     "a": "Acıbadem Bel Medic u Beogradu deo je grupe Acıbadem. Ova kancelarija pomaže pacijentima koji planiraju lečenje u bolnici Acıbadem u Turskoj."
+    },
+    "bs": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Acıbadem Bel Medic u Beogradu dio je grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "hr": {
+     "q": "Postoji li u ovoj zemlji bolnica Acıbadem?",
+     "a": "Acıbadem Bel Medic u Beogradu dio je grupe Acıbadem. Ovaj ured pomaže pacijentima koji planiraju liječenje u bolnici Acıbadem u Turskoj."
+    },
+    "mk": {
+     "q": "Дали во оваа земја има болница Acıbadem?",
+     "a": "Acıbadem Bel Medic во Белград е дел од групацијата Acıbadem. Оваа канцеларија им помага на пациентите кои планираат лекување во болница Acıbadem во Турција."
+    }
+   }
+  },
+  {
+   "code": "visit_appointment",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 14,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Do I need an appointment before visiting the office?",
+     "a": "So that the team can welcome you without a wait, we recommend calling {phone} or sending an email before you come."
+    },
+    "tr": {
+     "q": "Ofisi ziyaret etmeden önce randevu almam gerekir mi?",
+     "a": "Ekibin sizi beklemeden karşılayabilmesi için gelmeden önce {phone} numarasını aramanızı ya da e-posta göndermenizi öneririz."
+    },
+    "de": {
+     "q": "Brauche ich vor dem Besuch im Büro einen Termin?",
+     "a": "Damit das Team Sie ohne Wartezeit empfangen kann, empfehlen wir, vorher unter {phone} anzurufen oder eine E-Mail zu senden."
+    },
+    "fr": {
+     "q": "Dois-je prendre rendez-vous avant de venir au bureau ?",
+     "a": "Pour que l'équipe puisse vous recevoir sans attente, nous vous conseillons d'appeler le {phone} ou d'envoyer un e-mail avant de venir."
+    },
+    "ru": {
+     "q": "Нужно ли записываться заранее, чтобы прийти в офис?",
+     "a": "Чтобы команда могла принять вас без ожидания, рекомендуем перед визитом позвонить по номеру {phone} или написать на электронную почту."
+    },
+    "uk": {
+     "q": "Чи потрібно записуватися заздалегідь, щоб прийти до офісу?",
+     "a": "Щоб команда могла прийняти вас без очікування, радимо перед візитом зателефонувати за номером {phone} або написати електронного листа."
+    },
+    "ar": {
+     "q": "هل أحتاج إلى موعد قبل زيارة المكتب؟",
+     "a": "لكي يستقبلك الفريق دون انتظار، ننصحك بالاتصال على الرقم {phone} أو إرسال بريد إلكتروني قبل حضورك."
+    },
+    "fa": {
+     "q": "آیا پیش از مراجعه به دفتر باید وقت بگیرم؟",
+     "a": "برای اینکه تیم بتواند بدون معطلی از شما استقبال کند، پیشنهاد می‌کنیم پیش از آمدن با شماره {phone} تماس بگیرید یا ایمیل بفرستید."
+    },
+    "az": {
+     "q": "Ofisə gəlməzdən əvvəl görüş təyin etməliyəmmi?",
+     "a": "Komandanın sizi gözlətmədən qarşılaya bilməsi üçün gəlməzdən əvvəl {phone} nömrəsinə zəng etməyinizi və ya e-poçt göndərməyinizi tövsiyə edirik."
+    },
+    "ka": {
+     "q": "ოფისში მისვლამდე ვიზიტის დაჯავშნა მჭირდება?",
+     "a": "რომ გუნდმა ლოდინის გარეშე მიგიღოთ, გირჩევთ, მოსვლამდე დარეკოთ ნომერზე {phone} ან გამოგზავნოთ ელფოსტა."
+    },
+    "ro": {
+     "q": "Am nevoie de programare înainte de a veni la birou?",
+     "a": "Pentru ca echipa să vă poată primi fără așteptare, vă recomandăm să sunați la {phone} sau să trimiteți un e-mail înainte de a veni."
+    },
+    "bg": {
+     "q": "Трябва ли да си запиша час, преди да дойда в офиса?",
+     "a": "За да ви посрещне екипът без чакане, препоръчваме преди идването да се обадите на {phone} или да изпратите имейл."
+    },
+    "sq": {
+     "q": "A më duhet takim para se të vij në zyrë?",
+     "a": "Që ekipi t'ju presë pa pritje, ju këshillojmë të telefononi në {phone} ose të dërgoni një email para se të vini."
+    },
+    "sr": {
+     "q": "Da li mi je potreban termin pre dolaska u kancelariju?",
+     "a": "Da bi vas tim primio bez čekanja, preporučujemo da pre dolaska pozovete {phone} ili pošaljete imejl."
+    },
+    "bs": {
+     "q": "Trebam li zakazati termin prije dolaska u ured?",
+     "a": "Kako bi vas tim primio bez čekanja, preporučujemo da prije dolaska nazovete {phone} ili pošaljete e-mail."
+    },
+    "hr": {
+     "q": "Trebam li dogovoriti termin prije dolaska u ured?",
+     "a": "Kako bi vas tim primio bez čekanja, preporučujemo da prije dolaska nazovete {phone} ili pošaljete e-poruku."
+    },
+    "mk": {
+     "q": "Дали ми треба термин пред да дојдам во канцеларијата?",
+     "a": "За тимот да ве прими без чекање, препорачуваме пред доаѓањето да се јавите на {phone} или да испратите е-пошта."
+    }
+   }
+  },
+  {
+   "code": "how_to_start",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 20,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "How do I start the treatment process?",
+     "a": "Send your medical reports and any scans to the office team by email, or visit our office. The team forwards your file to the relevant Acıbadem specialist and shares the treatment plan and cost estimate with you once they are ready."
+    },
+    "tr": {
+     "q": "Tedavi sürecini başlatmak için ne yapmalıyım?",
+     "a": "Tıbbi raporlarınızı ve varsa görüntülemelerinizi ofis ekibine e-posta ile gönderin ya da ofisimizi ziyaret edin. Ekip dosyanızı ilgili Acıbadem uzmanına iletir; tedavi planı ve maliyet tahmini hazır olduğunda sizinle paylaşır."
+    },
+    "de": {
+     "q": "Wie beginne ich den Behandlungsprozess?",
+     "a": "Senden Sie Ihre Arztberichte und vorhandene Aufnahmen per E-Mail an das Büroteam oder besuchen Sie unser Büro. Das Team leitet Ihre Unterlagen an den zuständigen Acıbadem-Facharzt weiter und teilt Ihnen Behandlungsplan und Kostenschätzung mit, sobald sie vorliegen."
+    },
+    "fr": {
+     "q": "Comment commencer le processus de traitement ?",
+     "a": "Envoyez vos comptes rendus médicaux et vos éventuelles imageries à l'équipe du bureau par e-mail, ou rendez-vous à notre bureau. L'équipe transmet votre dossier au spécialiste Acıbadem concerné et vous communique le plan de traitement et le devis dès qu'ils sont prêts."
+    },
+    "ru": {
+     "q": "С чего начать процесс лечения?",
+     "a": "Отправьте медицинские заключения и имеющиеся снимки команде офиса по электронной почте или приходите в наш офис. Команда передаст ваши документы профильному специалисту Acıbadem и сообщит вам план лечения и предварительную стоимость, когда они будут готовы."
+    },
+    "uk": {
+     "q": "З чого почати процес лікування?",
+     "a": "Надішліть медичні висновки та наявні знімки команді офісу електронною поштою або прийдіть до нашого офісу. Команда передасть ваші документи профільному спеціалісту Acıbadem і повідомить вам план лікування та орієнтовну вартість, щойно вони будуть готові."
+    },
+    "ar": {
+     "q": "كيف أبدأ رحلة العلاج؟",
+     "a": "أرسل تقاريرك الطبية وصور الأشعة إن وُجدت إلى فريق المكتب عبر البريد الإلكتروني، أو قم بزيارة مكتبنا. يُحيل الفريق ملفك إلى الطبيب المختص في أجيبادم ويشاركك خطة العلاج وتقدير التكلفة فور جاهزيتهما."
+    },
+    "fa": {
+     "q": "برای شروع روند درمان چه کاری باید انجام دهم؟",
+     "a": "گزارش‌های پزشکی و در صورت وجود تصاویر خود را از طریق ایمیل برای تیم دفتر بفرستید یا به دفتر ما مراجعه کنید. تیم پرونده شما را به متخصص مربوط در آجی‌بادم می‌رساند و برنامه درمان و برآورد هزینه را پس از آماده شدن با شما در میان می‌گذارد."
+    },
+    "az": {
+     "q": "Müalicə prosesinə başlamaq üçün nə etməliyəm?",
+     "a": "Tibbi hesabatlarınızı və varsa görüntüləmələrinizi e-poçt vasitəsilə ofis komandasına göndərin və ya ofisimizə gəlin. Komanda sənədlərinizi müvafiq Acıbadem mütəxəssisinə ötürür, müalicə planı və xərc təxmini hazır olduqda sizinlə paylaşır."
+    },
+    "ka": {
+     "q": "რა უნდა გავაკეთო მკურნალობის პროცესის დასაწყებად?",
+     "a": "გაუგზავნეთ სამედიცინო დასკვნები და, თუ გაქვთ, გამოსახულებები ოფისის გუნდს ელფოსტით ან მობრძანდით ჩვენს ოფისში. გუნდი თქვენს დოკუმენტებს Acıbadem-ის შესაბამის სპეციალისტს გადასცემს და მკურნალობის გეგმასა და ხარჯების წინასწარ შეფასებას მზადყოფნისთანავე გაგიზიარებთ."
+    },
+    "ro": {
+     "q": "Cum încep procesul de tratament?",
+     "a": "Trimiteți rapoartele medicale și eventualele investigații imagistice echipei biroului prin e-mail sau veniți la biroul nostru. Echipa transmite dosarul specialistului Acıbadem potrivit și vă comunică planul de tratament și estimarea costurilor imediat ce sunt gata."
+    },
+    "bg": {
+     "q": "Как да започна процеса на лечение?",
+     "a": "Изпратете медицинските си документи и наличните образни изследвания на екипа на офиса по имейл или елате в нашия офис. Екипът препраща досието ви на съответния специалист на Acıbadem и ви предоставя плана за лечение и прогнозната цена веднага щом са готови."
+    },
+    "sq": {
+     "q": "Si ta nis procesin e trajtimit?",
+     "a": "Dërgojini ekipit të zyrës me email raportet mjekësore dhe imazheritë që keni, ose ejani në zyrën tonë. Ekipi ia përcjell dosjen tuaj specialistit përkatës të Acıbadem dhe ju njofton planin e trajtimit dhe vlerësimin e kostos sapo të jenë gati."
+    },
+    "sr": {
+     "q": "Kako da započnem proces lečenja?",
+     "a": "Pošaljite medicinske izveštaje i snimke, ako ih imate, timu kancelarije putem imejla ili dođite u našu kancelariju. Tim prosleđuje vašu dokumentaciju nadležnom specijalisti Acıbadem-a i, čim budu spremni, upoznaje vas sa planom lečenja i procenom troškova."
+    },
+    "bs": {
+     "q": "Kako da započnem proces liječenja?",
+     "a": "Pošaljite medicinske nalaze i snimke, ako ih imate, timu ureda putem e-maila ili dođite u naš ured. Tim prosljeđuje vašu dokumentaciju nadležnom specijalisti Acıbadema i, čim budu spremni, upoznaje vas s planom liječenja i procjenom troškova."
+    },
+    "hr": {
+     "q": "Kako započeti postupak liječenja?",
+     "a": "Pošaljite medicinske nalaze i snimke, ako ih imate, timu ureda e-poštom ili dođite u naš ured. Tim prosljeđuje vašu dokumentaciju nadležnom specijalistu Acıbadema i, čim budu spremni, upoznaje vas s planom liječenja i procjenom troškova."
+    },
+    "mk": {
+     "q": "Како да го започнам процесот на лекување?",
+     "a": "Испратете ги медицинските извештаи и снимките, ако ги имате, на тимот на канцеларијата преку е-пошта или дојдете во нашата канцеларија. Тимот ја проследува вашата документација до соодветниот специјалист на Acıbadem и штом се подготвени ве запознава со планот за лекување и проценката на трошоците."
+    }
+   }
+  },
+  {
+   "code": "documents_needed",
+   "topic": "treatment",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 25,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Which documents should I prepare?",
+     "a": "Your latest medical reports, test results, any scans (such as MRI, CT or X-ray) and a list of the medicines you take are enough for the first review. If anything is missing, the office team will let you know."
+    },
+    "tr": {
+     "q": "Hangi belgeleri hazırlamalıyım?",
+     "a": "Son tıbbi raporlarınız, tahlil sonuçlarınız, varsa görüntülemeleriniz (MR, BT, röntgen gibi) ve kullandığınız ilaçların listesi ilk değerlendirme için yeterlidir. Eksik bir belge varsa ofis ekibi size bildirir."
+    },
+    "de": {
+     "q": "Welche Unterlagen sollte ich vorbereiten?",
+     "a": "Für die erste Prüfung genügen Ihre aktuellen Arztberichte, Laborergebnisse, vorhandene Aufnahmen (z. B. MRT, CT oder Röntgen) und eine Liste Ihrer Medikamente. Fehlt etwas, sagt Ihnen das Büroteam Bescheid."
+    },
+    "fr": {
+     "q": "Quels documents dois-je préparer ?",
+     "a": "Vos derniers comptes rendus médicaux, vos résultats d'analyses, vos éventuelles imageries (IRM, scanner, radiographie…) et la liste de vos médicaments suffisent pour un premier examen. S'il manque quelque chose, l'équipe du bureau vous le dira."
+    },
+    "ru": {
+     "q": "Какие документы нужно подготовить?",
+     "a": "Для первичной оценки достаточно последних медицинских заключений, результатов анализов, имеющихся снимков (МРТ, КТ, рентген и т. п.) и списка принимаемых лекарств. Если чего-то не хватает, команда офиса вам сообщит."
+    },
+    "uk": {
+     "q": "Які документи потрібно підготувати?",
+     "a": "Для первинної оцінки достатньо останніх медичних висновків, результатів аналізів, наявних знімків (МРТ, КТ, рентген тощо) і переліку ліків, які ви приймаєте. Якщо чогось бракує, команда офісу вам повідомить."
+    },
+    "ar": {
+     "q": "ما الوثائق التي يجب أن أجهّزها؟",
+     "a": "تكفي للتقييم الأولي أحدث تقاريرك الطبية ونتائج الفحوصات وصور الأشعة إن وُجدت (مثل الرنين المغناطيسي أو الأشعة المقطعية أو السينية) وقائمة بالأدوية التي تتناولها. وإذا نقص شيء فسيخبرك فريق المكتب."
+    },
+    "fa": {
+     "q": "چه مدارکی باید آماده کنم؟",
+     "a": "برای بررسی اولیه، آخرین گزارش‌های پزشکی، نتایج آزمایش‌ها، تصاویر موجود (مانند MRI، سی‌تی‌اسکن یا رادیوگرافی) و فهرست داروهایی که مصرف می‌کنید کافی است. اگر مدرکی کم باشد، تیم دفتر به شما اطلاع می‌دهد."
+    },
+    "az": {
+     "q": "Hansı sənədləri hazırlamalıyam?",
+     "a": "İlkin qiymətləndirmə üçün son tibbi hesabatlarınız, analiz nəticələriniz, varsa görüntüləmələriniz (MRT, KT, rentgen və s.) və qəbul etdiyiniz dərmanların siyahısı kifayətdir. Nəsə çatışmırsa, ofis komandası sizə xəbər verəcək."
+    },
+    "ka": {
+     "q": "რა დოკუმენტები უნდა მოვამზადო?",
+     "a": "პირველადი შეფასებისთვის საკმარისია ბოლო სამედიცინო დასკვნები, ანალიზების შედეგები, არსებული გამოსახულებები (მაგ. MRI, CT ან რენტგენი) და თქვენ მიერ მიღებული მედიკამენტების სია. თუ რამე აკლია, ოფისის გუნდი შეგატყობინებთ."
+    },
+    "ro": {
+     "q": "Ce documente trebuie să pregătesc?",
+     "a": "Pentru prima evaluare sunt suficiente rapoartele medicale recente, rezultatele analizelor, eventualele investigații imagistice (RMN, CT sau radiografie) și lista medicamentelor pe care le luați. Dacă lipsește ceva, echipa biroului vă va anunța."
+    },
+    "bg": {
+     "q": "Какви документи трябва да подготвя?",
+     "a": "За първоначалната оценка са достатъчни последните ви медицински документи, резултати от изследвания, наличните образни изследвания (ЯМР, КТ или рентген) и списък на лекарствата, които приемате. Ако нещо липсва, екипът на офиса ще ви каже."
+    },
+    "sq": {
+     "q": "Cilat dokumente duhet të përgatis?",
+     "a": "Për vlerësimin e parë mjaftojnë raportet mjekësore më të fundit, rezultatet e analizave, imazheritë që keni (p.sh. MRI, CT ose radiografi) dhe lista e ilaçeve që merrni. Nëse mungon diçka, ekipi i zyrës do t'jua thotë."
+    },
+    "sr": {
+     "q": "Koja dokumenta treba da pripremim?",
+     "a": "Za prvu procenu dovoljni su najnoviji medicinski izveštaji, rezultati analiza, snimci ako ih imate (MR, CT ili rendgen) i spisak lekova koje uzimate. Ako nešto nedostaje, tim kancelarije će vam javiti."
+    },
+    "bs": {
+     "q": "Koje dokumente trebam pripremiti?",
+     "a": "Za prvu procjenu dovoljni su najnoviji medicinski nalazi, rezultati pretraga, snimci ako ih imate (MR, CT ili rendgen) i spisak lijekova koje uzimate. Ako nešto nedostaje, tim ureda će vam javiti."
+    },
+    "hr": {
+     "q": "Koje dokumente trebam pripremiti?",
+     "a": "Za prvu procjenu dovoljni su najnoviji medicinski nalazi, rezultati pretraga, snimke ako ih imate (MR, CT ili rendgen) i popis lijekova koje uzimate. Ako nešto nedostaje, tim ureda će vam javiti."
+    },
+    "mk": {
+     "q": "Кои документи треба да ги подготвам?",
+     "a": "За првата проценка доволни се најновите медицински извештаи, резултатите од анализите, снимките ако ги имате (МР, КТ или рендген) и списокот на лековите што ги земате. Ако нешто недостасува, тимот на канцеларијата ќе ви каже."
+    }
+   }
+  },
+  {
+   "code": "treatment_cost",
+   "topic": "cost",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 30,
+   "is_active": 1,
+   "lang_keys": [
+    "faq_q2",
+    "faq_a2"
+   ]
+  },
+  {
+   "code": "insurance_cover",
+   "topic": "cost",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 35,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Will my health insurance cover my treatment?",
+     "a": "That depends on your insurance company and your policy. You can find the institutions Acıbadem works with on our \"Insurance & Contracted Institutions\" page and ask the office team any questions about your policy."
+    },
+    "tr": {
+     "q": "Sağlık sigortam tedavimi karşılar mı?",
+     "a": "Bu, sigorta şirketinize ve poliçenize bağlıdır. Acıbadem'in birlikte çalıştığı kurumları sitemizdeki \"Sigorta ve Anlaşmalı Kurumlar\" sayfasında bulabilir, poliçenizle ilgili sorularınızı ofis ekibine iletebilirsiniz."
+    },
+    "de": {
+     "q": "Übernimmt meine Krankenversicherung die Behandlung?",
+     "a": "Das hängt von Ihrer Versicherung und Ihrem Vertrag ab. Die Einrichtungen, mit denen Acıbadem zusammenarbeitet, finden Sie auf unserer Seite „Versicherungen & Vertragspartner“; Fragen zu Ihrem Vertrag beantwortet das Büroteam."
+    },
+    "fr": {
+     "q": "Mon assurance santé prendra-t-elle en charge mon traitement ?",
+     "a": "Cela dépend de votre assureur et de votre contrat. Vous trouverez les organismes avec lesquels Acıbadem travaille sur notre page « Assurances et organismes conventionnés », et l'équipe du bureau peut répondre à vos questions sur votre contrat."
+    },
+    "ru": {
+     "q": "Покроет ли моя медицинская страховка лечение?",
+     "a": "Это зависит от вашей страховой компании и полиса. Организации, с которыми работает Acıbadem, указаны на нашей странице «Страховые и партнёрские учреждения», а с вопросами о полисе можно обратиться к команде офиса."
+    },
+    "uk": {
+     "q": "Чи покриє моя медична страховка лікування?",
+     "a": "Це залежить від вашої страхової компанії та поліса. Організації, з якими співпрацює Acıbadem, наведено на нашій сторінці «Страхові та партнерські організації», а з питаннями щодо поліса можна звернутися до команди офісу."
+    },
+    "ar": {
+     "q": "هل سيغطي تأميني الصحي علاجي؟",
+     "a": "يعتمد ذلك على شركة التأمين ووثيقتك. تجد المؤسسات التي تتعامل معها أجيبادم في صفحة «شركات التأمين والمؤسسات المتعاقدة» على موقعنا، ويمكنك طرح أسئلتك حول وثيقتك على فريق المكتب."
+    },
+    "fa": {
+     "q": "آیا بیمه درمانی من هزینه درمان را پوشش می‌دهد؟",
+     "a": "این به شرکت بیمه و بیمه‌نامه شما بستگی دارد. مؤسساتی را که آجی‌بادم با آن‌ها همکاری می‌کند در صفحه «بیمه‌ها و مؤسسات طرف قرارداد» سایت ما می‌یابید و می‌توانید پرسش‌های خود درباره بیمه‌نامه را با تیم دفتر مطرح کنید."
+    },
+    "az": {
+     "q": "Tibbi sığortam müalicəmi qarşılayacaqmı?",
+     "a": "Bu, sığorta şirkətinizdən və polisinizdən asılıdır. Acıbadem-in əməkdaşlıq etdiyi qurumları saytımızdakı «Sığorta və müqaviləli qurumlar» səhifəsində tapa, polisinizlə bağlı suallarınızı ofis komandasına verə bilərsiniz."
+    },
+    "ka": {
+     "q": "დაფარავს ჩემი სამედიცინო დაზღვევა მკურნალობას?",
+     "a": "ეს დამოკიდებულია თქვენს სადაზღვევო კომპანიასა და პოლისზე. ორგანიზაციები, რომლებთანაც Acıbadem თანამშრომლობს, მოცემულია ჩვენს გვერდზე „სადაზღვევო და კონტრაქტორი ორგანიზაციები“, ხოლო პოლისთან დაკავშირებულ კითხვებზე ოფისის გუნდი გიპასუხებთ."
+    },
+    "ro": {
+     "q": "Asigurarea mea de sănătate acoperă tratamentul?",
+     "a": "Depinde de asigurător și de polița dumneavoastră. Instituțiile cu care colaborează Acıbadem se găsesc pe pagina noastră „Asigurători și instituții partenere”, iar echipa biroului vă poate răspunde la întrebările despre poliță."
+    },
+    "bg": {
+     "q": "Ще покрие ли здравната ми застраховка лечението?",
+     "a": "Това зависи от застрахователя и полицата ви. Институциите, с които работи Acıbadem, са посочени на страницата ни „Застрахователи и договорни партньори“, а на въпросите за полицата ви ще отговори екипът на офиса."
+    },
+    "sq": {
+     "q": "A e mbulon sigurimi im shëndetësor trajtimin?",
+     "a": "Kjo varet nga kompania e sigurimit dhe polica juaj. Institucionet me të cilat punon Acıbadem i gjeni në faqen tonë “Siguracione dhe institucione të kontraktuara”, ndërsa pyetjet për policën mund t'ia drejtoni ekipit të zyrës."
+    },
+    "sr": {
+     "q": "Da li će moje zdravstveno osiguranje pokriti lečenje?",
+     "a": "To zavisi od vaše osiguravajuće kuće i polise. Ustanove sa kojima Acıbadem sarađuje navedene su na našoj stranici „Osiguravajuće kuće i ugovorne ustanove“, a na pitanja o polisi odgovoriće tim kancelarije."
+    },
+    "bs": {
+     "q": "Hoće li moje zdravstveno osiguranje pokriti liječenje?",
+     "a": "To zavisi od vašeg osiguravajućeg društva i police. Ustanove s kojima Acıbadem sarađuje navedene su na našoj stranici „Osiguravajuća društva i ugovorne ustanove“, a na pitanja o polici odgovorit će tim ureda."
+    },
+    "hr": {
+     "q": "Hoće li moje zdravstveno osiguranje pokriti liječenje?",
+     "a": "To ovisi o vašem osiguravatelju i polici. Ustanove s kojima Acıbadem surađuje navedene su na našoj stranici „Osiguravatelji i ugovorne ustanove”, a na pitanja o polici odgovorit će tim ureda."
+    },
+    "mk": {
+     "q": "Дали моето здравствено осигурување ќе го покрие лекувањето?",
+     "a": "Тоа зависи од вашиот осигурител и полисата. Институциите со кои соработува Acıbadem се наведени на нашата страница „Осигурители и договорни институции“, а на прашањата за полисата ќе ви одговори тимот на канцеларијата."
+    }
+   }
+  },
+  {
+   "code": "second_opinion",
+   "topic": "treatment",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 40,
+   "is_active": 1,
+   "lang_keys": [
+    "faq_q3",
+    "faq_a3"
+   ]
+  },
+  {
+   "code": "visa_needed",
+   "topic": "travel",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 50,
+   "is_active": 1,
+   "lang_keys": [
+    "faq_q4",
+    "faq_a4"
+   ]
+  },
+  {
+   "code": "travel_support",
+   "topic": "travel",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 55,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Can I get free help with my visa, travel and accommodation?",
+     "a": "The office team helps you free of charge with the invitation letter needed for your visa, planning your flights and transfers between the airport and the hospital, and accommodation options. How costs such as tickets and accommodation are covered is explained to you clearly in advance."
+    },
+    "tr": {
+     "q": "Vize, ulaşım ve konaklama için ücretsiz destek alabilir miyim?",
+     "a": "Ofis ekibi; vize için gereken davet mektubu, uçuşların ve havalimanı ile hastane arasındaki ulaşımın planlanması ve konaklama seçenekleri konusunda size ücretsiz yardımcı olur. Bilet ve konaklama gibi harcamaların nasıl karşılanacağı size önceden açıkça bildirilir."
+    },
+    "de": {
+     "q": "Bekomme ich kostenlose Hilfe bei Visum, Reise und Unterkunft?",
+     "a": "Das Büroteam hilft Ihnen kostenlos beim Einladungsschreiben für Ihr Visum, bei der Planung von Flügen und Transfers zwischen Flughafen und Krankenhaus sowie bei der Wahl der Unterkunft. Wie Kosten wie Tickets und Unterkunft getragen werden, wird Ihnen vorab klar erklärt."
+    },
+    "fr": {
+     "q": "Puis-je obtenir une aide gratuite pour mon visa, mon voyage et mon hébergement ?",
+     "a": "L'équipe du bureau vous aide gratuitement pour la lettre d'invitation nécessaire au visa, l'organisation des vols et des transferts entre l'aéroport et l'hôpital, ainsi que le choix de l'hébergement. La prise en charge des frais comme les billets et l'hébergement vous est expliquée clairement à l'avance."
+    },
+    "ru": {
+     "q": "Могу ли я получить бесплатную помощь с визой, поездкой и проживанием?",
+     "a": "Команда офиса бесплатно поможет с приглашением для получения визы, планированием перелёта и трансфера между аэропортом и больницей, а также с выбором жилья. Как оплачиваются билеты, проживание и другие расходы, вам заранее чётко объяснят."
+    },
+    "uk": {
+     "q": "Чи можу я отримати безкоштовну допомогу з візою, поїздкою та проживанням?",
+     "a": "Команда офісу безкоштовно допоможе із запрошенням для візи, плануванням перельоту й трансферу між аеропортом і лікарнею, а також із вибором житла. Як оплачуються квитки, проживання та інші витрати, вам заздалегідь чітко пояснять."
+    },
+    "ar": {
+     "q": "هل يمكنني الحصول على مساعدة مجانية في التأشيرة والسفر والإقامة؟",
+     "a": "يساعدك فريق المكتب مجانًا في خطاب الدعوة اللازم للتأشيرة، وتنظيم الرحلات والتنقل بين المطار والمستشفى، واختيار الإقامة. ويُوضَّح لك مسبقًا وبشكل واضح كيف تُغطّى تكاليف مثل التذاكر والإقامة."
+    },
+    "fa": {
+     "q": "آیا می‌توانم برای ویزا، سفر و اقامت کمک رایگان بگیرم؟",
+     "a": "تیم دفتر به‌طور رایگان در تهیه دعوت‌نامه لازم برای ویزا، برنامه‌ریزی پرواز و جابه‌جایی میان فرودگاه و بیمارستان و انتخاب محل اقامت به شما کمک می‌کند. نحوه پرداخت هزینه‌هایی مانند بلیت و اقامت از پیش و به‌روشنی برایتان توضیح داده می‌شود."
+    },
+    "az": {
+     "q": "Viza, səfər və yaşayış yeri üçün pulsuz dəstək ala bilərəmmi?",
+     "a": "Ofis komandası viza üçün lazım olan dəvət məktubu, uçuşların və hava limanı ilə xəstəxana arasında transferin planlaşdırılması, həmçinin yaşayış yeri seçimində sizə pulsuz kömək edir. Bilet və yaşayış kimi xərclərin necə qarşılanacağı sizə əvvəlcədən aydın şəkildə izah olunur."
+    },
+    "ka": {
+     "q": "შემიძლია მივიღო უფასო დახმარება ვიზის, მგზავრობისა და საცხოვრებლის საკითხებში?",
+     "a": "ოფისის გუნდი უფასოდ დაგეხმარებათ ვიზისთვის საჭირო მოსაწვევი წერილის მომზადებაში, ფრენებისა და აეროპორტსა და საავადმყოფოს შორის ტრანსფერის დაგეგმვასა და საცხოვრებლის არჩევაში. როგორ იფარება ბილეთებისა და საცხოვრებლის ხარჯები, წინასწარ და ნათლად აგიხსნით."
+    },
+    "ro": {
+     "q": "Pot primi ajutor gratuit pentru viză, călătorie și cazare?",
+     "a": "Echipa biroului vă ajută gratuit cu scrisoarea de invitație necesară pentru viză, planificarea zborurilor și a transferurilor între aeroport și spital, precum și cu opțiunile de cazare. Cum se acoperă costuri precum biletele și cazarea vi se explică clar dinainte."
+    },
+    "bg": {
+     "q": "Мога ли да получа безплатна помощ за виза, пътуване и настаняване?",
+     "a": "Екипът на офиса ви помага безплатно с поканата, необходима за визата, с планирането на полетите и трансфера между летището и болницата, както и с избора на настаняване. Как се покриват разходи като билети и настаняване, ви се обяснява ясно предварително."
+    },
+    "sq": {
+     "q": "A mund të marr ndihmë falas për vizën, udhëtimin dhe akomodimin?",
+     "a": "Ekipi i zyrës ju ndihmon falas me letrën e ftesës për vizën, planifikimin e fluturimeve dhe transfertave mes aeroportit dhe spitalit, si dhe me zgjedhjen e akomodimit. Si mbulohen kostot si biletat dhe akomodimi ju shpjegohet qartë paraprakisht."
+    },
+    "sr": {
+     "q": "Mogu li da dobijem besplatnu pomoć za vizu, putovanje i smeštaj?",
+     "a": "Tim kancelarije vam besplatno pomaže oko pozivnog pisma potrebnog za vizu, planiranja letova i prevoza između aerodroma i bolnice, kao i izbora smeštaja. Kako se pokrivaju troškovi poput karata i smeštaja, biće vam jasno objašnjeno unapred."
+    },
+    "bs": {
+     "q": "Mogu li dobiti besplatnu pomoć za vizu, putovanje i smještaj?",
+     "a": "Tim ureda vam besplatno pomaže oko pozivnog pisma potrebnog za vizu, planiranja letova i prijevoza između aerodroma i bolnice te izbora smještaja. Kako se pokrivaju troškovi poput karata i smještaja, bit će vam jasno objašnjeno unaprijed."
+    },
+    "hr": {
+     "q": "Mogu li dobiti besplatnu pomoć za vizu, putovanje i smještaj?",
+     "a": "Tim ureda besplatno vam pomaže oko pozivnog pisma potrebnog za vizu, planiranja letova i prijevoza između zračne luke i bolnice te odabira smještaja. Kako se pokrivaju troškovi poput karata i smještaja, bit će vam jasno objašnjeno unaprijed."
+    },
+    "mk": {
+     "q": "Може ли да добијам бесплатна помош за виза, патување и сместување?",
+     "a": "Тимот на канцеларијата бесплатно ви помага со писмото за покана потребно за виза, планирањето на летовите и превозот меѓу аеродромот и болницата, како и со изборот на сместување. Како се покриваат трошоците како билетите и сместувањето, однапред јасно ќе ви биде објаснето."
+    }
+   }
+  },
+  {
+   "code": "interpreter",
+   "topic": "treatment",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 60,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Is interpreter support available at the hospital?",
+     "a": "International patients receive interpreter support during their treatment at Acıbadem hospitals. You can ask the office team which languages are available."
+    },
+    "tr": {
+     "q": "Hastanede tercüman desteği var mı?",
+     "a": "Acıbadem hastanelerinde uluslararası hastalara tedavi süresince tercüman desteği sağlanır. Hangi dillerde destek verildiğini ofis ekibine sorabilirsiniz."
+    },
+    "de": {
+     "q": "Gibt es im Krankenhaus Dolmetscher?",
+     "a": "Internationale Patientinnen und Patienten werden während der Behandlung in den Acıbadem-Krankenhäusern von Dolmetschern unterstützt. Welche Sprachen verfügbar sind, erfahren Sie beim Büroteam."
+    },
+    "fr": {
+     "q": "Un interprète est-il disponible à l'hôpital ?",
+     "a": "Les patients internationaux bénéficient de l'aide d'un interprète pendant leur traitement dans les hôpitaux Acıbadem. L'équipe du bureau peut vous indiquer les langues disponibles."
+    },
+    "ru": {
+     "q": "Есть ли в больнице переводчик?",
+     "a": "Во время лечения в больницах Acıbadem иностранным пациентам предоставляется помощь переводчика. О доступных языках можно узнать у команды офиса."
+    },
+    "uk": {
+     "q": "Чи є в лікарні перекладач?",
+     "a": "Під час лікування в лікарнях Acıbadem іноземним пацієнтам надається допомога перекладача. Про доступні мови можна дізнатися в команди офісу."
+    },
+    "ar": {
+     "q": "هل تتوفر خدمة الترجمة في المستشفى؟",
+     "a": "يحصل المرضى الدوليون على دعم مترجم خلال علاجهم في مستشفيات أجيبادم. ويمكنك أن تسأل فريق المكتب عن اللغات المتاحة."
+    },
+    "fa": {
+     "q": "آیا در بیمارستان مترجم در دسترس است؟",
+     "a": "بیماران بین‌المللی در طول درمان در بیمارستان‌های آجی‌بادم از کمک مترجم برخوردار می‌شوند. می‌توانید زبان‌های در دسترس را از تیم دفتر بپرسید."
+    },
+    "az": {
+     "q": "Xəstəxanada tərcüməçi dəstəyi varmı?",
+     "a": "Beynəlxalq pasiyentlərə Acıbadem xəstəxanalarında müalicə zamanı tərcüməçi dəstəyi göstərilir. Hansı dillərdə dəstək olduğunu ofis komandasından soruşa bilərsiniz."
+    },
+    "ka": {
+     "q": "არის საავადმყოფოში თარჯიმანი?",
+     "a": "საერთაშორისო პაციენტებს Acıbadem-ის საავადმყოფოებში მკურნალობის განმავლობაში თარჯიმნის დახმარება ეწევათ. რომელ ენებზეა ხელმისაწვდომი, შეგიძლიათ ოფისის გუნდს ჰკითხოთ."
+    },
+    "ro": {
+     "q": "Există interpret la spital?",
+     "a": "Pacienții internaționali beneficiază de sprijinul unui interpret pe durata tratamentului în spitalele Acıbadem. Puteți întreba echipa biroului ce limbi sunt disponibile."
+    },
+    "bg": {
+     "q": "Има ли преводач в болницата?",
+     "a": "Чуждестранните пациенти получават помощ от преводач по време на лечението си в болниците на Acıbadem. Можете да попитате екипа на офиса кои езици са налични."
+    },
+    "sq": {
+     "q": "A ka përkthyes në spital?",
+     "a": "Pacientët ndërkombëtarë marrin ndihmë nga përkthyes gjatë trajtimit në spitalet Acıbadem. Mund të pyesni ekipin e zyrës për gjuhët në dispozicion."
+    },
+    "sr": {
+     "q": "Da li u bolnici postoji prevodilac?",
+     "a": "Inostrani pacijenti tokom lečenja u bolnicama Acıbadem dobijaju pomoć prevodioca. Tim kancelarije može da vam kaže koji su jezici dostupni."
+    },
+    "bs": {
+     "q": "Ima li u bolnici prevodilac?",
+     "a": "Inostrani pacijenti tokom liječenja u bolnicama Acıbadem dobijaju pomoć prevodioca. Tim ureda vam može reći koji su jezici dostupni."
+    },
+    "hr": {
+     "q": "Ima li u bolnici prevoditelj?",
+     "a": "Inozemni pacijenti tijekom liječenja u bolnicama Acıbadem dobivaju pomoć prevoditelja. Tim ureda može vam reći koji su jezici dostupni."
+    },
+    "mk": {
+     "q": "Дали во болницата има преведувач?",
+     "a": "Странските пациенти за време на лекувањето во болниците на Acıbadem добиваат помош од преведувач. Тимот на канцеларијата може да ви каже кои јазици се достапни."
+    }
+   }
+  },
+  {
+   "code": "companion",
+   "topic": "travel",
+   "audience": "b2c",
+   "short_answer": "yes",
+   "sort_order": 65,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "Can I bring a companion with me?",
+     "a": "A companion can stay with you during your treatment. The office team also helps with your companion's visa and accommodation planning."
+    },
+    "tr": {
+     "q": "Yanımda bir refakatçi getirebilir miyim?",
+     "a": "Tedaviniz boyunca yanınızda bir refakatçi bulunabilir. Ofis ekibi, refakatçinizin vize ve konaklama planlamasında da size yardımcı olur."
+    },
+    "de": {
+     "q": "Darf ich eine Begleitperson mitbringen?",
+     "a": "Eine Begleitperson kann während Ihrer Behandlung bei Ihnen bleiben. Das Büroteam hilft auch bei Visum und Unterkunft Ihrer Begleitperson."
+    },
+    "fr": {
+     "q": "Puis-je venir avec un accompagnant ?",
+     "a": "Un accompagnant peut rester avec vous pendant votre traitement. L'équipe du bureau vous aide aussi pour son visa et son hébergement."
+    },
+    "ru": {
+     "q": "Могу ли я взять с собой сопровождающего?",
+     "a": "Во время лечения рядом с вами может находиться сопровождающий. Команда офиса также поможет с визой и проживанием для него."
+    },
+    "uk": {
+     "q": "Чи можу я взяти із собою супровідну особу?",
+     "a": "Під час лікування поруч із вами може бути супровідна особа. Команда офісу також допоможе з її візою та проживанням."
+    },
+    "ar": {
+     "q": "هل يمكنني اصطحاب مرافق؟",
+     "a": "يمكن لمرافق أن يبقى معك طوال فترة علاجك. ويساعدك فريق المكتب أيضًا في ترتيب تأشيرة مرافقك وإقامته."
+    },
+    "fa": {
+     "q": "آیا می‌توانم همراه داشته باشم؟",
+     "a": "یک همراه می‌تواند در طول درمان کنار شما بماند. تیم دفتر در برنامه‌ریزی ویزا و اقامت همراه شما نیز کمک می‌کند."
+    },
+    "az": {
+     "q": "Özümlə müşayiətçi gətirə bilərəmmi?",
+     "a": "Müalicəniz boyunca yanınızda bir müşayiətçi qala bilər. Ofis komandası müşayiətçinizin viza və yaşayış planlamasında da kömək edir."
+    },
+    "ka": {
+     "q": "შემიძლია თან წავიყვანო თანმხლები პირი?",
+     "a": "მკურნალობის განმავლობაში თქვენთან შეიძლება დარჩეს თანმხლები პირი. ოფისის გუნდი მისი ვიზისა და საცხოვრებლის დაგეგმვაშიც დაგეხმარებათ."
+    },
+    "ro": {
+     "q": "Pot veni cu un însoțitor?",
+     "a": "Un însoțitor poate rămâne cu dumneavoastră pe durata tratamentului. Echipa biroului vă ajută și cu planificarea vizei și a cazării acestuia."
+    },
+    "bg": {
+     "q": "Мога ли да дойда с придружител?",
+     "a": "Придружител може да остане с вас по време на лечението. Екипът на офиса помага и с визата и настаняването на придружителя ви."
+    },
+    "sq": {
+     "q": "A mund të vij me një shoqërues?",
+     "a": "Një shoqërues mund të qëndrojë me ju gjatë trajtimit. Ekipi i zyrës ju ndihmon edhe me vizën dhe akomodimin e shoqëruesit."
+    },
+    "sr": {
+     "q": "Mogu li da povedem pratioca?",
+     "a": "Pratilac može da bude sa vama tokom lečenja. Tim kancelarije pomaže i oko vize i smeštaja vašeg pratioca."
+    },
+    "bs": {
+     "q": "Mogu li povesti pratioca?",
+     "a": "Pratilac može biti s vama tokom liječenja. Tim ureda pomaže i oko vize i smještaja vašeg pratioca."
+    },
+    "hr": {
+     "q": "Mogu li povesti pratitelja?",
+     "a": "Pratitelj može biti s vama tijekom liječenja. Tim ureda pomaže i oko vize i smještaja vašeg pratitelja."
+    },
+    "mk": {
+     "q": "Може ли да дојдам со придружник?",
+     "a": "Придружник може да биде со вас за време на лекувањето. Тимот на канцеларијата помага и околу визата и сместувањето на вашиот придружник."
+    }
+   }
+  },
+  {
+   "code": "hospital_safety",
+   "topic": "treatment",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 70,
+   "is_active": 1,
+   "lang_keys": [
+    "faq_q5",
+    "faq_a5"
+   ]
+  },
+  {
+   "code": "follow_up",
+   "topic": "after",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 80,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "How is my follow-up handled after I return home?",
+     "a": "The office team helps you stay in touch with your Acıbadem doctor for your post-treatment check-ups and arranges an online follow-up consultation when needed. You can access your post-treatment documents through Acıbadem Online."
+    },
+    "tr": {
+     "q": "Ülkeme döndükten sonra takibim nasıl yapılır?",
+     "a": "Ofis ekibi, tedavi sonrası kontrolleriniz için Acıbadem'deki doktorunuzla iletişimde kalmanıza yardımcı olur; gerektiğinde online kontrol görüşmesi ayarlar. Tedavi sonrası belgelerinize Acıbadem Online üzerinden ulaşabilirsiniz."
+    },
+    "de": {
+     "q": "Wie läuft die Nachsorge, wenn ich wieder zu Hause bin?",
+     "a": "Das Büroteam hilft Ihnen, für Ihre Nachkontrollen mit Ihrem Acıbadem-Arzt in Verbindung zu bleiben, und organisiert bei Bedarf eine Online-Nachsorge. Ihre Unterlagen nach der Behandlung finden Sie in Acıbadem Online."
+    },
+    "fr": {
+     "q": "Comment se passe mon suivi après mon retour ?",
+     "a": "L'équipe du bureau vous aide à rester en contact avec votre médecin Acıbadem pour vos contrôles après le traitement et organise si nécessaire une consultation de suivi en ligne. Vos documents post-traitement sont accessibles sur Acıbadem Online."
+    },
+    "ru": {
+     "q": "Как проходит наблюдение после возвращения домой?",
+     "a": "Команда офиса помогает поддерживать связь с вашим врачом в Acıbadem для контрольных осмотров после лечения и при необходимости организует онлайн-консультацию. Документы после лечения доступны в Acıbadem Online."
+    },
+    "uk": {
+     "q": "Як відбувається спостереження після повернення додому?",
+     "a": "Команда офісу допомагає підтримувати зв'язок із вашим лікарем в Acıbadem для контрольних оглядів після лікування та за потреби організовує онлайн-консультацію. Документи після лікування доступні в Acıbadem Online."
+    },
+    "ar": {
+     "q": "كيف تتم متابعتي بعد عودتي إلى بلدي؟",
+     "a": "يساعدك فريق المكتب على البقاء على تواصل مع طبيبك في أجيبادم لإجراء فحوصات ما بعد العلاج، ويرتّب استشارة متابعة عبر الإنترنت عند الحاجة. ويمكنك الوصول إلى وثائق ما بعد العلاج عبر Acıbadem Online."
+    },
+    "fa": {
+     "q": "پس از بازگشت به کشورم، پیگیری درمان چگونه انجام می‌شود؟",
+     "a": "تیم دفتر به شما کمک می‌کند برای معاینات پس از درمان با پزشک خود در آجی‌بادم در ارتباط بمانید و در صورت نیاز مشاوره پیگیری آنلاین ترتیب می‌دهد. مدارک پس از درمان را می‌توانید از طریق Acıbadem Online ببینید."
+    },
+    "az": {
+     "q": "Ölkəmə qayıtdıqdan sonra nəzarətim necə aparılır?",
+     "a": "Ofis komandası müalicədən sonrakı müayinələr üçün Acıbadem-dəki həkiminizlə əlaqədə qalmağınıza kömək edir və lazım olduqda onlayn nəzarət görüşü təşkil edir. Müalicədən sonrakı sənədlərinizə Acıbadem Online vasitəsilə baxa bilərsiniz."
+    },
+    "ka": {
+     "q": "როგორ ხდება ჩემი მეთვალყურეობა სამშობლოში დაბრუნების შემდეგ?",
+     "a": "ოფისის გუნდი დაგეხმარებათ, მკურნალობის შემდგომი შემოწმებებისთვის კავშირი შეინარჩუნოთ თქვენს ექიმთან Acıbadem-ში, და საჭიროების შემთხვევაში ონლაინ საკონტროლო კონსულტაციას მოგიწყობთ. მკურნალობის შემდგომ დოკუმენტებზე წვდომა Acıbadem Online-ით შეგიძლიათ."
+    },
+    "ro": {
+     "q": "Cum se face monitorizarea după ce mă întorc acasă?",
+     "a": "Echipa biroului vă ajută să rămâneți în legătură cu medicul dumneavoastră de la Acıbadem pentru controalele de după tratament și organizează, la nevoie, o consultație de control online. Documentele de după tratament le găsiți în Acıbadem Online."
+    },
+    "bg": {
+     "q": "Как протича проследяването, след като се върна у дома?",
+     "a": "Екипът на офиса ви помага да поддържате връзка с вашия лекар в Acıbadem за контролните прегледи след лечението и при нужда организира онлайн консултация за проследяване. Документите след лечението можете да видите в Acıbadem Online."
+    },
+    "sq": {
+     "q": "Si bëhet ndjekja pasi të kthehem në shtëpi?",
+     "a": "Ekipi i zyrës ju ndihmon të mbani kontakt me mjekun tuaj në Acıbadem për kontrollet pas trajtimit dhe, kur duhet, organizon një konsultë kontrolli online. Dokumentet pas trajtimit i gjeni në Acıbadem Online."
+    },
+    "sr": {
+     "q": "Kako se prati moje stanje nakon povratka kući?",
+     "a": "Tim kancelarije vam pomaže da ostanete u kontaktu sa svojim lekarom u Acıbadem-u radi kontrola nakon lečenja i po potrebi organizuje onlajn kontrolnu konsultaciju. Dokumentima nakon lečenja pristupate preko Acıbadem Online."
+    },
+    "bs": {
+     "q": "Kako se prati moje stanje nakon povratka kući?",
+     "a": "Tim ureda vam pomaže da ostanete u kontaktu sa svojim ljekarom u Acıbademu radi kontrola nakon liječenja i po potrebi organizuje online kontrolnu konsultaciju. Dokumentima nakon liječenja pristupate putem Acıbadem Online."
+    },
+    "hr": {
+     "q": "Kako se prati moje stanje nakon povratka kući?",
+     "a": "Tim ureda pomaže vam da ostanete u kontaktu sa svojim liječnikom u Acıbademu radi kontrola nakon liječenja i po potrebi organizira online kontrolnu konzultaciju. Dokumentima nakon liječenja pristupate putem Acıbadem Online."
+    },
+    "mk": {
+     "q": "Како се следи мојата состојба откако ќе се вратам дома?",
+     "a": "Тимот на канцеларијата ви помага да останете во контакт со вашиот лекар во Acıbadem за контролите по лекувањето и по потреба организира онлајн контролна консултација. До документите по лекувањето пристапувате преку Acıbadem Online."
+    }
+   }
+  },
+  {
+   "code": "events_join",
+   "topic": "office",
+   "audience": "b2c",
+   "short_answer": null,
+   "sort_order": 85,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "How can I join the office's events?",
+     "a": "Upcoming events are listed on this page and on the Events page. Most events are free; to take part, contact the team using the details on the event page."
+    },
+    "tr": {
+     "q": "Ofisin düzenlediği etkinliklere nasıl katılabilirim?",
+     "a": "Yaklaşan etkinlikler bu sayfada ve Etkinlikler sayfasında yer alır. Etkinliklerin çoğu ücretsizdir; katılmak için etkinlik sayfasındaki iletişim bilgileriyle ekibe ulaşabilirsiniz."
+    },
+    "de": {
+     "q": "Wie kann ich an Veranstaltungen des Büros teilnehmen?",
+     "a": "Kommende Veranstaltungen finden Sie auf dieser Seite und auf der Seite Veranstaltungen. Die meisten sind kostenlos; für die Teilnahme wenden Sie sich über die Kontaktdaten auf der Veranstaltungsseite an das Team."
+    },
+    "fr": {
+     "q": "Comment participer aux événements du bureau ?",
+     "a": "Les prochains événements figurent sur cette page et sur la page Événements. La plupart sont gratuits ; pour y participer, contactez l'équipe avec les coordonnées indiquées sur la page de l'événement."
+    },
+    "ru": {
+     "q": "Как принять участие в мероприятиях офиса?",
+     "a": "Ближайшие мероприятия указаны на этой странице и на странице «Мероприятия». Большинство из них бесплатны; чтобы принять участие, свяжитесь с командой по контактам на странице мероприятия."
+    },
+    "uk": {
+     "q": "Як узяти участь у заходах офісу?",
+     "a": "Найближчі заходи наведено на цій сторінці та на сторінці «Заходи». Більшість із них безкоштовні; щоб узяти участь, зв'яжіться з командою за контактами на сторінці заходу."
+    },
+    "ar": {
+     "q": "كيف يمكنني المشاركة في فعاليات المكتب؟",
+     "a": "تُعرض الفعاليات القادمة في هذه الصفحة وفي صفحة الفعاليات. معظمها مجاني، وللمشاركة تواصل مع الفريق عبر بيانات الاتصال في صفحة الفعالية."
+    },
+    "fa": {
+     "q": "چگونه می‌توانم در رویدادهای دفتر شرکت کنم؟",
+     "a": "رویدادهای پیش رو در همین صفحه و در صفحه رویدادها آمده‌اند. بیشتر آن‌ها رایگان‌اند؛ برای شرکت، از طریق اطلاعات تماس صفحه رویداد با تیم در ارتباط باشید."
+    },
+    "az": {
+     "q": "Ofisin tədbirlərinə necə qatıla bilərəm?",
+     "a": "Qarşıdan gələn tədbirlər bu səhifədə və «Tədbirlər» səhifəsində göstərilir. Onların çoxu pulsuzdur; iştirak etmək üçün tədbir səhifəsindəki əlaqə məlumatları ilə komandaya müraciət edin."
+    },
+    "ka": {
+     "q": "როგორ მივიღო მონაწილეობა ოფისის ღონისძიებებში?",
+     "a": "მომავალი ღონისძიებები ამ გვერდზე და „ღონისძიებების“ გვერდზეა. მათი უმეტესობა უფასოა; მონაწილეობისთვის დაუკავშირდით გუნდს ღონისძიების გვერდზე მითითებული საკონტაქტო მონაცემებით."
+    },
+    "ro": {
+     "q": "Cum pot participa la evenimentele biroului?",
+     "a": "Evenimentele viitoare apar pe această pagină și pe pagina Evenimente. Majoritatea sunt gratuite; pentru a participa, contactați echipa prin datele de pe pagina evenimentului."
+    },
+    "bg": {
+     "q": "Как мога да участвам в събитията на офиса?",
+     "a": "Предстоящите събития са на тази страница и на страница „Събития“. Повечето са безплатни; за участие се свържете с екипа чрез данните за контакт на страницата на събитието."
+    },
+    "sq": {
+     "q": "Si mund të marr pjesë në eventet e zyrës?",
+     "a": "Eventet e ardhshme shfaqen në këtë faqe dhe në faqen Evente. Shumica janë falas; për të marrë pjesë, kontaktoni ekipin me të dhënat në faqen e eventit."
+    },
+    "sr": {
+     "q": "Kako mogu da učestvujem na događajima kancelarije?",
+     "a": "Predstojeći događaji navedeni su na ovoj stranici i na stranici Događaji. Većina je besplatna; za učešće se javite timu preko kontakata na stranici događaja."
+    },
+    "bs": {
+     "q": "Kako mogu učestvovati na događajima ureda?",
+     "a": "Predstojeći događaji navedeni su na ovoj stranici i na stranici Događaji. Većina je besplatna; za učešće se javite timu putem kontakata na stranici događaja."
+    },
+    "hr": {
+     "q": "Kako mogu sudjelovati na događanjima ureda?",
+     "a": "Nadolazeća događanja navedena su na ovoj stranici i na stranici Događanja. Većina je besplatna; za sudjelovanje se javite timu putem kontakata na stranici događanja."
+    },
+    "mk": {
+     "q": "Како можам да учествувам на настаните на канцеларијата?",
+     "a": "Претстојните настани се наведени на оваа страница и на страницата Настани. Повеќето се бесплатни; за учество јавете се на тимот преку контактите на страницата на настанот."
+    }
+   }
+  },
+  {
+   "code": "b2b_partnership",
+   "topic": "b2b",
+   "audience": "b2b",
+   "short_answer": null,
+   "sort_order": 95,
+   "is_active": 0,
+   "t": {
+    "en": {
+     "q": "We are an organisation and would like to work with Acıbadem. Who should we contact?",
+     "a": "Partnership requests from insurance and assistance companies, healthcare providers and other organisations are reviewed by the international business development team at Acıbadem's head office. You can write to international@acibadem.com or pass your request to the office team."
+    },
+    "tr": {
+     "q": "Kurum olarak Acıbadem ile iş birliği yapmak istiyoruz. Kime başvurmalıyız?",
+     "a": "Sigorta ve asistans şirketleri, sağlık kuruluşları ve diğer kurumların iş birliği talepleri Acıbadem genel merkezindeki uluslararası iş geliştirme ekibi tarafından değerlendirilir. Talebinizi international@acibadem.com adresine yazabilir ya da ofis ekibine iletebilirsiniz."
+    },
+    "de": {
+     "q": "Wir sind eine Organisation und möchten mit Acıbadem zusammenarbeiten. An wen wenden wir uns?",
+     "a": "Kooperationsanfragen von Versicherungen, Assistance-Gesellschaften, Gesundheitseinrichtungen und anderen Organisationen prüft das internationale Business-Development-Team in der Acıbadem-Zentrale. Schreiben Sie an international@acibadem.com oder geben Sie Ihre Anfrage an das Büroteam weiter."
+    },
+    "fr": {
+     "q": "Nous sommes une organisation et souhaitons collaborer avec Acıbadem. À qui nous adresser ?",
+     "a": "Les demandes de partenariat des assureurs, sociétés d'assistance, établissements de santé et autres organisations sont étudiées par l'équipe de développement international au siège d'Acıbadem. Écrivez à international@acibadem.com ou transmettez votre demande à l'équipe du bureau."
+    },
+    "ru": {
+     "q": "Мы организация и хотим сотрудничать с Acıbadem. К кому обратиться?",
+     "a": "Запросы о сотрудничестве от страховых и ассистанс-компаний, медицинских учреждений и других организаций рассматривает международная команда по развитию бизнеса в головном офисе Acıbadem. Напишите на international@acibadem.com или передайте запрос команде офиса."
+    },
+    "uk": {
+     "q": "Ми організація і хочемо співпрацювати з Acıbadem. До кого звернутися?",
+     "a": "Запити про співпрацю від страхових і асистанс-компаній, медичних закладів та інших організацій розглядає міжнародна команда з розвитку бізнесу в головному офісі Acıbadem. Напишіть на international@acibadem.com або передайте запит команді офісу."
+    },
+    "ar": {
+     "q": "نحن مؤسسة ونرغب في التعاون مع أجيبادم. بمن نتواصل؟",
+     "a": "يدرس فريق تطوير الأعمال الدولية في المقر الرئيسي لأجيبادم طلبات التعاون المقدّمة من شركات التأمين والمساعدة والمؤسسات الصحية وغيرها. راسلونا على international@acibadem.com أو أرسلوا طلبكم إلى فريق المكتب."
+    },
+    "fa": {
+     "q": "ما یک سازمان هستیم و می‌خواهیم با آجی‌بادم همکاری کنیم. با چه کسی تماس بگیریم؟",
+     "a": "درخواست‌های همکاری شرکت‌های بیمه و امداد، مراکز درمانی و دیگر سازمان‌ها را تیم توسعه کسب‌وکار بین‌المللی در دفتر مرکزی آجی‌بادم بررسی می‌کند. به international@acibadem.com بنویسید یا درخواست خود را به تیم دفتر بدهید."
+    },
+    "az": {
+     "q": "Biz qurumuq və Acıbadem ilə əməkdaşlıq etmək istəyirik. Kimə müraciət edək?",
+     "a": "Sığorta və assistans şirkətlərinin, səhiyyə müəssisələrinin və digər qurumların əməkdaşlıq müraciətlərini Acıbadem-in baş ofisindəki beynəlxalq biznesin inkişafı komandası dəyərləndirir. international@acibadem.com ünvanına yaza və ya müraciətinizi ofis komandasına ötürə bilərsiniz."
+    },
+    "ka": {
+     "q": "ჩვენ ორგანიზაცია ვართ და გვინდა Acıbadem-თან თანამშრომლობა. ვის მივმართოთ?",
+     "a": "სადაზღვევო და ასისტანს კომპანიების, სამედიცინო დაწესებულებებისა და სხვა ორგანიზაციების თანამშრომლობის მოთხოვნებს Acıbadem-ის სათავო ოფისის საერთაშორისო ბიზნესის განვითარების გუნდი განიხილავს. მოგვწერეთ international@acibadem.com-ზე ან გადაეცით მოთხოვნა ოფისის გუნდს."
+    },
+    "ro": {
+     "q": "Suntem o organizație și dorim să colaborăm cu Acıbadem. Cui ne adresăm?",
+     "a": "Cererile de colaborare ale asigurătorilor, companiilor de asistență, furnizorilor de servicii medicale și altor organizații sunt analizate de echipa de dezvoltare internațională a afacerilor de la sediul central Acıbadem. Scrieți la international@acibadem.com sau transmiteți cererea echipei biroului."
+    },
+    "bg": {
+     "q": "Ние сме организация и искаме да работим с Acıbadem. Към кого да се обърнем?",
+     "a": "Запитванията за партньорство от застрахователи, асистанс компании, здравни заведения и други организации се разглеждат от международния екип за бизнес развитие в централата на Acıbadem. Пишете на international@acibadem.com или предайте запитването си на екипа на офиса."
+    },
+    "sq": {
+     "q": "Jemi një organizatë dhe duam të bashkëpunojmë me Acıbadem. Kujt t'i drejtohemi?",
+     "a": "Kërkesat për bashkëpunim nga kompanitë e sigurimit dhe të asistencës, institucionet shëndetësore dhe organizata të tjera shqyrtohen nga ekipi i zhvillimit ndërkombëtar të biznesit në selinë qendrore të Acıbadem. Shkruani në international@acibadem.com ose ia përcillni kërkesën ekipit të zyrës."
+    },
+    "sr": {
+     "q": "Mi smo organizacija i želimo da sarađujemo sa Acıbadem-om. Kome da se obratimo?",
+     "a": "Zahteve za saradnju osiguravajućih i asistentskih kuća, zdravstvenih ustanova i drugih organizacija razmatra međunarodni tim za razvoj poslovanja u sedištu Acıbadem-a. Pišite na international@acibadem.com ili prosledite zahtev timu kancelarije."
+    },
+    "bs": {
+     "q": "Mi smo organizacija i želimo sarađivati s Acıbademom. Kome da se obratimo?",
+     "a": "Zahtjeve za saradnju osiguravajućih i asistentskih društava, zdravstvenih ustanova i drugih organizacija razmatra međunarodni tim za razvoj poslovanja u sjedištu Acıbadema. Pišite na international@acibadem.com ili proslijedite zahtjev timu ureda."
+    },
+    "hr": {
+     "q": "Mi smo organizacija i želimo surađivati s Acıbademom. Kome se obratiti?",
+     "a": "Zahtjeve za suradnju osiguravatelja, asistencijskih tvrtki, zdravstvenih ustanova i drugih organizacija razmatra međunarodni tim za razvoj poslovanja u sjedištu Acıbadema. Pišite na international@acibadem.com ili proslijedite zahtjev timu ureda."
+    },
+    "mk": {
+     "q": "Ние сме организација и сакаме да соработуваме со Acıbadem. На кого да се обратиме?",
+     "a": "Барањата за соработка од осигурители, асистенс компании, здравствени установи и други организации ги разгледува меѓународниот тим за развој на бизнисот во седиштето на Acıbadem. Пишете на international@acibadem.com или проследете го барањето до тимот на канцеларијата."
+    }
+   }
+  }
+ ]
+}

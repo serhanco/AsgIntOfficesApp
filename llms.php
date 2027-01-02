@@ -53,6 +53,26 @@ if ($events) {
         $out[] = '- [' . $clean($ev['title']) . '](' . $ev['url'] . ')' . ($when ? ': ' . implode('; ', $when) : '');
     }
 }
+// Questions answered the same way at every office (once the admin shows the database questions on the site)
+require_once __DIR__ . '/includes/faq.php';
+if (faqReady() && siteSetting('faq_source') === 'db') {
+    $faqLines = [];
+    foreach (faqAll(true) as $it) {
+        $t = $it['t']['en'] ?? null;
+        if ($it['scope'] !== 'all' || $it['replaces_id'] || !$t || trim((string)$t['question']) === '' || trim((string)$t['answer']) === '') continue;
+        if (faqPlaceholdersIn($t['question'] . ' ' . $t['answer'])) continue; // needs one office's details
+        $short = ['yes' => 'Yes. ', 'no' => 'No. '][$it['short_answer']] ?? '';
+        $faqLines[] = '- ' . $clean($t['question']) . ' ' . $short . $clean($t['answer']);
+    }
+    if ($faqLines) {
+        $out[] = '';
+        $out[] = '## Frequently asked questions';
+        $out[] = '';
+        $out[] = 'Answers that apply to every office. Office pages may add questions for their own country or office.';
+        $out[] = '';
+        array_push($out, ...$faqLines);
+    }
+}
 $out[] = '';
 $out[] = '## Optional';
 $out[] = '';

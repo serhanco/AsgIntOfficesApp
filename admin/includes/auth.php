@@ -53,7 +53,7 @@ function admin_nav(): array {
 /** Side menu (desktop) with logout, for the pages a contributor can see */
 function admin_sidebar(string $current): string {
     $out = '<aside class="w-64 shrink-0 bg-gray-900 text-white md:sticky md:top-0 md:h-screen flex-col hidden md:flex"><div class="h-16 shrink-0 flex items-center px-6 border-b border-gray-800 font-bold text-lg">Acıbadem Admin</div><nav class="flex-1 min-h-0 overflow-y-auto px-4 py-6 space-y-2">';
-    foreach (admin_nav() as $href => $label) {
+    foreach (admin_nav_items() as $href => $label) {
         $out .= '<a href="' . $href . '" class="block px-4 py-2 rounded-md ' . ($href === $current ? 'bg-gray-800 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white') . '">' . $label . '</a>';
     }
     $out .= '<a href="../" target="_blank" class="block px-4 py-2 rounded-md text-gray-300 hover:bg-gray-800 hover:text-white">Siteyi gör ↗</a></nav>';
@@ -65,11 +65,27 @@ function admin_sidebar(string $current): string {
 /** Menu strip for phones */
 function admin_mobile_nav(string $current): string {
     $out = '<nav class="md:hidden bg-gray-900 text-sm flex overflow-x-auto">';
-    foreach (admin_nav() as $href => $label) {
+    foreach (admin_nav_items() as $href => $label) {
         $out .= '<a href="' . $href . '" class="px-4 py-3 whitespace-nowrap ' . ($href === $current ? 'text-white bg-gray-800' : 'text-gray-300') . '">' . $label . '</a>';
     }
     $out .= '<form method="POST" action="index.php" class="ml-auto">' . csrf_field() . '<input type="hidden" name="action" value="logout"><button type="submit" class="px-4 py-3 text-gray-300 whitespace-nowrap">Çıkış</button></form></nav>';
     return $out;
+}
+
+/** A menu list with the SSS (FAQ) screen added after Ofisler. Pages with their own $nav list pass it through here. */
+function admin_with_faq(array $nav): array {
+    if (is_contributor() || isset($nav['faq.php'])) return $nav;
+    $out = [];
+    foreach ($nav as $href => $label) {
+        $out[$href] = $label;
+        if ($href === 'offices.php') $out['faq.php'] = 'SSS';
+    }
+    return $out;
+}
+
+/** Side menu items for the current user, SSS included */
+function admin_nav_items(): array {
+    return admin_with_faq(admin_nav());
 }
 
 // Harden the session cookie before starting the session
